@@ -39,23 +39,23 @@ footer{margin-top:84px;padding:34px 0 46px;border-top:1px solid var(--line);colo
   <a class="btn primary small" href="#download">下载</a>
 </nav>
 
-<header class="hero">
+<header class="hero" style="position:relative;border-radius:34px;overflow:hidden;padding:96px 34px 54px;margin-top:22px;background:linear-gradient(180deg,rgba(5,8,18,.28),rgba(5,8,18,.82)),url(hero.jpg) center/cover">
   <span class="badge">为室内设计师打造 · 完全离线 · Windows</span>
-  <h1>设计师的本地工具箱，<br><span class="grad">快、稳、好用。</span></h1>
-  <p>两个工具，一套工作流：LumaVault 管好你的全部本地资源，X-批打印搞定 AutoCAD 图纸批量出图。都不联网、不动你的文件结构。</p>
+  <h1>设计，服务于生活。<br><span class="grad">工具，服务于设计。</span></h1>
+  <p>我们相信，好的空间不是堆出来的，是光、材质与生活习惯慢慢磨合出来的。设计师的时间应该花在感受空间上，而不是翻文件夹、找模型、对图纸。所以我们做了这两个工具——把重复劳动交给软件，把灵感留给人。</p>
+  <p style="font-size:14px;color:#c8d4ee;margin-top:14px">—— 一个室内设计师写给同行的工具</p>
   <div class="grid" style="grid-template-columns:repeat(2,1fr);text-align:left;margin-top:40px">
-    <a class="card" href="#lumavault" style="display:block">
+    <a class="card" href="#lumavault" style="display:block;background:rgba(8,12,26,.66)">
       <div class="ico">🗄️</div><h3 style="font-size:24px">LumaVault</h3>
       <p>本地资源管理器。模型、材质、贴图、HDRI 一处管理，3ds Max / SketchUp / AutoCAD / D5 四个工作空间一键切换。</p>
       <p style="margin-top:16px"><span class="btn primary small">进入 LumaVault ↓</span></p>
     </a>
-    <a class="card" href="#xprint" style="display:block">
+    <a class="card" href="#xprint" style="display:block;background:rgba(8,12,26,.66)">
       <div class="ico">🖨️</div><h3 style="font-size:24px">X-批打印 <span class="badge" style="font-size:12px;padding:3px 10px">即将发布</span></h3>
       <p>AutoCAD 图纸批量打印。整套图纸一键出图，告别一张一张点打印。</p>
       <p style="margin-top:16px"><span class="btn small">看看介绍 ↓</span></p>
     </a>
   </div>
-  <div class="shot"><img src="main.jpg" alt="LumaVault 主界面"></div>
 </header>
 
 
@@ -72,21 +72,24 @@ footer{margin-top:84px;padding:34px 0 46px;border-top:1px solid var(--line);colo
 
 <section id="features">
   <h2>亮点功能</h2>
-  <p class="sub">一万多个模型、几百 GB 素材，也能启动即搜、滚动如丝。SQLite 索引 + 增量扫描 + 缩略图缓存，冷启动不到一秒。</p>
-  <div class="grid">
-    <div class="card"><div class="ico">🔍</div><h3>拼音模糊搜索</h3><p>搜「sf」找到沙发，搜「deng」找到灯具。全拼、首字母、中文、英文名混搜，毫秒级出结果。</p></div>
-    <div class="card"><div class="ico">🗂️</div><h3>多地址文件夹</h3><p>D 盘模型库、E 盘材质库、移动硬盘一起挂进来，统一扫描、统一搜索。移除只移出索引，不删文件。</p></div>
-    <div class="card"><div class="ico">⚡</div><h3>双击进 Max</h3><p>双击合并或拖拽导入，自动落地对齐、真实尺寸、成组，丢失的贴图路径自动修复重连。</p></div>
-    <div class="card"><div class="ico">🎨</div><h3>材质一键赋予</h3><p>Corona / V-Ray 材质球实时预览，选中对象一键赋材质，也可打开材质库手动拖。</p></div>
-    <div class="card"><div class="ico">🖼️</div><h3>以图搜图</h3><p>拖一张参考图进来找相似模型，也可按主色搜索。HDRI 全景预览、贴图平铺预览。</p></div>
-    <div class="card"><div class="ico">🔒</div><h3>完全离线</h3><p>所有索引和数据都在本机，不上传、不联网。你的分类结构原样保留，绝不擅自搬动。</p></div>
-  
-    <div class="card"><div class="ico">🔄</div><h3>工作空间切换</h3><p>Max / SU / CAD / D5 / 素材管理五空间一键切换，各记各的分类、筛选与布局。</p></div>
-    <div class="card"><div class="ico">⭐</div><h3>收藏与项目</h3><p>收藏、最近使用、常用、智能收藏夹、项目收藏夹，常用资源随手可得。</p></div>
-    <div class="card"><div class="ico">🧹</div><h3>智能整理</h3><p>查重六种策略、失效路径检测、换硬盘一键重连、批量标签与重命名。</p></div>
-    <div class="card"><div class="ico">🌗</div><h3>液态玻璃界面</h3><p>深色 / 浅色 / 高对比四主题，跟随系统，弹簧动画，命令面板与全局热键。</p></div>
-    <div class="card"><div class="ico">🌐</div><h3>中英双语</h3><p>界面、帮助、Max 侧栏全双语，切换重启即生效。</p></div>
-    <div class="card"><div class="ico">🛡️</div><h3>数据安全</h3><p>自动增量备份、索引快照恢复、删除进回收站、多层撤销，误删可挽回。</p></div>
+  <p class="sub">每一个功能，都来自真实工作里的一个痛点。</p>
+  <div class="split">
+    <div><h2 style="font-size:32px">工作空间，一键切换</h2>
+    <p class="sub">3ds Max、SketchUp、AutoCAD、D5、素材管理——每个软件一个专属空间，各记各的分类与布局，资源库共享。切换只是一次点击，思路不断线。</p>
+    <ul class="tick"><li>拼音模糊搜索，「sf」直达沙发</li><li>双击合并进场景，落地对齐、贴图自动修复</li><li>以图搜图、按主色搜索</li></ul></div>
+    <img src="main.jpg" alt="LumaVault 主界面">
+  </div>
+  <div class="split">
+    <img src="multiroot.jpg" alt="多地址文件夹管理">
+    <div><h2 style="font-size:32px">多地址文件夹，统一管理</h2>
+    <p class="sub">D 盘模型库、E 盘材质库、移动硬盘一起挂进来，统一扫描、统一搜索。只建索引，不动你的分类结构；硬盘没插时路径标红，不报错。</p>
+    <ul class="tick"><li>智能整理：查重、失效检测、换盘重连</li><li>收藏、最近、项目收藏夹</li><li>自动备份、删除进回收站、多层撤销</li></ul></div>
+  </div>
+  <div class="split">
+    <div><h2 style="font-size:32px">液态玻璃，顺手好看</h2>
+    <p class="sub">深色、浅色、高对比四主题，跟随系统；弹簧动画、命令面板、全局热键。中英双语，界面与帮助全覆盖。</p>
+    <ul class="tick"><li>冷启动不到一秒，一万资产搜索毫秒级</li><li>完全离线，数据只在本机</li></ul></div>
+    <img src="settings.jpg" alt="LumaVault 设置中心">
   </div>
 </section>
 

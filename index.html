@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LumaVault — 本地 3D 资源管理器</title>
+<title>设计工具箱 — LumaVault 与 X-批打印</title>
 <meta name="description" content="LumaVault 是为室内设计师打造的完全离线本地资源管理器：模型、材质、贴图、HDRI 一处管理，拼音搜索，双击合并进 3ds Max，PBR 材质制作。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236ea8ff'/%3E%3Cstop offset='1' stop-color='%23b388ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='8' y='8' width='84' height='84' rx='24' fill='url(%23g)'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EL%3C/text%3E%3C/svg%3E">
 <style>
@@ -34,35 +34,44 @@ footer{margin-top:84px;padding:34px 0 46px;border-top:1px solid var(--line);colo
 <body>
 <div class="wrap">
 <nav>
-  <a class="logo" href="#"><span class="mark">L</span>LumaVault</a>
-  <div class="links"><a href="#products">产品</a><a href="#features">功能</a><a href="#pbr">PBR 制作</a><a href="#workflow">工作流</a><a href="#faq">常见问题</a></div>
+  <a class="logo" href="#"><span class="mark">✦</span>设计工具箱</a>
+  <div class="links"><a href="#products">产品</a><a href="#features">功能</a><a href="#pbr">PBR 制作</a><a href="#workflow">工作流</a><a href="#changelog">更新日志</a><a href="#feedback">反馈</a><a href="#faq">常见问题</a></div>
   <a class="btn primary small" href="#download">下载</a>
 </nav>
 
 <header class="hero">
-  <span class="badge">v3.19.0 · 完全离线 · Windows</span>
-  <h1>你的本地资源库，<br><span class="grad">终于好找又好用。</span></h1>
-  <p>LumaVault 是为室内设计师打造的本地 3D 资源管理器。模型、材质、贴图、HDRI、IES 一处管理；拼音搜索秒定位，双击合并进 3ds Max，贴图路径自动修复——不联网、不动你的文件夹结构。</p>
-  <div class="cta">
-    <a class="btn primary" href="LumaVault_3.19.0.zip">⬇ 下载 LumaVault 3.19.0</a>
-    <a class="btn" href="#features">看看功能</a>
+  <span class="badge">为室内设计师打造 · 完全离线 · Windows</span>
+  <h1>设计师的本地工具箱，<br><span class="grad">快、稳、好用。</span></h1>
+  <p>两个工具，一套工作流：LumaVault 管好你的全部本地资源，X-批打印搞定 AutoCAD 图纸批量出图。都不联网、不动你的文件结构。</p>
+  <div class="grid" style="grid-template-columns:repeat(2,1fr);text-align:left;margin-top:40px">
+    <a class="card" href="#lumavault" style="display:block">
+      <div class="ico">🗄️</div><h3 style="font-size:24px">LumaVault</h3>
+      <p>本地资源管理器。模型、材质、贴图、HDRI 一处管理，3ds Max / SketchUp / AutoCAD / D5 四个工作空间一键切换。</p>
+      <p style="margin-top:16px"><span class="btn primary small">进入 LumaVault ↓</span></p>
+    </a>
+    <a class="card" href="#xprint" style="display:block">
+      <div class="ico">🖨️</div><h3 style="font-size:24px">X-批打印 <span class="badge" style="font-size:12px;padding:3px 10px">即将发布</span></h3>
+      <p>AutoCAD 图纸批量打印。整套图纸一键出图，告别一张一张点打印。</p>
+      <p style="margin-top:16px"><span class="btn small">看看介绍 ↓</span></p>
+    </a>
   </div>
-  <div class="meta">Windows 10/11 · 3ds Max 2021–2027 · SketchUp · AutoCAD · D5</div>
   <div class="shot"><img src="main.jpg" alt="LumaVault 主界面"></div>
 </header>
 
 
-<section id="products">
-  <h2>产品</h2>
-  <p class="sub">为设计师工作流打造的本地工具，完全离线、开箱即用。</p>
-  <div class="grid" style="grid-template-columns:repeat(2,1fr)">
-    <div class="card"><div class="ico">🗄️</div><h3>LumaVault 本地资源管理器</h3><p>模型、材质、贴图、HDRI 一处管理，拼音搜索，双击合并进 3ds Max，PBR 材质制作。</p><p style="margin-top:16px"><a class="btn primary small" href="#download">下载 v3.19.0</a></p></div>
-    <div class="card"><div class="ico">🖨️</div><h3>AutoCAD 批量打印 <span class="badge" style="font-size:12px;padding:3px 10px">即将发布</span></h3><p>图纸批量打印工具，正在开发中。发布后将在此提供介绍与下载。</p><p style="margin-top:16px"><span class="btn small" style="opacity:.55;pointer-events:none">敬请期待</span></p></div>
+<section id="lumavault">
+  <h2>LumaVault — 一个资源库，四个工作空间</h2>
+  <p class="sub">顶部一键切换工作空间，每个软件有自己专属的界面与功能，资源库共享。哪个软件干活，就切到哪个空间，互不干扰。</p>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><div class="ico">🧊</div><h3>3ds Max 空间</h3><p>双击合并模型、落地对齐、贴图自动修复、一键赋材质，侧栏 135 条命令。</p></div>
+    <div class="card"><div class="ico">🏠</div><h3>SketchUp 空间</h3><p>模型与材质直达场景，预览自动生成，批量导入不卡顿。</p></div>
+    <div class="card"><div class="ico">📐</div><h3>AutoCAD 空间</h3><p>图块、素材、图纸资源统一管理，一键插入当前图纸。</p></div>
+    <div class="card"><div class="ico">🎬</div><h3>D5 空间</h3><p>D5 素材只读扫描共享，HDRI / IES 与其他空间共用索引。</p></div>
   </div>
 </section>
 
 <section id="features">
-  <h2>为大资源库而生</h2>
+  <h2>亮点功能</h2>
   <p class="sub">一万多个模型、几百 GB 素材，也能启动即搜、滚动如丝。SQLite 索引 + 增量扫描 + 缩略图缓存，冷启动不到一秒。</p>
   <div class="grid">
     <div class="card"><div class="ico">🔍</div><h3>拼音模糊搜索</h3><p>搜「sf」找到沙发，搜「deng」找到灯具。全拼、首字母、中文、英文名混搜，毫秒级出结果。</p></div>
@@ -71,6 +80,13 @@ footer{margin-top:84px;padding:34px 0 46px;border-top:1px solid var(--line);colo
     <div class="card"><div class="ico">🎨</div><h3>材质一键赋予</h3><p>Corona / V-Ray 材质球实时预览，选中对象一键赋材质，也可打开材质库手动拖。</p></div>
     <div class="card"><div class="ico">🖼️</div><h3>以图搜图</h3><p>拖一张参考图进来找相似模型，也可按主色搜索。HDRI 全景预览、贴图平铺预览。</p></div>
     <div class="card"><div class="ico">🔒</div><h3>完全离线</h3><p>所有索引和数据都在本机，不上传、不联网。你的分类结构原样保留，绝不擅自搬动。</p></div>
+  
+    <div class="card"><div class="ico">🔄</div><h3>工作空间切换</h3><p>Max / SU / CAD / D5 / 素材管理五空间一键切换，各记各的分类、筛选与布局。</p></div>
+    <div class="card"><div class="ico">⭐</div><h3>收藏与项目</h3><p>收藏、最近使用、常用、智能收藏夹、项目收藏夹，常用资源随手可得。</p></div>
+    <div class="card"><div class="ico">🧹</div><h3>智能整理</h3><p>查重六种策略、失效路径检测、换硬盘一键重连、批量标签与重命名。</p></div>
+    <div class="card"><div class="ico">🌗</div><h3>液态玻璃界面</h3><p>深色 / 浅色 / 高对比四主题，跟随系统，弹簧动画，命令面板与全局热键。</p></div>
+    <div class="card"><div class="ico">🌐</div><h3>中英双语</h3><p>界面、帮助、Max 侧栏全双语，切换重启即生效。</p></div>
+    <div class="card"><div class="ico">🛡️</div><h3>数据安全</h3><p>自动增量备份、索引快照恢复、删除进回收站、多层撤销，误删可挽回。</p></div>
   </div>
 </section>
 
@@ -107,15 +123,49 @@ footer{margin-top:84px;padding:34px 0 46px;border-top:1px solid var(--line);colo
   </div>
 </section>
 
+
+<section id="xprint">
+  <div class="split">
+    <div>
+      <h2>X-批打印 — AutoCAD 图纸批量出图</h2>
+      <p class="sub">整套施工图一键批量打印，正在打磨中。明天源代码到位后优化发布，下载将与 LumaVault 一起放在本站。</p>
+      <ul class="tick">
+        <li>多图纸批量打印，一次设置整套出图</li>
+        <li>与 LumaVault 同站发布、统一更新</li>
+        <li>敬请期待正式版</li>
+      </ul>
+    </div>
+    <div class="card" style="text-align:center;padding:64px 26px"><div style="font-size:72px">🖨️</div><h3 style="font-size:26px">X-批打印</h3><p>即将发布</p></div>
+  </div>
+</section>
+
 <section id="download">
   <h2>下载</h2>
   <div class="download">
     <div>
       <h3>LumaVault 3.19.0</h3>
-      <p>Windows 版 · 约 7.7 MB · 完全离线运行<br>解压后按包内《安装与验收》说明操作。升级前请先备份旧版数据。</p>
+      <p>Windows 安装程序 · 双击即可安装 · 完全离线运行<br>升级前请先备份旧版数据。</p>
       <p class="hash">SHA-256: 0c74682a33a9a2241e03ebf4af870b02d00973836b3ef8d39ab2b0f5b8e449f5</p>
     </div>
-    <a class="btn primary" href="LumaVault_3.19.0.zip">⬇ 立即下载</a>
+    <a class="btn primary" href="https://github.com/wahhh0109-create/lumavault/releases/download/v3.19.0/LumaVault_Setup_3.19.0.exe">⬇ 立即下载</a>
+  </div>
+</section>
+
+
+<section id="changelog">
+  <h2>更新日志</h2>
+  <div class="grid" style="grid-template-columns:repeat(2,1fr)">
+    <div class="card"><h3>LumaVault 3.0</h3><p>正式版首发：四工作空间切换、多地址文件夹、拼音搜索、PBR 制作、以图搜图、智能整理、液态玻璃界面、中英双语。Windows 安装程序发布。</p></div>
+    <div class="card"><h3>X-批打印</h3><p>即将发布，版本号按发布日期命名（如 2026.12.27）。首版更新日志随发布同步上线。</p></div>
+  </div>
+</section>
+
+<section id="feedback">
+  <h2>反馈与建议</h2>
+  <p class="sub">遇到问题或有好想法，告诉我们。反馈会直接进入修复流程，修好后发布新版本并在此更新日志说明。</p>
+  <div class="cta" style="justify-content:flex-start">
+    <a class="btn primary" href="https://github.com/wahhh0109-create/lumavault/issues/new?title=%5BLumaVault%5D%20%E5%8F%8D%E9%A6%88%EF%BC%9A&body=%E8%BD%AF%E4%BB%B6%E7%89%88%E6%9C%AC%EF%BC%9A%0A%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%EF%BC%9A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A%E5%A4%8D%E7%8E%B0%E6%AD%A5%E9%AA%A4%EF%BC%9A">反馈 LumaVault 问题</a>
+    <a class="btn" href="https://github.com/wahhh0109-create/lumavault/issues/new?title=%5BX-%E6%89%B9%E6%89%93%E5%8D%B0%5D%20%E5%8F%8D%E9%A6%88%EF%BC%9A&body=%E8%BD%AF%E4%BB%B6%E7%89%88%E6%9C%AC%EF%BC%9A%0AAutoCAD%20%E7%89%88%E6%9C%AC%EF%BC%9A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A%E5%A4%8D%E7%8E%B0%E6%AD%A5%E9%AA%A4%EF%BC%9A">反馈 X-批打印 问题</a>
   </div>
 </section>
 
@@ -128,7 +178,7 @@ footer{margin-top:84px;padding:34px 0 46px;border-top:1px solid var(--line);colo
 </section>
 
 <footer>
-  <span>© 2026 LumaVault</span>
+  <span>© 2026 设计工具箱 · LumaVault / X-批打印</span>
   <span>为室内设计师而作 · 本地优先 · 完全离线</span>
 </footer>
 </div>

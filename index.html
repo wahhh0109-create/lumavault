@@ -271,5 +271,7 @@ document.querySelectorAll('section,.split,.card,details').forEach(el=>{el.classL
 addEventListener('scroll',()=>{const h=document.querySelector('.hero');if(h)h.style.backgroundPositionY=(scrollY*.35)+'px'},{passive:true});
 </script>
 <script>if('scrollRestoration' in history)history.scrollRestoration='manual';history.replaceState(null,'',location.pathname);scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0));document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});history.replaceState(null,'',location.pathname)}}));</script>
+<div style="text-align:center;color:#8a93a6;font-size:13px;padding:24px">匿名使用统计：软件每日仅上报版本与装机数（随机ID，不收集个人信息），可在设置中关闭。</div>
+<script>/* 部署统计 Worker 后填入地址 */var LUMIA_STATS="https://lumia-stats.wahhh0109.workers.dev";if(LUMIA_STATS)fetch(LUMIA_STATS+"/visit").catch(function(){});</script>
 </body>
 </html>

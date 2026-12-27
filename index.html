@@ -37,7 +37,7 @@ section{padding:clamp(56px,6vw,100px) 0 8px}h2{font-size:clamp(30px,3.4vw,54px);
 .split>*{min-width:0}.split h2{font-size:clamp(28px,2.7vw,44px)}
 .split img{width:100%;height:auto;display:block;border-radius:24px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.42)}
 ul.tick{list-style:none;padding:0;color:var(--muted);line-height:2.05;font-size:clamp(15px,1.05vw,17px)}ul.tick li:before{content:"✓ ";color:var(--green);font-weight:800}
-.download{height:100%;margin-top:36px;padding:clamp(28px,3.5vw,54px);border-radius:32px;border:1px solid rgba(140,170,255,.35);background:linear-gradient(135deg,rgba(79,140,255,.17),rgba(139,108,255,.13));display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.download{margin-top:36px;padding:clamp(28px,3.5vw,54px);border-radius:32px;border:1px solid rgba(140,170,255,.35);background:linear-gradient(135deg,rgba(79,140,255,.17),rgba(139,108,255,.13));display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .download>div{flex:1 1 520px;min-width:0}.download .btn{white-space:nowrap}
 .download h3{font-size:28px;margin:0 0 8px}.download p{color:var(--muted);margin:0;line-height:1.7}.hash{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#8492b0;word-break:break-all}
 details{border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin-top:12px;background:var(--panel)}summary{cursor:pointer;font-weight:700}details p{color:var(--muted);line-height:1.75}
@@ -61,6 +61,10 @@ footer{margin-top:84px;padding:34px 0 46px;border-top:1px solid var(--line);colo
 .split img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:24px;display:block}
 @media(max-width:900px){.download-grid{grid-template-columns:1fr!important}}
 .download{display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.download-grid .download{padding:34px;min-height:0}
+.download .btn{align-self:flex-start}
+.download-grid .download>div{flex:none;width:100%}
+.download-grid .download{margin-top:0;align-items:flex-start}
 </style>
 </head>
 <body>
@@ -174,7 +178,7 @@ footer{margin-top:84px;padding:34px 0 46px;border-top:1px solid var(--line);colo
 
 <section id="download">
   <h2>下载</h2>
-  <div class="download-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch">
+  <div class="download-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start">
   <div class="download">
     <div>
       <h3>LumaVault 3.0.0</h3>

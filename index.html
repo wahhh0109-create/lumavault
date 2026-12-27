@@ -7,28 +7,46 @@
 <meta name="description" content="LumaVault 是为室内设计师打造的完全离线本地资源管理器：模型、材质、贴图、HDRI 一处管理，拼音搜索，双击合并进 3ds Max，PBR 材质制作。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236ea8ff'/%3E%3Cstop offset='1' stop-color='%23b388ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='8' y='8' width='84' height='84' rx='24' fill='url(%23g)'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EL%3C/text%3E%3C/svg%3E">
 <style>
-:root{--bg:#070b16;--panel:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--text:#f4f7ff;--muted:#a9b4cc;--blue:#6ea8ff;--violet:#b388ff;--green:#53d7a4;--radius:26px}
+:root{--bg:#070b16;--panel:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--text:#f4f7ff;--muted:#a9b4cc;--blue:#6ea8ff;--violet:#b388ff;--green:#53d7a4;--radius:26px;--gutter:clamp(16px,2.6vw,52px)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
 body:before{content:"";position:fixed;inset:-20%;background:radial-gradient(circle at 18% 8%,rgba(80,130,255,.34),transparent 34%),radial-gradient(circle at 84% 16%,rgba(166,104,255,.28),transparent 32%),radial-gradient(circle at 55% 92%,rgba(46,196,166,.16),transparent 36%);filter:blur(28px);z-index:-1}
-a{color:inherit;text-decoration:none}.wrap{width:min(1180px,92vw);margin:auto}
-nav{position:sticky;top:14px;z-index:10;margin-top:14px;padding:12px 18px;display:flex;align-items:center;gap:28px;background:rgba(10,15,30,.62);border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(22px) saturate(150%)}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}.mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--violet));box-shadow:0 8px 24px rgba(110,140,255,.45)}
-nav .links{display:flex;gap:22px;color:var(--muted);font-size:15px;margin-left:auto}nav .links a:hover{color:#fff}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;border:1px solid var(--line);background:rgba(255,255,255,.07);transition:.2s}.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.13)}
-.btn.primary{background:linear-gradient(135deg,#4f8cff,#8b6cff);border:0;box-shadow:0 12px 34px rgba(90,120,255,.42);color:#fff}.btn.small{padding:9px 17px}
+a{color:inherit;text-decoration:none}img{max-width:100%}
+/* Full-width layout: fill the viewport, keep only a comfortable gutter.
+   The 2400px cap only kicks in on ultra-wide monitors so text lines stay readable. */
+.wrap{width:min(2400px,calc(100% - (var(--gutter) * 2)));margin-inline:auto}
+nav{position:sticky;top:14px;z-index:10;margin-top:14px;padding:12px clamp(14px,1.6vw,24px);display:flex;align-items:center;gap:clamp(14px,2vw,28px);background:rgba(10,15,30,.62);border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(22px) saturate(150%)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;white-space:nowrap}.mark{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--violet));box-shadow:0 8px 24px rgba(110,140,255,.45)}
+nav .links{display:flex;gap:clamp(16px,1.8vw,26px);color:var(--muted);font-size:15px;margin-left:auto;white-space:nowrap}nav .links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;border:1px solid var(--line);background:rgba(255,255,255,.07);transition:.2s;max-width:100%;text-align:center}.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.13)}
+.btn.primary{background:linear-gradient(135deg,#4f8cff,#8b6cff);border:0;box-shadow:0 12px 34px rgba(90,120,255,.42);color:#fff}.btn.small{padding:9px 17px}nav .btn{margin-left:auto;white-space:nowrap}nav .links + .btn{margin-left:0}
 .hero{text-align:center;padding:84px 0 42px}.badge{display:inline-block;padding:7px 14px;border:1px solid var(--line);border-radius:999px;color:#cfe0ff;background:rgba(255,255,255,.06);font-size:14px}
-h1{font-size:clamp(44px,7vw,82px);line-height:1.05;margin:24px 0 18px;letter-spacing:-.03em}h1 .grad{background:linear-gradient(90deg,#8fc0ff,#c4a6ff,#7ee8c3);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{max-width:760px;margin:0 auto;color:var(--muted);font-size:clamp(17px,2.4vw,21px);line-height:1.75}.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}.meta{color:#8492b0;font-size:14px;margin-top:16px}
+.hero-main{position:relative;border-radius:34px;overflow:hidden;padding:clamp(64px,6.5vw,124px) clamp(20px,4.5vw,88px) clamp(40px,4vw,68px);margin-top:22px}
+.hero-products{text-align:left;margin-top:clamp(32px,3.6vw,54px)}
+h1{font-size:clamp(42px,6vw,104px);line-height:1.05;margin:24px 0 18px;letter-spacing:-.03em}h1 .grad{background:linear-gradient(90deg,#8fc0ff,#c4a6ff,#7ee8c3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:920px;margin:0 auto;color:var(--muted);font-size:clamp(17px,1.35vw,21px);line-height:1.75}.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}.meta{color:#8492b0;font-size:14px;margin-top:16px}
 .shot{margin:48px auto 0;border:1px solid var(--line);border-radius:30px;overflow:hidden;box-shadow:0 34px 90px rgba(0,0,0,.5);background:#0b1120}.shot img{width:100%;display:block}
-section{padding:72px 0 8px}h2{font-size:clamp(30px,4.5vw,46px);margin:0 0 12px;letter-spacing:-.02em}.sub{color:var(--muted);line-height:1.75;max-width:760px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}.card{padding:26px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);backdrop-filter:blur(18px)}.card .ico{font-size:28px}.card h3{margin:14px 0 8px;font-size:19px}.card p{color:var(--muted);line-height:1.7;margin:0}
-.split{display:grid;grid-template-columns:1fr 1.25fr;gap:36px;align-items:center;margin-top:30px}.split img{width:100%;border-radius:24px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.42)}
-ul.tick{list-style:none;padding:0;color:var(--muted);line-height:2.05}ul.tick li:before{content:"✓ ";color:var(--green);font-weight:800}
-.download{margin-top:36px;padding:38px;border-radius:32px;border:1px solid rgba(140,170,255,.35);background:linear-gradient(135deg,rgba(79,140,255,.17),rgba(139,108,255,.13));display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.download h3{font-size:28px;margin:0 0 8px}.download p{color:var(--muted);margin:0;line-height:1.7}.hash{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#8492b0;word-break:break-all;max-width:620px}
+section{padding:clamp(56px,6vw,100px) 0 8px}h2{font-size:clamp(30px,3.4vw,54px);margin:0 0 12px;letter-spacing:-.02em;line-height:1.18}.sub{color:var(--muted);line-height:1.75;max-width:880px;font-size:clamp(16px,1.1vw,18px)}
+/* Card grids stretch to fill the full content width at every viewport size. */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(16px,1.6vw,24px);margin-top:34px}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{padding:clamp(24px,2vw,34px);border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);backdrop-filter:blur(18px);min-width:0}.card .ico{font-size:28px}.card h3{margin:14px 0 8px;font-size:19px}.card p{color:var(--muted);line-height:1.7;margin:0}
+/* Image/text splits span the whole width; .flip mirrors the wide image column. */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,4vw,76px);align-items:center;margin-top:clamp(38px,4.5vw,68px)}
+.split.flip{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.split>*{min-width:0}.split h2{font-size:clamp(28px,2.7vw,44px)}
+.split img{width:100%;height:auto;display:block;border-radius:24px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.42)}
+ul.tick{list-style:none;padding:0;color:var(--muted);line-height:2.05;font-size:clamp(15px,1.05vw,17px)}ul.tick li:before{content:"✓ ";color:var(--green);font-weight:800}
+.download{margin-top:36px;padding:clamp(28px,3.5vw,54px);border-radius:32px;border:1px solid rgba(140,170,255,.35);background:linear-gradient(135deg,rgba(79,140,255,.17),rgba(139,108,255,.13));display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.download>div{flex:1 1 520px;min-width:0}.download .btn{white-space:nowrap}
+.download h3{font-size:28px;margin:0 0 8px}.download p{color:var(--muted);margin:0;line-height:1.7}.hash{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#8492b0;word-break:break-all}
 details{border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin-top:12px;background:var(--panel)}summary{cursor:pointer;font-weight:700}details p{color:var(--muted);line-height:1.75}
 footer{margin-top:84px;padding:34px 0 46px;border-top:1px solid var(--line);color:#8492b0;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:14px}
-@media(max-width:820px){nav .links{display:none}.grid{grid-template-columns:1fr}.split{grid-template-columns:1fr}.hero{padding-top:54px}section{padding-top:52px}}
+@media(max-width:1200px){.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){nav .links{display:none}nav .links + .btn{margin-left:auto}.split,.split.flip{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.grid-2{grid-template-columns:minmax(0,1fr)}section{padding-top:52px}nav{top:10px;margin-top:10px;padding:10px 12px}.logo{font-size:18px}.mark{width:32px;height:32px}.hero-main{border-radius:26px}}
+@media(max-width:640px){.grid,.grid-4{grid-template-columns:minmax(0,1fr)}footer{flex-direction:column}}
+@media(max-width:420px){.card{padding:22px}.download{padding:24px}.download h3{font-size:24px}.hash{font-size:11px}details{padding:16px 18px}.btn{padding:12px 18px}.btn.small{padding:9px 15px}}
 
 .reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
 .reveal.in{opacity:1;transform:none}
@@ -50,12 +68,12 @@ footer{margin-top:84px;padding:34px 0 46px;border-top:1px solid var(--line);colo
   <a class="btn primary small" href="#download">下载</a>
 </nav>
 
-<header class="hero" style="position:relative;border-radius:34px;overflow:hidden;padding:96px 34px 54px;margin-top:22px;background:linear-gradient(180deg,rgba(5,8,18,.28),rgba(5,8,18,.82)),url(hero.jpg) center/cover">
+<header class="hero hero-main" style="background:linear-gradient(180deg,rgba(5,8,18,.28),rgba(5,8,18,.82)),url(hero.jpg) center/cover">
   <span class="badge">为室内设计师打造 · 完全离线 · Windows</span>
   <h1>光落之处，<br><span class="grad">皆是生活。</span></h1>
   <p>我们相信，好的空间不是堆出来的，是光、材质与生活习惯慢慢磨合出来的。设计师的时间应该花在感受空间上，而不是翻文件夹、找模型、对图纸。所以我们做了这两个工具——把重复劳动交给软件，把灵感留给人。</p>
   <p style="font-size:14px;color:#c8d4ee;margin-top:14px">—— 一个室内设计师写给同行的工具</p>
-  <div class="grid" style="grid-template-columns:repeat(2,1fr);text-align:left;margin-top:40px">
+  <div class="grid grid-2 hero-products">
     <a class="card" href="#lumavault" style="display:block;background:rgba(8,12,26,.66)">
       <div class="ico">🗄️</div><h3 style="font-size:24px">LumaVault</h3>
       <p>本地资源管理器。模型、材质、贴图、HDRI 一处管理，3ds Max / SketchUp / AutoCAD / D5 四个工作空间一键切换。</p>
@@ -73,7 +91,7 @@ footer{margin-top:84px;padding:34px 0 46px;border-top:1px solid var(--line);colo
 <section id="lumavault">
   <h2>LumaVault — 一个资源库，四个工作空间</h2>
   <p class="sub">顶部一键切换工作空间，每个软件有自己专属的界面与功能，资源库共享。哪个软件干活，就切到哪个空间，互不干扰。</p>
-  <div class="grid" style="grid-template-columns:repeat(4,1fr)">
+  <div class="grid grid-4">
     <div class="card"><div class="ico">🧊</div><h3>3ds Max 空间</h3><p>双击合并模型、落地对齐、贴图自动修复、一键赋材质，侧栏 135 条命令。</p></div>
     <div class="card"><div class="ico">🏠</div><h3>SketchUp 空间</h3><p>模型与材质直达场景，预览自动生成，批量导入不卡顿。</p></div>
     <div class="card"><div class="ico">📐</div><h3>AutoCAD 空间</h3><p>图块、素材、图纸资源统一管理，一键插入当前图纸。</p></div>
@@ -85,19 +103,19 @@ footer{margin-top:84px;padding:34px 0 46px;border-top:1px solid var(--line);colo
   <h2>亮点功能</h2>
   <p class="sub">每一个功能，都来自真实工作里的一个痛点。</p>
   <div class="split">
-    <div><h2 style="font-size:32px">工作空间，一键切换</h2>
+    <div><h2>工作空间，一键切换</h2>
     <p class="sub">3ds Max、SketchUp、AutoCAD、D5、素材管理——每个软件一个专属空间，各记各的分类与布局，资源库共享。切换只是一次点击，思路不断线。</p>
     <ul class="tick"><li>拼音模糊搜索，「sf」直达沙发</li><li>双击合并进场景，落地对齐、贴图自动修复</li><li>以图搜图、按主色搜索</li></ul></div>
     <img src="main.jpg" alt="LumaVault 主界面">
   </div>
-  <div class="split">
+  <div class="split flip">
     <img src="multiroot.jpg" alt="多地址文件夹管理">
-    <div><h2 style="font-size:32px">多地址文件夹，统一管理</h2>
+    <div><h2>多地址文件夹，统一管理</h2>
     <p class="sub">D 盘模型库、E 盘材质库、移动硬盘一起挂进来，统一扫描、统一搜索。只建索引，不动你的分类结构；硬盘没插时路径标红，不报错。</p>
     <ul class="tick"><li>智能整理：查重、失效检测、换盘重连</li><li>收藏、最近、项目收藏夹</li><li>自动备份、删除进回收站、多层撤销</li></ul></div>
   </div>
   <div class="split">
-    <div><h2 style="font-size:32px">液态玻璃，顺手好看</h2>
+    <div><h2>液态玻璃，顺手好看</h2>
     <p class="sub">深色、浅色、高对比四主题，跟随系统；弹簧动画、命令面板、全局热键。中英双语，界面与帮助全覆盖。</p>
     <ul class="tick"><li>冷启动不到一秒，一万资产搜索毫秒级</li><li>完全离线，数据只在本机</li></ul></div>
     <img src="settings.jpg" alt="LumaVault 设置中心">
@@ -121,7 +139,7 @@ footer{margin-top:84px;padding:34px 0 46px;border-top:1px solid var(--line);colo
 </section>
 
 <section id="workflow">
-  <div class="split">
+  <div class="split flip">
     <img src="multiroot.jpg" alt="多地址文件夹管理">
     <div>
       <h2>不止 Max，全工作流打通</h2>
@@ -168,7 +186,7 @@ footer{margin-top:84px;padding:34px 0 46px;border-top:1px solid var(--line);colo
 
 <section id="changelog">
   <h2>更新日志</h2>
-  <div class="grid" style="grid-template-columns:repeat(2,1fr)">
+  <div class="grid grid-2">
     <div class="card"><h3>LumaVault 3.0</h3><p>正式版首发：四工作空间切换、多地址文件夹、拼音搜索、PBR 制作、以图搜图、智能整理、液态玻璃界面、中英双语。Windows 安装程序发布。</p></div>
     <div class="card"><h3>X-批打印</h3><p>即将发布，版本号按发布日期命名（如 2026.12.27）。首版更新日志随发布同步上线。</p></div>
   </div>

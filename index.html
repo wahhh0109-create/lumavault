@@ -206,10 +206,10 @@ footer{margin-top:84px;padding:34px 0 46px;border-top:1px solid var(--line);colo
 
 <section id="changelog"><h2>更新日志</h2><p class="sub">每一次更新，都为少翻一个文件夹。</p><style>
 .tl{max-width:980px;margin:36px auto 0;position:relative;padding-left:210px}
-.tl:before{content:"";position:absolute;left:178px;top:8px;bottom:8px;width:1px;background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.06))}
+.tl:before{content:"";position:absolute;left:118px;top:8px;bottom:8px;width:1px;background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.06))}
 .tl-item{position:relative;padding:0 0 44px}
 .tl-item:before{content:"";position:absolute;left:-38px;top:10px;width:11px;height:11px;border-radius:50%;background:#7cc4ff;box-shadow:0 0 0 5px rgba(124,196,255,.16)}
-.tl-meta{position:absolute;left:-210px;top:2px;width:150px;text-align:right}
+.tl-meta{position:absolute;left:-150px;top:2px;width:110px;text-align:right}
 .tl-date{color:#9fb0cc;font-size:14px}
 .tl-ver{font-size:22px;font-weight:700;margin-top:2px}
 .pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;margin:0 6px 10px 0}
@@ -217,7 +217,7 @@ footer{margin-top:84px;padding:34px 0 46px;border-top:1px solid var(--line);colo
 .tl-item h3{font-size:26px;margin:0 0 10px}
 .tl-item ul{margin:0;padding-left:20px;color:#c6d2e8;line-height:1.9}
 @media(max-width:760px){.tl{padding-left:28px}.tl:before{left:5px}.tl-meta{position:static;text-align:left;width:auto;margin-bottom:8px}.tl-item:before{left:-28px}}
-</style><div class="tl"><div class="tl-item"><div class="tl-meta"><div class="tl-date">2026-12-27</div><div class="tl-ver">X-批打印 2026.12.27</div></div><span class="pill p-new">新增</span><span class="pill p-opt">优化</span><h3>打印前，先预检一遍</h3><ul><li>打印前预检报告：图号重复、纸张未定、输出重名、缺字体，打印前一次查清</li><li>PDF+DWF / PDF+PNG 双格式同时输出</li><li>双语图签标签自动过滤，纸张统计更细（占比、折合 A0、横竖版）</li><li>深色液态玻璃主题，可切换浅色</li></ul></div><div class="tl-item"><div class="tl-meta"><div class="tl-date">2026-12-27</div><div class="tl-ver">LumaVault 3.0.3</div></div><span class="pill p-fix">修复</span><h3>按钮能点了，启动页安静了</h3><ul><li>修复底部按钮与搜索历史点击无响应</li><li>搜索历史横排两排，一眼看全</li><li>极简深意启动页，深浅主题都看得清</li></ul></div><div class="tl-item"><div class="tl-meta"><div class="tl-date">2026-12-27</div><div class="tl-ver">LumaVault 3.0</div></div><span class="pill p-new">新增</span><h3>正式版首发</h3><ul><li>Max / SketchUp / AutoCAD / D5 四工作空间</li><li>多地址文件夹、拼音搜索、以图搜图、智能整理</li><li>PBR 材质制作、液态玻璃界面、中英双语</li><li>完全离线，不动你原有分类</li></ul></div></div></section>
+</style><div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start"><div><h3 style="font-size:24px;margin:0 0 18px">LumaVault</h3><div class="tl" style="padding-left:150px"><div class="tl-item"><div class="tl-meta"><div class="tl-date">2026-12-27</div><div class="tl-ver">LumaVault 3.0.3</div></div><span class="pill p-fix">修复</span><h3>按钮能点了，启动页安静了</h3><ul><li>修复底部按钮与搜索历史点击无响应</li><li>搜索历史横排两排，一眼看全</li><li>极简深意启动页，深浅主题都看得清</li></ul></div><div class="tl-item"><div class="tl-meta"><div class="tl-date">2026-12-27</div><div class="tl-ver">LumaVault 3.0</div></div><span class="pill p-new">新增</span><h3>正式版首发</h3><ul><li>Max / SketchUp / AutoCAD / D5 四工作空间</li><li>多地址文件夹、拼音搜索、以图搜图、智能整理</li><li>PBR 材质制作、液态玻璃界面、中英双语</li><li>完全离线，不动你原有分类</li></ul></div></div></div><div><h3 style="font-size:24px;margin:0 0 18px">X-批打印</h3><div class="tl" style="padding-left:150px"><div class="tl-item"><div class="tl-meta"><div class="tl-date">2026-12-27</div><div class="tl-ver">X-批打印 2026.12.27</div></div><span class="pill p-new">新增</span><span class="pill p-opt">优化</span><h3>打印前，先预检一遍</h3><ul><li>打印前预检报告：图号重复、纸张未定、输出重名、缺字体，打印前一次查清</li><li>PDF+DWF / PDF+PNG 双格式同时输出</li><li>双语图签标签自动过滤，纸张统计更细（占比、折合 A0、横竖版）</li><li>深色液态玻璃主题，可切换浅色</li></ul></div></div></div></div></section>
 
 <section id="feedback">
   <h2>反馈与建议</h2>
@@ -270,6 +270,6 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('section,.split,.card,.download,details').forEach(el=>{el.classList.add('reveal');io.observe(el)});
 addEventListener('scroll',()=>{const h=document.querySelector('.hero');if(h)h.style.backgroundPositionY=(scrollY*.35)+'px'},{passive:true});
 </script>
-<script>if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash)addEventListener('load',()=>scrollTo(0,0));</script>
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';history.replaceState(null,'',location.pathname);scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0));document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});history.replaceState(null,'',location.pathname)}}));</script>
 </body>
 </html>

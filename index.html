@@ -37,7 +37,7 @@ section{padding:clamp(56px,6vw,100px) 0 8px}h2{font-size:clamp(30px,3.4vw,54px);
 .split>*{min-width:0}.split h2{font-size:clamp(28px,2.7vw,44px)}
 .split img{width:100%;height:auto;display:block;border-radius:24px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.42)}
 ul.tick{list-style:none;padding:0;color:var(--muted);line-height:2.05;font-size:clamp(15px,1.05vw,17px)}ul.tick li:before{content:"✓ ";color:var(--green);font-weight:800}
-.download{margin-top:36px;padding:clamp(28px,3.5vw,54px);border-radius:32px;border:1px solid rgba(140,170,255,.35);background:linear-gradient(135deg,rgba(79,140,255,.17),rgba(139,108,255,.13));display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.download{height:100%;margin-top:36px;padding:clamp(28px,3.5vw,54px);border-radius:32px;border:1px solid rgba(140,170,255,.35);background:linear-gradient(135deg,rgba(79,140,255,.17),rgba(139,108,255,.13));display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .download>div{flex:1 1 520px;min-width:0}.download .btn{white-space:nowrap}
 .download h3{font-size:28px;margin:0 0 8px}.download p{color:var(--muted);margin:0;line-height:1.7}.hash{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#8492b0;word-break:break-all}
 details{border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin-top:12px;background:var(--panel)}summary{cursor:pointer;font-weight:700}details p{color:var(--muted);line-height:1.75}
@@ -59,6 +59,8 @@ footer{margin-top:84px;padding:34px 0 46px;border-top:1px solid var(--line);colo
 @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero h1,.hero p{animation:none}}
 .split img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:24px;display:block}
+@media(max-width:900px){.download-grid{grid-template-columns:1fr!important}}
+.download{display:flex;flex-direction:column;justify-content:space-between;gap:18px}
 </style>
 </head>
 <body>
@@ -160,19 +162,19 @@ footer{margin-top:84px;padding:34px 0 46px;border-top:1px solid var(--line);colo
 <section id="xprint">
   <h2>X-批打印 — AutoCAD 图纸批量出图</h2>
   <p class="sub">整套施工图，一次设置、整套出图。图框自动识别、任意比例与加长图、合并书签、水印盖章、断点续打——把出图这件重复劳动，彻底交给软件。支持 AutoCAD 2012–2027，完全离线。</p>
-  <div class="split" style="margin-top:36px">
-    <div><h3 style="font-size:26px;margin:0 0 10px">整套图纸，一屏掌控</h3><p class="sub">图纸列表、预览、打印设置同屏完成。勾选要出的图，设定纸张与比例，剩下的交给 X-批打印。</p>
+  <div class="split" style="margin-top:36px"><div><h3 style="font-size:26px;margin:0 0 10px">整套图纸，一屏掌控</h3><p class="sub">图纸列表、预览、打印设置同屏完成。勾选要出的图，设定纸张与比例，剩下的交给 X-批打印。</p>
     <ul class="tick"><li>图框自动识别，清单一目了然</li><li>预览即所见，出图不返工</li><li>设置一次，整套统一</li></ul></div>
     <img src="xprint.jpg" alt="X-批打印界面">
   </div>
   <div class="split" style="margin-top:56px"><div><h3 style="font-size:30px;margin:0 0 12px">五大打印入口，整套出图</h3><p class="sub">图框库、动态块、三点图签、矩形扫描——整套施工图一次设置、整套出图。</p><ul class="tick"><li>图框自动识别，清单一目了然</li><li>任意比例与加长图自动适配</li><li>设置一次，整套统一</li></ul></div><img src="x1.jpg" alt="五大打印入口，整套出图"></div>
-<div class="split" style="margin-top:56px"><img src="x2.jpg" alt="预览即所见，出图不返工"><div><h3 style="font-size:30px;margin:0 0 12px">预览即所见，出图不返工</h3><p class="sub">出图前先预览，图幅、比例、方向一目了然，问题图纸提前发现。</p><ul class="tick"><li>多格式输出：PDF / DWF / PNG / JPG / PLT / EPS</li><li>DWG 拆图，合并 PDF 带书签</li><li>外参候选诊断，出图前排雷</li></ul></div></div>
+<div class="split flip" style="margin-top:56px"><img src="x2.jpg" alt="预览即所见，出图不返工"><div><h3 style="font-size:30px;margin:0 0 12px">预览即所见，出图不返工</h3><p class="sub">出图前先预览，图幅、比例、方向一目了然，问题图纸提前发现。</p><ul class="tick"><li>多格式输出：PDF / DWF / PNG / JPG / PLT / EPS</li><li>DWG 拆图，合并 PDF 带书签</li><li>外参候选诊断，出图前排雷</li></ul></div></div>
 <div class="split" style="margin-top:56px"><div><h3 style="font-size:30px;margin:0 0 12px">水印盖章，清单标红</h3><p class="sub">批量水印、图章、清单编辑标红，纸张统计一键导出 Excel。</p><ul class="tick"><li>断点续打，中断不用重来</li><li>整套图纸不漏一张</li><li>出图记录可追溯</li></ul></div><img src="x3.jpg" alt="水印盖章，清单标红"></div>
-<div class="split" style="margin-top:56px"><img src="x4.jpg" alt="全版本兼容，完全离线"><div><h3 style="font-size:30px;margin:0 0 12px">全版本兼容，完全离线</h3><p class="sub">AutoCAD 2012–2027 自动识别年份，一键安装；不联网、不上传图纸。</p><ul class="tick"><li>DLL 自动进受信任目录</li><li>施工图只在你自己的电脑里</li><li>与 LumaVault 同站发布、统一更新</li></ul></div></div>
+<div class="split flip" style="margin-top:56px"><img src="x4.jpg" alt="全版本兼容，完全离线"><div><h3 style="font-size:30px;margin:0 0 12px">全版本兼容，完全离线</h3><p class="sub">AutoCAD 2012–2027 自动识别年份，一键安装；不联网、不上传图纸。</p><ul class="tick"><li>DLL 自动进受信任目录</li><li>施工图只在你自己的电脑里</li><li>与 LumaVault 同站发布、统一更新</li></ul></div></div>
 </section>
 
 <section id="download">
   <h2>下载</h2>
+  <div class="download-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch">
   <div class="download">
     <div>
       <h3>LumaVault 3.0.0</h3>
@@ -194,6 +196,7 @@ footer{margin-top:84px;padding:34px 0 46px;border-top:1px solid var(--line);colo
     <a class="btn" href="https://github.com/wahhh0109-create/lumavault/releases/download/xprint-2026.12.27/X-.-.-v2026.12.27.exe">GitHub 原站下载</a>
     </div>
   </div>
+</div>
 </section>
 
 

@@ -5,7 +5,7 @@ on:
   push:
     paths:
       - ".github/workflows/build-installer.yml"
-      - "LumaVault_3.0.3.zip"
+      - "LumaVault_3.0.4.zip"
 
 permissions:
   contents: write
@@ -25,38 +25,38 @@ jobs:
 
       - name: Unzip source
         shell: pwsh
-        run: Expand-Archive -Path LumaVault_3.0.3.zip -DestinationPath src -Force
+        run: Expand-Archive -Path LumaVault_3.0.4.zip -DestinationPath src -Force
 
       - name: Install dependencies
         shell: pwsh
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -r src/LumaVault_3.0.3/requirements.txt
+          python -m pip install -r src/LumaVault_3.0.4/requirements.txt
 
       - name: Build installer
         shell: pwsh
-        working-directory: src/LumaVault_3.0.3
+        working-directory: src/LumaVault_3.0.4
         run: python build_release.py --tk-python (Get-Command python).Source
 
       - name: Show output
         shell: pwsh
-        run: Get-ChildItem src/LumaVault_3.0.3/dist
+        run: Get-ChildItem src/LumaVault_3.0.4/dist
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: LumaVault_Setup_3.0.3
-          path: src/LumaVault_3.0.3/dist/LumaVault_Setup_3.0.3.exe
+          name: LumaVault_Setup_3.0.4
+          path: src/LumaVault_3.0.4/dist/LumaVault_Setup_3.0.4.exe
 
       - name: Publish release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $exe = "src/LumaVault_3.0.3/dist/LumaVault_Setup_3.0.3.exe"
-          gh release view v3.0.3 2>$null
+          $exe = "src/LumaVault_3.0.4/dist/LumaVault_Setup_3.0.4.exe"
+          gh release view v3.0.4 2>$null
           if ($LASTEXITCODE -ne 0) {
-            gh release create v3.0.3 $exe --title "LumaVault 3.0.3" --notes "Windows installer. Download LumaVault_Setup_3.0.3.exe and run it."
+            gh release create v3.0.4 $exe --title "LumaVault 3.0.4" --notes "Windows installer. Download LumaVault_Setup_3.0.4.exe and run it."
           } else {
-            gh release upload v3.0.3 $exe --clobber
+            gh release upload v3.0.4 $exe --clobber
           }

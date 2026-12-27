@@ -64,7 +64,7 @@ footer{margin-top:84px;padding:34px 0 46px;border-top:1px solid var(--line);colo
 .download-grid .download{padding:34px;min-height:0;height:100%;box-sizing:border-box}
 .download .btn{align-self:flex-start}
 .download-grid .download>div{flex:none;width:100%}
-.download-grid .download{margin-top:0;align-items:flex-start}
+.download-grid .download{margin:0!important;align-items:flex-start;transform:none!important}
 .dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}.dl-grid>*{height:100%;display:flex;flex-direction:column}.dl-grid .cta{margin-top:auto}@media(max-width:900px){.dl-grid{grid-template-columns:1fr}}</style>
 </head>
 <body>
@@ -267,7 +267,7 @@ footer{margin-top:84px;padding:34px 0 46px;border-top:1px solid var(--line);colo
 </div>
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('section,.split,.card,.download,details').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+document.querySelectorAll('section,.split,.card,details').forEach(el=>{el.classList.add('reveal');io.observe(el)});
 addEventListener('scroll',()=>{const h=document.querySelector('.hero');if(h)h.style.backgroundPositionY=(scrollY*.35)+'px'},{passive:true});
 </script>
 <script>if('scrollRestoration' in history)history.scrollRestoration='manual';history.replaceState(null,'',location.pathname);scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0));document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});history.replaceState(null,'',location.pathname)}}));</script>

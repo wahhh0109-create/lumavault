@@ -214,11 +214,19 @@ footer{margin-top:84px;padding:34px 0 46px;border-top:1px solid var(--line);colo
 
 <section id="feedback">
   <h2>反馈与建议</h2>
-  <p class="sub">遇到问题或有好想法，告诉我们。反馈会直接进入修复流程，修好后发布新版本并在此更新日志说明。</p>
-  <div class="cta" style="justify-content:flex-start">
-    <a class="btn primary" href="https://github.com/wahhh0109-create/lumavault/issues/new?title=%5BLumaVault%5D%20%E5%8F%8D%E9%A6%88%EF%BC%9A&body=%E8%BD%AF%E4%BB%B6%E7%89%88%E6%9C%AC%EF%BC%9A%0A%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%EF%BC%9A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A%E5%A4%8D%E7%8E%B0%E6%AD%A5%E9%AA%A4%EF%BC%9A">反馈 LumaVault 问题</a>
-    <a class="btn" href="https://github.com/wahhh0109-create/lumavault/issues/new?title=%5BX-%E6%89%B9%E6%89%93%E5%8D%B0%5D%20%E5%8F%8D%E9%A6%88%EF%BC%9A&body=%E8%BD%AF%E4%BB%B6%E7%89%88%E6%9C%AC%EF%BC%9A%0AAutoCAD%20%E7%89%88%E6%9C%AC%EF%BC%9A%0A%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0%EF%BC%9A%0A%E5%A4%8D%E7%8E%B0%E6%AD%A5%E9%AA%A4%EF%BC%9A">反馈 X-批打印 问题</a>
+  <p class="sub">不用注册、不用梯子。填好点发送，会打开你的邮箱发给我们；反馈直接进入修复流程，修好后发布新版本并在此更新日志说明。</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:900px">
+    <select id="fb-product" style="padding:14px;border-radius:14px;background:#141b2e;color:#fff;border:1px solid rgba(255,255,255,.18)"><option>LumaVault</option><option>X-批打印</option></select>
+    <input id="fb-version" placeholder="软件版本（如 3.0.5 / AutoCAD 2024）" style="padding:14px;border-radius:14px;background:#141b2e;color:#fff;border:1px solid rgba(255,255,255,.18)">
+    <textarea id="fb-body" rows="5" placeholder="问题描述 / 建议（怎么复现、期望效果）" style="grid-column:1/-1;padding:14px;border-radius:14px;background:#141b2e;color:#fff;border:1px solid rgba(255,255,255,.18)"></textarea>
+    <input id="fb-contact" placeholder="你的邮箱/微信（可选，方便回复）" style="padding:14px;border-radius:14px;background:#141b2e;color:#fff;border:1px solid rgba(255,255,255,.18)">
+    <button class="btn primary" onclick="sendFeedback()">发送反馈</button>
   </div>
+  <p class="sub" style="margin-top:14px">也可以直接发邮件到 hhh-muse-4957@muse.ai。</p>
+  <script>function sendFeedback(){var p=document.getElementById('fb-product').value,v=document.getElementById('fb-version').value,b=document.getElementById('fb-body').value,c=document.getElementById('fb-contact').value;location.href='mailto:hhh-muse-4957@muse.ai?subject='+encodeURIComponent('['+p+'] 反馈')+'&body='+encodeURIComponent('软件：'+p+'
+版本：'+v+'
+问题/建议：'+b+'
+联系方式：'+c)}</script>
 </section>
 
 <section id="faq">

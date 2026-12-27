@@ -159,6 +159,11 @@ footer{margin-top:84px;padding:34px 0 46px;border-top:1px solid var(--line);colo
 <section id="xprint">
   <h2>X-批打印 — AutoCAD 图纸批量出图</h2>
   <p class="sub">整套施工图，一次设置、整套出图。图框自动识别、任意比例与加长图、合并书签、水印盖章、断点续打——把出图这件重复劳动，彻底交给软件。支持 AutoCAD 2012–2027，完全离线。</p>
+  <div class="split" style="margin-top:36px">
+    <div><h3 style="font-size:26px;margin:0 0 10px">整套图纸，一屏掌控</h3><p class="sub">图纸列表、预览、打印设置同屏完成。勾选要出的图，设定纸张与比例，剩下的交给 X-批打印。</p>
+    <ul class="tick"><li>图框自动识别，清单一目了然</li><li>预览即所见，出图不返工</li><li>设置一次，整套统一</li></ul></div>
+    <img src="xprint.jpg" alt="X-批打印界面">
+  </div>
   <div class="grid grid-4" style="margin-top:36px">
     <div class="card"><div class="ico">🖨️</div><h3>五大打印入口</h3><p>图框库、动态块、三点图签、矩形扫描，整套图纸一键批量出图。</p></div>
     <div class="card"><div class="ico">📐</div><h3>任意比例与加长图</h3><p>非标图幅自动适配，比例、纸张、方向一次设定，整套统一。</p></div>
@@ -206,10 +211,26 @@ footer{margin-top:84px;padding:34px 0 46px;border-top:1px solid var(--line);colo
 
 <section id="faq">
   <h2>常见问题</h2>
-  <details><summary>会改动我现有的文件夹分类吗？</summary><p>不会。LumaVault 只建立本地索引并引用原路径，不移动、不重命名你的文件。文件管理操作都需要你明确触发，且可撤销或进回收站。</p></details>
-  <details><summary>需要联网吗？</summary><p>不需要。日常使用完全离线，索引、缩略图、收藏标签都保存在本机。</p></details>
-  <details><summary>支持哪些软件？</summary><p>3ds Max 2021–2027 完整桥接，另支持 SketchUp、AutoCAD 与 D5 渲染器素材共享。材质支持 Corona 与 V-Ray。</p></details>
-  <details><summary>资源在多个硬盘上怎么办？</summary><p>在「资源文件夹（多地址）」里把每个文件夹都添加进来即可统一管理；移动硬盘未接入时路径会标红，不会报错崩溃。</p></details>
+  <div class="grid grid-2" style="margin-top:28px;align-items:start">
+    <div>
+      <h3 style="font-size:22px;margin:0 0 6px">LumaVault</h3>
+      <details><summary>会改动我现有的文件夹分类吗？</summary><p>不会。存量资源以引用原路径为主，不搬动、不重命名、不重组你的分类；文件管理操作都由你明确触发，可撤销、进回收站。</p></details>
+      <details><summary>需要联网吗？</summary><p>不需要。完全离线运行，资源、索引、收藏都在你自己的电脑里。</p></details>
+      <details><summary>支持哪些软件和版本？</summary><p>3ds Max 2021–2027 完整桥接（合并模型、赋材质、贴图修复）；SketchUp 素材库与组件联动；AutoCAD 图纸与图块管理；D5 渲染器素材共享。材质支持 Corona 与 V-Ray，含 PBR 制作。</p></details>
+      <details><summary>资源在多个硬盘上怎么办？</summary><p>支持多地址文件夹：多个硬盘、多个目录一起加入统一管理，换硬盘可一键修复路径。</p></details>
+      <details><summary>搜索怎么用？</summary><p>支持中文、拼音全拼与首字母、自然语言筛选，如「红色沙发 4星以上」。</p></details>
+      <details><summary>升级会丢收藏和标签吗？</summary><p>不会。覆盖安装自动迁移数据；升级前建议先备份旧版数据。</p></details>
+    </div>
+    <div>
+      <h3 style="font-size:22px;margin:0 0 6px">X-批打印</h3>
+      <details><summary>支持哪些 AutoCAD 版本？</summary><p>AutoCAD 2012–2027 全档支持，安装时自动识别年份；DLL 自动进受信任目录。</p></details>
+      <details><summary>需要联网吗？</summary><p>不需要。完全离线，图纸不上传，只在你自己的电脑里处理。</p></details>
+      <details><summary>能输出哪些格式？</summary><p>PDF / DWF / PNG / JPG / PLT / EPS，支持 DWG 拆图，合并 PDF 带书签。</p></details>
+      <details><summary>图框不标准、加长图怎么办？</summary><p>任意比例与加长图自动适配；图框库、动态块、三点图签、矩形扫描多种识别方式。</p></details>
+      <details><summary>打印到一半中断了怎么办？</summary><p>支持断点续打，从中断处继续，整套图纸不漏一张。</p></details>
+      <details><summary>能加水印和盖章吗？</summary><p>能。批量水印、图章、清单编辑标红，纸张统计可导出 Excel。</p></details>
+    </div>
+  </div>
 </section>
 
 <footer>

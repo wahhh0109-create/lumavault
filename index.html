@@ -4,119 +4,294 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>光屿 LUMIA — LumaVault 与 X-批打印</title>
-<meta name="description" content="LumaVault 是为室内设计师打造的完全离线本地资源管理器：模型、材质、贴图、HDRI 一处管理，拼音搜索，双击合并进 3ds Max，PBR 材质制作。">
+<meta name="description" content="LumaVault 是为室内设计师打造的完全离线本地资源管理器：模型、材质、贴图、HDRI 一处管理，拼音搜索，双击合并进 3ds Max，PBR 材质制作。X-批打印为 AutoCAD 图纸批量出图。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236ea8ff'/%3E%3Cstop offset='1' stop-color='%23b388ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='8' y='8' width='84' height='84' rx='24' fill='url(%23g)'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EL%3C/text%3E%3C/svg%3E">
 <style>
-:root{--bg:#070b16;--panel:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--text:#f4f7ff;--muted:#a9b4cc;--blue:#6ea8ff;--violet:#b388ff;--green:#53d7a4;--radius:26px;--gutter:clamp(16px,2.6vw,52px)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
-body:before{content:"";position:fixed;inset:-20%;background:radial-gradient(circle at 18% 8%,rgba(80,130,255,.34),transparent 34%),radial-gradient(circle at 84% 16%,rgba(166,104,255,.28),transparent 32%),radial-gradient(circle at 55% 92%,rgba(46,196,166,.16),transparent 36%);filter:blur(28px);z-index:-1}
-a{color:inherit;text-decoration:none}img{max-width:100%}
-/* Full-width layout: fill the viewport, keep only a comfortable gutter.
-   The 2400px cap only kicks in on ultra-wide monitors so text lines stay readable. */
-.wrap{width:min(2400px,calc(100% - (var(--gutter) * 2)));margin-inline:auto}
-nav{position:sticky;top:14px;z-index:10;margin-top:14px;padding:12px clamp(14px,1.6vw,24px);display:flex;align-items:center;gap:clamp(14px,2vw,28px);background:rgba(10,15,30,.62);border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(22px) saturate(150%)}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;white-space:nowrap}.mark{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--violet));box-shadow:0 8px 24px rgba(110,140,255,.45)}
+:root{--bg:#05070f;--panel:rgba(255,255,255,.055);--line:rgba(255,255,255,.13);--text:#f5f7ff;--muted:#a9b4cc;--blue:#6ea8ff;--violet:#b388ff;--green:#53d7a4;--amber:#ffb340;--radius:28px;--gutter:clamp(14px,2.4vw,48px);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:-20%;background:radial-gradient(circle at 16% 6%,rgba(80,130,255,.32),transparent 34%),radial-gradient(circle at 86% 14%,rgba(166,104,255,.26),transparent 32%),radial-gradient(circle at 55% 96%,rgba(46,196,166,.15),transparent 36%);filter:blur(30px);z-index:-3}
+a{color:inherit;text-decoration:none}img{max-width:100%}button{font:inherit;color:inherit}::selection{background:rgba(110,168,255,.45)}
+.wrap{width:min(2400px,calc(100% - (var(--gutter)*2)));margin-inline:auto}
+/* 开屏加载 */
+#loader{position:fixed;inset:0;z-index:200;background:#04060d;display:grid;place-items:center;transition:opacity .8s var(--ease),visibility .8s}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+#loader .l-in{text-align:center}
+#loader .l-mark{font-size:54px;background:linear-gradient(120deg,#8fc0ff,#c4a6ff,#7ee8c3);-webkit-background-clip:text;background-clip:text;color:transparent;animation:pulse 1.4s var(--ease) infinite alternate}
+#loader .l-name{letter-spacing:.55em;text-indent:.55em;font-size:15px;color:#dbe6ff;margin-top:10px}
+#loader .l-bar{width:180px;height:2px;background:rgba(255,255,255,.14);margin:22px auto 0;border-radius:2px;overflow:hidden}
+#loader .l-bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,var(--blue),var(--violet));animation:load 1.1s var(--ease) infinite}
+@keyframes load{0%{transform:translateX(-110%)}100%{transform:translateX(460%)}}
+@keyframes pulse{from{opacity:.55;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
+/* 阅读进度 / 颗粒 / 光晕 */
+#progressBar{position:fixed;top:0;left:0;height:3px;width:0;z-index:150;background:linear-gradient(90deg,var(--blue),var(--violet),var(--green));box-shadow:0 0 14px rgba(120,160,255,.8)}
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");animation:grain 8s steps(10) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-2%)}80%{transform:translate(3%,3%)}}
+#cursorGlow{position:fixed;top:0;left:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(120,160,255,.14),rgba(160,110,255,.07) 42%,transparent 68%);mix-blend-mode:screen;will-change:transform}
+/* 导航 */
+nav{position:sticky;top:14px;z-index:100;margin-top:14px;padding:12px clamp(14px,1.6vw,24px);display:flex;align-items:center;gap:clamp(14px,2vw,28px);background:rgba(9,13,26,.62);border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(24px) saturate(160%)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;white-space:nowrap}
+.mark{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--violet));box-shadow:0 8px 24px rgba(110,140,255,.45)}
 nav .links{display:flex;gap:clamp(16px,1.8vw,26px);color:var(--muted);font-size:15px;margin-left:auto;white-space:nowrap}nav .links a:hover{color:#fff}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;border:1px solid var(--line);background:rgba(255,255,255,.07);transition:.2s;max-width:100%;text-align:center}.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.13)}
-.btn.primary{background:linear-gradient(135deg,#4f8cff,#8b6cff);border:0;box-shadow:0 12px 34px rgba(90,120,255,.42);color:#fff}.btn.small{padding:9px 17px}nav .btn{margin-left:auto;white-space:nowrap}nav .links + .btn{margin-left:0}
-.hero{text-align:center;padding:84px 0 42px}.badge{display:inline-block;padding:7px 14px;border:1px solid var(--line);border-radius:999px;color:#cfe0ff;background:rgba(255,255,255,.06);font-size:14px}
-.hero-main{position:relative;border-radius:34px;overflow:hidden;padding:clamp(64px,6.5vw,124px) clamp(20px,4.5vw,88px) clamp(40px,4vw,68px);margin-top:22px}
-.hero-products{text-align:left;margin-top:clamp(32px,3.6vw,54px)}
-h1{font-size:clamp(42px,6vw,104px);line-height:1.05;margin:24px 0 18px;letter-spacing:-.03em}h1 .grad{background:linear-gradient(90deg,#8fc0ff,#c4a6ff,#7ee8c3);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{max-width:920px;margin:0 auto;color:var(--muted);font-size:clamp(17px,1.35vw,21px);line-height:1.75}.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}.meta{color:#8492b0;font-size:14px;margin-top:16px}
-.shot{margin:48px auto 0;border:1px solid var(--line);border-radius:30px;overflow:hidden;box-shadow:0 34px 90px rgba(0,0,0,.5);background:#0b1120}.shot img{width:100%;display:block}
-section{padding:clamp(56px,6vw,100px) 0 8px}h2{font-size:clamp(30px,3.4vw,54px);margin:0 0 12px;letter-spacing:-.02em;line-height:1.18}.sub{color:var(--muted);line-height:1.75;max-width:880px;font-size:clamp(16px,1.1vw,18px)}
-/* Card grids stretch to fill the full content width at every viewport size. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;border:1px solid var(--line);background:rgba(255,255,255,.07);cursor:pointer;transition:background .25s,box-shadow .25s;max-width:100%;text-align:center;will-change:transform}
+.btn:hover{background:rgba(255,255,255,.14)}
+.btn.primary{background:linear-gradient(135deg,#4f8cff,#8b6cff);border:0;box-shadow:0 12px 34px rgba(90,120,255,.42);color:#fff}
+.btn.small{padding:9px 17px}nav .btn{margin-left:auto;white-space:nowrap}nav .links+.btn{margin-left:0}
+/* Hero */
+.hero{position:relative;text-align:center;border-radius:36px;overflow:hidden;margin-top:22px;padding:clamp(72px,7vw,140px) clamp(20px,4.5vw,88px) clamp(44px,4vw,72px);isolation:isolate;border:1px solid var(--line)}
+.hero-bg{position:absolute;inset:-12% 0;background:linear-gradient(180deg,rgba(5,8,18,.30),rgba(5,8,18,.86) 88%),url(hero.jpg) center/cover;z-index:-3;will-change:transform}
+.beam{position:absolute;top:-30%;height:170%;width:16vw;min-width:120px;z-index:-2;pointer-events:none;background:linear-gradient(180deg,rgba(255,236,190,.34),rgba(255,236,190,0) 72%);filter:blur(18px);transform:rotate(16deg);transform-origin:top center;animation:beam 9s ease-in-out infinite alternate}
+.beam.b1{left:12%}.beam.b2{left:46%;width:10vw;animation-delay:-3s;opacity:.75}.beam.b3{right:10%;animation-delay:-6s;opacity:.9}
+@keyframes beam{from{transform:rotate(12deg) translateX(-3vw);opacity:.55}to{transform:rotate(20deg) translateX(3vw);opacity:1}}
+.hero-giant{position:absolute;left:50%;bottom:-.16em;transform:translateX(-50%);z-index:-1;font-size:clamp(120px,22vw,420px);font-weight:900;letter-spacing:.02em;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.20);white-space:nowrap;pointer-events:none;will-change:transform}
+.badge{display:inline-block;padding:7px 15px;border:1px solid var(--line);border-radius:999px;color:#d7e4ff;background:rgba(8,12,26,.5);backdrop-filter:blur(14px);font-size:14px}
+h1{font-size:clamp(44px,6.4vw,112px);line-height:1.04;margin:26px 0 20px;letter-spacing:-.03em;text-shadow:0 10px 50px rgba(0,0,0,.45)}
+h1 .grad{background:linear-gradient(92deg,#9cc8ff,#cdb2ff 55%,#8df0cb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{max-width:940px;margin:0 auto;color:#c3cfe6;font-size:clamp(17px,1.35vw,21px);line-height:1.8}
+.hero .sign{font-size:14px;color:#c8d4ee;margin-top:16px}
+.hero-cards{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:clamp(44px,5vw,76px)}
+.hero-card{display:flex;align-items:center;gap:14px;text-align:left;padding:17px 23px;border-radius:22px;border:1px solid var(--line);background:rgba(8,12,26,.62);backdrop-filter:blur(18px);min-width:min(300px,100%);transition:transform .45s var(--ease),background .45s}
+.hero-card:hover{transform:translateY(-5px);background:rgba(16,24,48,.78)}
+.hero-card .ico{font-size:27px}.hero-card b{font-size:18px}.hero-card small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.hero-card .go{margin-left:auto;color:var(--blue);font-weight:700;white-space:nowrap}
+/* 数字计数 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);margin-top:clamp(22px,2.6vw,38px)}
+.stat{padding:clamp(20px,2vw,30px);border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);backdrop-filter:blur(16px);text-align:center}
+.stat .num{font-size:clamp(34px,3.6vw,58px);font-weight:850;letter-spacing:-.03em;background:linear-gradient(92deg,#9cc8ff,#cdb2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .lab{color:var(--muted);margin-top:6px;font-size:15px;line-height:1.55}
+/* 跑马灯 */
+.marquee{margin-top:clamp(26px,3vw,44px);border-block:1px solid var(--line);overflow:hidden;padding:16px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:marq 34s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{white-space:nowrap;padding:0 26px;color:#c9d6f2;font-size:clamp(16px,1.5vw,22px);font-weight:650}
+.marquee-track b{color:var(--blue);font-weight:400}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* 章节叙事 */
+section{padding:clamp(60px,6.5vw,110px) 0 8px;position:relative}
+.chapter{display:flex;align-items:flex-end;gap:clamp(16px,2.4vw,36px);margin-bottom:8px}
+.chapter .no{font-size:clamp(64px,8vw,140px);font-weight:900;line-height:.9;color:transparent;-webkit-text-stroke:1.5px rgba(140,175,255,.5);letter-spacing:-.04em}
+.chapter .kicker{color:var(--blue);letter-spacing:.34em;font-size:13px;font-weight:700;margin-bottom:10px}
+h2{font-size:clamp(30px,3.4vw,56px);margin:0 0 12px;letter-spacing:-.02em;line-height:1.16}
+.sub{color:var(--muted);line-height:1.78;max-width:920px;font-size:clamp(16px,1.1vw,18px)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(16px,1.6vw,24px);margin-top:34px}
-.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.card{padding:clamp(24px,2vw,34px);border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);backdrop-filter:blur(18px);min-width:0}.card .ico{font-size:28px}.card h3{margin:14px 0 8px;font-size:19px}.card p{color:var(--muted);line-height:1.7;margin:0}
-/* Image/text splits span the whole width; .flip mirrors the wide image column. */
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,4vw,76px);align-items:center;margin-top:clamp(38px,4.5vw,68px)}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{position:relative;padding:clamp(24px,2vw,34px);border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);backdrop-filter:blur(18px);min-width:0;overflow:hidden;transition:transform .45s var(--ease),background .45s}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(130,170,255,.18),transparent 46%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover{transform:translateY(-6px);background:rgba(255,255,255,.09)}.card:hover:before{opacity:1}
+.card .ico{font-size:28px}.card h3{margin:14px 0 8px;font-size:19px}.card p{color:var(--muted);line-height:1.72;margin:0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,4vw,76px);align-items:center;margin-top:clamp(40px,4.5vw,72px)}
 .split.flip{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
-.split>*{min-width:0}.split h2{font-size:clamp(28px,2.7vw,44px)}
-.split img{width:100%;height:auto;display:block;border-radius:24px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.42)}
-ul.tick{list-style:none;padding:0;color:var(--muted);line-height:2.05;font-size:clamp(15px,1.05vw,17px)}ul.tick li:before{content:"✓ ";color:var(--green);font-weight:800}
-.download{margin-top:36px;padding:clamp(28px,3.5vw,54px);border-radius:32px;border:1px solid rgba(140,170,255,.35);background:linear-gradient(135deg,rgba(79,140,255,.17),rgba(139,108,255,.13));display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.download>div{flex:1 1 520px;min-width:0}.download .btn{white-space:nowrap}
-.download h3{font-size:28px;margin:0 0 8px}.download p{color:var(--muted);margin:0;line-height:1.7}.hash{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#8492b0;word-break:break-all}
-details{border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin-top:12px;background:var(--panel)}summary{cursor:pointer;font-weight:700}details p{color:var(--muted);line-height:1.75}
-footer{margin-top:84px;padding:34px 0 46px;border-top:1px solid var(--line);color:#8492b0;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:14px}
-@media(max-width:1200px){.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){nav .links{display:none}nav .links + .btn{margin-left:auto}.split,.split.flip{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.grid-2{grid-template-columns:minmax(0,1fr)}section{padding-top:52px}nav{top:10px;margin-top:10px;padding:10px 12px}.logo{font-size:18px}.mark{width:32px;height:32px}.hero-main{border-radius:26px}}
-@media(max-width:640px){.grid,.grid-4{grid-template-columns:minmax(0,1fr)}footer{flex-direction:column}}
-@media(max-width:420px){.card{padding:22px}.download{padding:24px}.download h3{font-size:24px}.hash{font-size:11px}details{padding:16px 18px}.btn{padding:12px 18px}.btn.small{padding:9px 15px}}
-
-.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.split>*{min-width:0}.split h2,.split h3.big{font-size:clamp(28px,2.7vw,45px);margin:0 0 12px;letter-spacing:-.02em;line-height:1.2}
+.split img,.ws-stage img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:24px;display:block;border:1px solid var(--line);box-shadow:0 26px 64px rgba(0,0,0,.45)}
+.tilt{transition:transform .5s var(--ease);transform-style:preserve-3d;will-change:transform}
+ul.tick{list-style:none;padding:0;margin:16px 0 0;color:var(--muted);line-height:2.05;font-size:clamp(15px,1.05vw,17px)}
+ul.tick li:before{content:"✓ ";color:var(--green);font-weight:800}
+/* 演示面板通用 */
+.demo{margin-top:clamp(34px,4vw,56px);padding:clamp(24px,3vw,44px);border:1px solid rgba(140,170,255,.32);border-radius:32px;background:linear-gradient(150deg,rgba(79,140,255,.12),rgba(139,108,255,.07) 55%,rgba(255,255,255,.03));backdrop-filter:blur(18px)}
+.demo h3{font-size:clamp(23px,2.2vw,34px);margin:0 0 8px;letter-spacing:-.015em}
+.demo .hint{color:var(--muted);line-height:1.72;margin:0 0 22px;max-width:860px}
+.demo .hint code{background:rgba(255,255,255,.1);padding:2px 9px;border-radius:8px;color:#cfe0ff;font-family:ui-monospace,Consolas,monospace}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(6,10,22,.55)}
+.seg button{border:0;background:transparent;padding:10px 22px;border-radius:999px;cursor:pointer;font-weight:700;color:var(--muted);transition:.3s}
+.seg button.on{background:linear-gradient(135deg,#4f8cff,#8b6cff);color:#fff;box-shadow:0 8px 22px rgba(90,120,255,.4)}
+.ws-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,3.4vw,54px);align-items:center;margin-top:24px}
+.ws-stage{position:relative}.ws-stage img{transition:opacity .35s}
+.ws-meta{color:var(--blue);font-weight:700;letter-spacing:.14em;font-size:13px;margin-bottom:10px}
+/* 拼音搜索 */
+.py-box{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.py-box input{flex:1 1 280px;padding:16px 20px;border-radius:18px;background:rgba(6,10,22,.66);color:#fff;border:1px solid rgba(140,170,255,.4);font-size:17px;outline:none}
+.py-box input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(110,168,255,.2)}
+#pyStatus{color:var(--muted);margin:16px 2px 0;font-size:15px}
+#pyResults{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:14px;margin-top:16px}
+.py-item{padding:18px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.05);transition:transform .35s var(--ease)}
+.py-item:hover{transform:translateY(-4px)}
+.py-item b{font-size:18px}.py-item .cat{float:right;color:var(--green);font-size:13px;border:1px solid rgba(83,215,164,.4);padding:2px 9px;border-radius:999px}
+.py-item small{display:block;color:#8492b0;margin-top:8px;font-family:ui-monospace,Consolas,monospace;font-size:13px;word-break:break-all}
+.py-item mark,.py-empty mark{background:rgba(255,196,64,.85);color:#1a1405;border-radius:4px;padding:0 3px}
+.py-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:36px;border:1px dashed var(--line);border-radius:20px}
+/* PBR */
+.pbr-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(26px,4vw,64px);align-items:center}
+.ball-stage{display:grid;place-items:center;padding:clamp(18px,2.4vw,36px);border-radius:26px;border:1px solid var(--line);background:radial-gradient(circle at 50% 88%,rgba(110,168,255,.16),transparent 55%),rgba(6,10,22,.5)}
+#pbrBall{width:min(300px,72vw);aspect-ratio:1;border-radius:50%;box-shadow:inset -34px -40px 70px rgba(0,0,0,.55),0 34px 60px rgba(0,0,0,.5);transition:background .18s}
+#pbrReadout{color:#cfe0ff;margin-top:20px;font-family:ui-monospace,Consolas,monospace;font-size:14px;text-align:center;line-height:1.8;word-break:break-all}
+.slider-row{display:grid;grid-template-columns:96px 1fr 64px;align-items:center;gap:14px;margin:18px 0;color:var(--muted)}
+.slider-row b{color:var(--text);font-weight:650}.slider-row output{text-align:right;font-family:ui-monospace,Consolas,monospace;color:#cfe0ff}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--blue),var(--violet));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:0;box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:grab}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:0;box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:grab}
+/* 批打印模拟 */
+.print-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(26px,4vw,60px)}
+.field{margin:18px 0}.field label{display:block;color:var(--muted);margin-bottom:10px;font-weight:650}
+.field select,.field input[type=number]{width:100%;padding:14px 16px;border-radius:16px;background:#111830;color:#fff;border:1px solid rgba(255,255,255,.2);font-size:16px;outline:none}
+.count-row{display:grid;grid-template-columns:1fr 96px;gap:16px;align-items:center}
+.checks{display:flex;gap:22px;flex-wrap:wrap;margin-top:20px;color:var(--muted)}
+.checks label{display:flex;gap:9px;align-items:center;cursor:pointer}.checks input{width:19px;height:19px;accent-color:#6ea8ff}
+.print-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.print-out .po{padding:20px 14px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.05);text-align:center}
+.print-out .po b{display:block;font-size:clamp(24px,2.4vw,36px);letter-spacing:-.02em}
+.print-out .po span{color:var(--muted);font-size:14px}
+#printSummary{color:#d7e4ff;line-height:1.75;margin:20px 0 0}
+#printCheck{list-style:none;padding:0;margin:16px 0 0;line-height:2;color:var(--muted)}
+#printCheck li:before{content:"✓ ";color:var(--green);font-weight:800}
+#printCheck li.warn:before{content:"! ";color:var(--amber)}
+/* 倾斜画廊 */
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);margin-top:34px;perspective:1200px}
+.gallery figure{margin:0}
+.gallery img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:22px;display:block;border:1px solid var(--line);box-shadow:0 22px 52px rgba(0,0,0,.42)}
+.gallery figcaption{color:var(--muted);font-size:14px;margin-top:10px;text-align:center}
+/* 下载 */
+.dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,26px);align-items:stretch;margin-top:36px}
+.download{display:flex;flex-direction:column;gap:18px;height:100%;padding:clamp(28px,3vw,46px);border-radius:32px;border:1px solid rgba(140,170,255,.35);background:linear-gradient(150deg,rgba(79,140,255,.16),rgba(139,108,255,.11));position:relative;overflow:hidden}
+.download:before{content:"";position:absolute;inset:0;background:radial-gradient(460px circle at var(--mx,50%) var(--my,50%),rgba(150,185,255,.2),transparent 48%);opacity:0;transition:opacity .35s;pointer-events:none}
+.download:hover:before{opacity:1}
+.download h3{font-size:clamp(25px,2.4vw,34px);margin:0 0 10px;letter-spacing:-.015em}
+.download p{color:var(--muted);margin:0;line-height:1.72}
+.hash{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#93a3c2;word-break:break-all;line-height:1.7}
+.dl-actions{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.copy-sha{padding:10px 17px;font-size:14px}
+/* 更新日志时间线 */
+.tl-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);align-items:start;margin-top:30px}
+.tl-grid>div>h3{font-size:24px;margin:0 0 20px}
+.tl{position:relative;padding-left:158px}
+.tl:before{content:"";position:absolute;left:126px;top:8px;bottom:8px;width:1px;background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.06))}
+.tl-item{position:relative;padding:0 0 46px}
+.tl-item:before{content:"";position:absolute;left:-38px;top:10px;width:11px;height:11px;border-radius:50%;background:#7cc4ff;box-shadow:0 0 0 5px rgba(124,196,255,.16)}
+.tl-meta{position:absolute;left:-158px;top:2px;width:116px;text-align:right}
+.tl-date{color:#9fb0cc;font-size:14px}.tl-ver{font-size:19px;font-weight:750;margin-top:3px;line-height:1.35}
+.pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;margin:0 6px 10px 0}
+.p-new{background:rgba(52,199,89,.18);color:#5ee08a}.p-fix{background:rgba(255,159,10,.18);color:#ffb340}.p-opt{background:rgba(10,132,255,.2);color:#6ab6ff}
+.tl-item h3{font-size:25px;margin:0 0 10px;letter-spacing:-.01em}
+.tl-item ul{margin:0;padding-left:20px;color:#c6d2e8;line-height:1.9}
+/* 反馈 */
+.fb-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:980px;margin-top:30px}
+.fb-grid select,.fb-grid input,.fb-grid textarea{padding:15px 17px;border-radius:16px;background:#111830;color:#fff;border:1px solid rgba(255,255,255,.18);font:inherit;outline:none;width:100%}
+.fb-grid textarea{grid-column:1/-1;resize:vertical}
+.fb-grid :focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(110,168,255,.18)}
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,3vw,48px);align-items:start;margin-top:28px}
+.faq-grid>div>h3{font-size:22px;margin:0 0 8px}
+details.faq{border:1px solid var(--line);border-radius:19px;padding:0 22px;margin-top:12px;background:var(--panel);overflow:hidden}
+details.faq summary{cursor:pointer;font-weight:700;padding:19px 30px 19px 0;position:relative;list-style:none}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary:after{content:"+";position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:23px;font-weight:400;color:var(--blue);transition:transform .4s var(--ease)}
+details.faq[open] summary:after{transform:translateY(-50%) rotate(45deg)}
+.faq-body{overflow:hidden;transition:height .42s var(--ease)}
+.faq-body p{color:var(--muted);line-height:1.78;margin:0;padding-bottom:20px}
+/* 页脚 */
+footer{margin-top:clamp(70px,8vw,120px);border-top:1px solid var(--line);padding:clamp(40px,5vw,70px) 0 40px;background:linear-gradient(180deg,transparent,rgba(10,16,34,.55))}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:clamp(26px,3.6vw,60px)}
+.foot-brand .logo{font-size:24px}.foot-brand p{color:var(--muted);line-height:1.8;max-width:420px}
+footer h4{margin:4px 0 16px;font-size:16px}
+footer ul{list-style:none;padding:0;margin:0;line-height:2.15;color:var(--muted)}
+footer ul a:hover{color:#fff}
+.foot-base{margin-top:44px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#8492b0;font-size:14px;line-height:1.75}
+.stats-note{text-align:center;color:#8a93a6;font-size:13px;padding:22px 10px 4px;line-height:1.7}
+/* Toast / 回到顶部 */
+#toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,24px);z-index:160;padding:14px 24px;border-radius:999px;background:rgba(14,22,44,.92);border:1px solid rgba(140,170,255,.45);color:#eaf1ff;font-weight:650;opacity:0;pointer-events:none;transition:.45s var(--ease);box-shadow:0 18px 44px rgba(0,0,0,.5);max-width:calc(100vw - 32px);text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#backTop{position:fixed;right:22px;bottom:22px;z-index:140;width:52px;height:52px;border-radius:50%;border:1px solid rgba(140,170,255,.45);background:rgba(12,19,40,.82);backdrop-filter:blur(16px);cursor:pointer;font-size:20px;opacity:0;pointer-events:none;transform:translateY(14px);transition:.45s var(--ease)}
+#backTop.show{opacity:1;pointer-events:auto;transform:none}
+/* 滚动叙事显现 */
+.reveal{opacity:0;transform:translateY(38px);transition:opacity .95s var(--ease),transform .95s var(--ease)}
 .reveal.in{opacity:1;transform:none}
-.card{transition:transform .45s cubic-bezier(.22,1,.36,1),background .45s}
-.card:hover{transform:translateY(-6px);background:rgba(255,255,255,.1)}
-.split img{transition:transform .8s cubic-bezier(.22,1,.36,1)}
-.split img:hover{transform:scale(1.015)}
-.hero h1{animation:rise 1.1s cubic-bezier(.22,1,.36,1) both}
-.hero p{animation:rise 1.1s .15s cubic-bezier(.22,1,.36,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero h1,.hero p{animation:none}}
-.split img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:24px;display:block}
-@media(max-width:900px){.download-grid{grid-template-columns:1fr!important}}
-.download{display:flex;flex-direction:column;justify-content:space-between;gap:18px}
-.download-grid .download{padding:34px;min-height:0;height:100%;box-sizing:border-box}
-.download .btn{align-self:flex-start}
-.download-grid .download>div{flex:none;width:100%}
-.download-grid .download{margin:0!important;align-items:flex-start;transform:none!important}
-.dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}.dl-grid>*{height:100%;display:flex;flex-direction:column}.dl-grid .cta{margin-top:auto}@media(max-width:900px){.dl-grid{grid-template-columns:1fr}}</style>
+.rise{animation:rise 1.15s var(--ease) both}.rise.d1{animation-delay:.14s}.rise.d2{animation-delay:.28s}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@media(max-width:1200px){.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){nav .links{display:none}nav .links+.btn{margin-left:auto}.split,.split.flip,.ws-grid,.pbr-grid,.print-grid{grid-template-columns:minmax(0,1fr)}.dl-grid,.tl-grid,.faq-grid{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.grid-2{grid-template-columns:minmax(0,1fr)}section{padding-top:54px}nav{top:10px;margin-top:10px;padding:10px 12px}.logo{font-size:18px}.mark{width:32px;height:32px}.hero{border-radius:26px}.tl{padding-left:28px}.tl:before{left:5px}.tl-meta{position:static;text-align:left;width:auto;margin-bottom:8px}.tl-item:before{left:-28px}.fb-grid{grid-template-columns:1fr}.print-out{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.grid,.grid-4,.gallery{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:1fr 1fr}.slider-row{grid-template-columns:78px 1fr 54px}.foot-grid{grid-template-columns:1fr}.chapter .no{font-size:58px}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.rise,.beam,.grain,.marquee-track{animation:none}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
+<div id="loader" aria-hidden="true"><div class="l-in"><div class="l-mark">✦</div><div class="l-name">光屿 LUMIA</div><div class="l-bar"><i></i></div></div></div>
+<div id="progressBar"></div>
+<div class="grain" aria-hidden="true"></div>
+<div id="cursorGlow" aria-hidden="true"></div>
 <div class="wrap">
 <nav>
   <a class="logo" href="#"><span class="mark">✦</span>光屿 LUMIA</a>
-  <div class="links"><a href="#lumavault">LumaVault</a><a href="#xprint">X-批打印</a><a href="#features">亮点</a><a href="#changelog">更新日志</a><a href="#feedback">反馈</a></div>
-  <a class="btn primary small" href="#download">下载</a>
+  <div class="links"><a href="#lumavault">LumaVault</a><a href="#xprint">X-批打印</a><a href="#features">亮点</a><a href="#download">下载</a><a href="#changelog">更新日志</a><a href="#faq">常见问题</a><a href="#feedback">反馈</a></div>
+  <a class="btn primary small magnetic" href="#download">下载</a>
 </nav>
 
-<header class="hero hero-main" style="background:linear-gradient(180deg,rgba(5,8,18,.28),rgba(5,8,18,.82)),url(hero.jpg) center/cover">
-  <span class="badge">为室内设计师打造 · 完全离线 · Windows</span>
-  <h1>光落之处，<br><span class="grad">皆是生活。</span></h1>
-  <p>我们相信，好的空间不是堆出来的，是光、材质与生活习惯慢慢磨合出来的。设计师的时间应该花在感受空间上，而不是翻文件夹、找模型、对图纸。所以我们做了这两个工具——把重复劳动交给软件，把灵感留给人。</p>
-  <p style="font-size:14px;color:#c8d4ee;margin-top:14px">—— 一个室内设计师写给同行的工具</p>
-  <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:72px;margin-bottom:26px">
-    <a href="#lumavault" style="display:flex;align-items:center;gap:14px;text-align:left;padding:16px 22px;border-radius:20px;border:1px solid var(--line);background:rgba(8,12,26,.62);backdrop-filter:blur(18px);min-width:280px">
-      <span style="font-size:26px">🗄️</span>
-      <span><b style="font-size:18px">LumaVault</b><br><span style="color:var(--muted);font-size:14px">本地资源管理器 · 四工作空间</span></span>
-      <span style="margin-left:auto;color:var(--blue);font-weight:700">进入 ↓</span>
-    </a>
-    <a href="#xprint" style="display:flex;align-items:center;gap:14px;text-align:left;padding:16px 22px;border-radius:20px;border:1px solid var(--line);background:rgba(8,12,26,.62);backdrop-filter:blur(18px);min-width:280px">
-      <span style="font-size:26px">🖨️</span>
-      <span><b style="font-size:18px">X-批打印</b><br><span style="color:var(--muted);font-size:14px">AutoCAD 图纸批量出图</span></span>
-      <span style="margin-left:auto;color:var(--blue);font-weight:700">进入 ↓</span>
-    </a>
+<header class="hero" id="top">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div>
+  <div class="hero-giant" id="heroGiant" aria-hidden="true">LUMIA</div>
+  <span class="badge rise">为室内设计师打造 · 完全离线 · Windows</span>
+  <h1 class="rise d1">光落之处，<br><span class="grad">皆是生活。</span></h1>
+  <p class="lead rise d2">我们相信，好的空间不是堆出来的，是光、材质与生活习惯慢慢磨合出来的。设计师的时间应该花在感受空间上，而不是翻文件夹、找模型、对图纸。所以我们做了这两个工具——把重复劳动交给软件，把灵感留给人。</p>
+  <p class="sign rise d2">—— 一个室内设计师写给同行的工具</p>
+  <div class="hero-cards">
+    <a class="hero-card" href="#lumavault"><span class="ico">🗄️</span><span><b>LumaVault</b><small>本地资源管理器 · 四工作空间</small></span><span class="go">进入 ↓</span></a>
+    <a class="hero-card" href="#xprint"><span class="ico">🖨️</span><span><b>X-批打印</b><small>AutoCAD 图纸批量出图</small></span><span class="go">进入 ↓</span></a>
   </div>
 </header>
 
+<div class="stats" id="stats">
+  <div class="stat"><div class="num"><span class="count-num" data-count="4">0</span></div><div class="lab">个工作空间<br>Max / SU / CAD / D5</div></div>
+  <div class="stat"><div class="num"><span class="count-num" data-count="135">0</span></div><div class="lab">条 Max 侧栏命令<br>双击合并、贴图修复</div></div>
+  <div class="stat"><div class="num"><span class="count-num" data-count="6">0</span></div><div class="lab">种出图格式<br>PDF / DWF / PNG / JPG / PLT / EPS</div></div>
+  <div class="stat"><div class="num"><span class="count-num" data-count="16">0</span></div><div class="lab">个 AutoCAD 年份<br>2012–2027 全档支持</div></div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack">
+  <span>拼音搜索 <b>✦</b></span><span>双击合并进场景 <b>✦</b></span><span>PBR 材质制作 <b>✦</b></span><span>多地址文件夹 <b>✦</b></span><span>图框自动识别 <b>✦</b></span><span>整套施工图出图 <b>✦</b></span><span>断点续打 <b>✦</b></span><span>完全离线 <b>✦</b></span>
+</div></div>
 
 <section id="lumavault">
-  <h2>LumaVault — 一个资源库，四个工作空间</h2>
+  <div class="chapter"><div class="no">01</div><div><div class="kicker">LUMAVAULT</div><h2>一个资源库，四个工作空间</h2></div></div>
   <p class="sub">顶部一键切换工作空间，每个软件有自己专属的界面与功能，资源库共享。哪个软件干活，就切到哪个空间，互不干扰。</p>
   <div class="grid grid-4">
-    <div class="card"><div class="ico">🧊</div><h3>3ds Max 空间</h3><p>双击合并模型、落地对齐、贴图自动修复、一键赋材质，侧栏 135 条命令。</p></div>
-    <div class="card"><div class="ico">🏠</div><h3>SketchUp 空间</h3><p>模型与材质直达场景，预览自动生成，批量导入不卡顿。</p></div>
-    <div class="card"><div class="ico">📐</div><h3>AutoCAD 空间</h3><p>图块、素材、图纸资源统一管理，一键插入当前图纸。</p></div>
-    <div class="card"><div class="ico">🎬</div><h3>D5 空间</h3><p>D5 素材只读扫描共享，HDRI / IES 与其他空间共用索引。</p></div>
+    <div class="card spot"><div class="ico">🧊</div><h3>3ds Max 空间</h3><p>双击合并模型、落地对齐、贴图自动修复、一键赋材质，侧栏 135 条命令。</p></div>
+    <div class="card spot"><div class="ico">🏠</div><h3>SketchUp 空间</h3><p>模型与材质直达场景，预览自动生成，批量导入不卡顿。</p></div>
+    <div class="card spot"><div class="ico">📐</div><h3>AutoCAD 空间</h3><p>图块、素材、图纸资源统一管理，一键插入当前图纸。</p></div>
+    <div class="card spot"><div class="ico">🎬</div><h3>D5 空间</h3><p>D5 素材只读扫描共享，HDRI / IES 与其他空间共用索引。</p></div>
+  </div>
+
+  <div class="demo" id="wsDemo">
+    <h3>亲手切一切：工作空间切换演示</h3>
+    <p class="hint">点下面的分段控件，界面样张与说明会随空间切换——这正是 LumaVault 顶部的用法：一次点击，思路不断线。</p>
+    <div class="seg" id="wsTabs" role="tablist">
+      <button type="button" class="ws-tab on" data-ws="max">3ds Max</button>
+      <button type="button" class="ws-tab" data-ws="su">SketchUp</button>
+      <button type="button" class="ws-tab" data-ws="cad">AutoCAD</button>
+      <button type="button" class="ws-tab" data-ws="d5">D5</button>
+    </div>
+    <div class="ws-grid">
+      <div class="ws-stage"><img id="wsImg" class="tilt" src="main.jpg" alt="LumaVault 工作空间界面样张"></div>
+      <div>
+        <div class="ws-meta" id="wsMeta">MAX 空间 · 模型与材质</div>
+        <h3 id="wsTitle">双击合并，落地对齐</h3>
+        <p class="sub" id="wsDesc">模型双击合并进场景，自动落地对齐、修复贴图路径；侧栏 135 条命令随手可用。</p>
+        <ul class="tick" id="wsList"><li>拼音模糊搜索，「sf」直达沙发</li><li>一键赋材质，Corona 与 V-Ray</li><li>以图搜图、按主色搜索</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo" id="pyDemo">
+    <h3>试着搜一搜：拼音搜索演示</h3>
+    <p class="hint">在框里输入 <code>sf</code>，沙发立刻出现；也可以试 <code>dls</code>（大理石）、<code>cj</code>（茶几）或直接打中文。真实软件里，一万多资产也是毫秒级。</p>
+    <div class="py-box">
+      <input id="pyInput" type="text" placeholder="输入拼音首字母 / 全拼 / 中文，如 sf" autocomplete="off">
+      <button type="button" class="btn magnetic" id="pyClear">清空</button>
+    </div>
+    <p id="pyStatus"></p>
+    <div id="pyResults"></div>
   </div>
 </section>
 
 <section id="features">
-  <h2>亮点功能</h2>
+  <div class="chapter"><div class="no">02</div><div><div class="kicker">HIGHLIGHTS</div><h2>亮点功能</h2></div></div>
   <p class="sub">每一个功能，都来自真实工作里的一个痛点。</p>
   <div class="split">
     <div><h2>工作空间，一键切换</h2>
     <p class="sub">3ds Max、SketchUp、AutoCAD、D5、素材管理——每个软件一个专属空间，各记各的分类与布局，资源库共享。切换只是一次点击，思路不断线。</p>
     <ul class="tick"><li>拼音模糊搜索，「sf」直达沙发</li><li>双击合并进场景，落地对齐、贴图自动修复</li><li>以图搜图、按主色搜索</li></ul></div>
-    <img src="main.jpg" alt="LumaVault 主界面">
+    <img class="tilt" src="main.jpg" alt="LumaVault 主界面">
   </div>
   <div class="split flip">
-    <img src="multiroot.jpg" alt="多地址文件夹管理">
+    <img class="tilt" src="multiroot.jpg" alt="多地址文件夹管理">
     <div><h2>多地址文件夹，统一管理</h2>
     <p class="sub">D 盘模型库、E 盘材质库、移动硬盘一起挂进来，统一扫描、统一搜索。只建索引，不动你的分类结构；硬盘没插时路径标红，不报错。</p>
     <ul class="tick"><li>智能整理：查重、失效检测、换盘重连</li><li>收藏、最近、项目收藏夹</li><li>自动备份、删除进回收站、多层撤销</li></ul></div>
@@ -125,7 +300,7 @@ footer{margin-top:84px;padding:34px 0 46px;border-top:1px solid var(--line);colo
     <div><h2>液态玻璃，顺手好看</h2>
     <p class="sub">深色、浅色、高对比四主题，跟随系统；弹簧动画、命令面板、全局热键。中英双语，界面与帮助全覆盖。</p>
     <ul class="tick"><li>冷启动不到一秒，一万资产搜索毫秒级</li><li>完全离线，数据只在本机</li></ul></div>
-    <img src="settings.jpg" alt="LumaVault 设置中心">
+    <img class="tilt" src="settings.jpg" alt="LumaVault 设置中心">
   </div>
 </section>
 
@@ -141,13 +316,32 @@ footer{margin-top:84px;padding:34px 0 46px;border-top:1px solid var(--line);colo
         <li>预设一键应用，批量制作</li>
       </ul>
     </div>
-    <img src="pbr.jpg" alt="PBR Studio 材质制作界面">
+    <img class="tilt" src="pbr.jpg" alt="PBR Studio 材质制作界面">
+  </div>
+
+  <div class="demo" id="pbrDemo">
+    <h3>拖一拖滑杆：PBR 通道演示</h3>
+    <p class="hint">粗糙度决定高光散不散，金属度决定反不反光，法线强度决定表面凹凸，光照角度决定高光落在哪——材质球实时跟着变。</p>
+    <div class="pbr-grid">
+      <div class="ball-stage"><div id="pbrBall"></div><div id="pbrReadout"></div></div>
+      <div>
+        <div class="slider-row"><b>粗糙度</b><input type="range" id="pbrRough" min="0" max="100" value="35"><output id="vRough">0.35</output></div>
+        <div class="slider-row"><b>金属度</b><input type="range" id="pbrMetal" min="0" max="100" value="10"><output id="vMetal">0.10</output></div>
+        <div class="slider-row"><b>法线强度</b><input type="range" id="pbrNormal" min="0" max="100" value="50"><output id="vNormal">0.50</output></div>
+        <div class="slider-row"><b>光照角度</b><input type="range" id="pbrLight" min="0" max="100" value="35"><output id="vLight">126°</output></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
+          <button type="button" class="btn small magnetic pbr-preset" data-preset="wood">预设 · 木纹</button>
+          <button type="button" class="btn small magnetic pbr-preset" data-preset="metal">预设 · 拉丝金属</button>
+          <button type="button" class="btn small magnetic pbr-preset" data-preset="stone">预设 · 哑光石材</button>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
 <section id="workflow">
   <div class="split flip">
-    <img src="multiroot.jpg" alt="多地址文件夹管理">
+    <img class="tilt" src="multiroot.jpg" alt="多地址文件夹管理">
     <div>
       <h2>不止 Max，全工作流打通</h2>
       <p class="sub">一个资源库，多个软件共用。桥接插件让资源直接进入你的场景。</p>
@@ -162,116 +356,445 @@ footer{margin-top:84px;padding:34px 0 46px;border-top:1px solid var(--line);colo
   </div>
 </section>
 
-
 <section id="xprint">
-  <h2>X-批打印 — AutoCAD 图纸批量出图</h2>
+  <div class="chapter"><div class="no">03</div><div><div class="kicker">X-BATCH PLOT</div><h2>X-批打印 — AutoCAD 图纸批量出图</h2></div></div>
   <p class="sub">整套施工图，一次设置、整套出图。图框自动识别、任意比例与加长图、合并书签、水印盖章、断点续打——把出图这件重复劳动，彻底交给软件。支持 AutoCAD 2012–2027，完全离线。</p>
-  <div class="split" style="margin-top:36px"><div><h3 style="font-size:26px;margin:0 0 10px">整套图纸，一屏掌控</h3><p class="sub">图纸列表、预览、打印设置同屏完成。勾选要出的图，设定纸张与比例，剩下的交给 X-批打印。</p>
+  <div class="split"><div><h3 class="big">整套图纸，一屏掌控</h3><p class="sub">图纸列表、预览、打印设置同屏完成。勾选要出的图，设定纸张与比例，剩下的交给 X-批打印。</p>
     <ul class="tick"><li>图框自动识别，清单一目了然</li><li>预览即所见，出图不返工</li><li>设置一次，整套统一</li></ul></div>
-    <img src="xprint.jpg" alt="X-批打印界面">
+    <img class="tilt" src="xprint.jpg" alt="X-批打印界面">
   </div>
-  <div class="split" style="margin-top:56px"><div><h3 style="font-size:30px;margin:0 0 12px">五大打印入口，整套出图</h3><p class="sub">图框库、动态块、三点图签、矩形扫描——整套施工图一次设置、整套出图。</p><ul class="tick"><li>图框自动识别，清单一目了然</li><li>任意比例与加长图自动适配</li><li>设置一次，整套统一</li></ul></div><img src="x1.jpg" alt="五大打印入口，整套出图"></div>
-<div class="split flip" style="margin-top:56px"><img src="x2.jpg" alt="预览即所见，出图不返工"><div><h3 style="font-size:30px;margin:0 0 12px">预览即所见，出图不返工</h3><p class="sub">出图前先预览，图幅、比例、方向一目了然，问题图纸提前发现。</p><ul class="tick"><li>多格式输出：PDF / DWF / PNG / JPG / PLT / EPS</li><li>DWG 拆图，合并 PDF 带书签</li><li>外参候选诊断，出图前排雷</li></ul></div></div>
-<div class="split" style="margin-top:56px"><div><h3 style="font-size:30px;margin:0 0 12px">水印盖章，清单标红</h3><p class="sub">批量水印、图章、清单编辑标红，纸张统计一键导出 Excel。</p><ul class="tick"><li>断点续打，中断不用重来</li><li>整套图纸不漏一张</li><li>出图记录可追溯</li></ul></div><img src="x3.jpg" alt="水印盖章，清单标红"></div>
-<div class="split flip" style="margin-top:56px"><img src="x4.jpg" alt="全版本兼容，完全离线"><div><h3 style="font-size:30px;margin:0 0 12px">全版本兼容，完全离线</h3><p class="sub">AutoCAD 2012–2027 自动识别年份，一键安装；不联网、不上传图纸。</p><ul class="tick"><li>DLL 自动进受信任目录</li><li>施工图只在你自己的电脑里</li><li>与 LumaVault 同站发布、统一更新</li></ul></div></div>
+  <div class="split"><div><h3 class="big">五大打印入口，整套出图</h3><p class="sub">图框库、动态块、三点图签、矩形扫描——整套施工图一次设置、整套出图。</p><ul class="tick"><li>图框自动识别，清单一目了然</li><li>任意比例与加长图自动适配</li><li>设置一次，整套统一</li></ul></div><img class="tilt" src="x1.jpg" alt="五大打印入口，整套出图"></div>
+  <div class="split flip"><img class="tilt" src="x2.jpg" alt="预览即所见，出图不返工"><div><h3 class="big">预览即所见，出图不返工</h3><p class="sub">出图前先预览，图幅、比例、方向一目了然，问题图纸提前发现。</p><ul class="tick"><li>多格式输出：PDF / DWF / PNG / JPG / PLT / EPS</li><li>DWG 拆图，合并 PDF 带书签</li><li>外参候选诊断，出图前排雷</li></ul></div></div>
+  <div class="split"><div><h3 class="big">水印盖章，清单标红</h3><p class="sub">批量水印、图章、清单编辑标红，纸张统计一键导出 Excel。</p><ul class="tick"><li>断点续打，中断不用重来</li><li>整套图纸不漏一张</li><li>出图记录可追溯</li></ul></div><img class="tilt" src="x3.jpg" alt="水印盖章，清单标红"></div>
+  <div class="split flip"><img class="tilt" src="x4.jpg" alt="全版本兼容，完全离线"><div><h3 class="big">全版本兼容，完全离线</h3><p class="sub">AutoCAD 2012–2027 自动识别年份，一键安装；不联网、不上传图纸。</p><ul class="tick"><li>DLL 自动进受信任目录</li><li>施工图只在你自己的电脑里</li><li>与 LumaVault 同站发布、统一更新</li></ul></div></div>
+
+  <div class="demo" id="printDemo">
+    <h3>算一算：批打印模拟</h3>
+    <p class="hint">选图纸张数、纸张与格式，页数、纸张面积与打印前预检实时算给你看——真实软件里还会查图号重复、缺字体与输出重名。</p>
+    <div class="print-grid">
+      <div>
+        <div class="field"><label for="printCount">图纸张数</label>
+          <div class="count-row"><input type="range" id="printCount" min="1" max="200" value="24"><input type="number" id="printCountNum" min="1" max="999" value="24"></div>
+        </div>
+        <div class="field"><label for="printPaper">纸张</label>
+          <select id="printPaper"><option value="A0">A0（841 × 1189 mm）</option><option value="A1">A1（594 × 841 mm）</option><option value="A2" selected>A2（420 × 594 mm）</option><option value="A3">A3（297 × 420 mm）</option><option value="A4">A4（210 × 297 mm）</option></select>
+        </div>
+        <div class="field"><label for="printFormat">输出格式</label>
+          <select id="printFormat"><option value="PDF" selected>PDF（合并带书签）</option><option value="PDF+DWF">PDF + DWF 双格式</option><option value="PDF+PNG">PDF + PNG 双格式</option><option value="DWF">DWF</option><option value="PNG">PNG</option><option value="JPG">JPG</option><option value="PLT">PLT</option><option value="EPS">EPS</option></select>
+        </div>
+        <div class="checks">
+          <label><input type="checkbox" id="printWatermark" checked>批量水印盖章</label>
+          <label><input type="checkbox" id="printBookmark" checked>合并 PDF 书签</label>
+        </div>
+      </div>
+      <div>
+        <div class="print-out">
+          <div class="po"><b id="printPages">24</b><span>输出页数</span></div>
+          <div class="po"><b id="printArea">6.0</b><span>纸张面积 m²</span></div>
+          <div class="po"><b id="printFold">6.0</b><span>折合 A0 张</span></div>
+        </div>
+        <p id="printSummary"></p>
+        <ul id="printCheck"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="chapter"><div class="no">04</div><div><div class="kicker">GALLERY</div><h2>界面一览</h2></div></div>
+  <p class="sub">鼠标划过图片，轻轻倾斜——液态玻璃的质感，隔着屏幕也能摸到。</p>
+  <div class="gallery">
+    <figure><img class="tilt" src="main.jpg" alt="LumaVault 主界面"><figcaption>LumaVault · 主界面</figcaption></figure>
+    <figure><img class="tilt" src="pbr.jpg" alt="PBR 材质制作"><figcaption>LumaVault · PBR 材质制作</figcaption></figure>
+    <figure><img class="tilt" src="xprint.jpg" alt="X-批打印主界面"><figcaption>X-批打印 · 整套出图</figcaption></figure>
+    <figure><img class="tilt" src="x2.jpg" alt="X-批打印预览"><figcaption>X-批打印 · 预览即所见</figcaption></figure>
+  </div>
 </section>
 
 <section id="download">
-  <h2>下载</h2>
-  <div class="download-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch">
-  <div class="download">
-    <div>
-      <h3>LumaVault 3.0.8</h3>
-      <p>Windows 安装程序 · 双击即可安装 · 完全离线运行<br>升级前请先备份旧版数据。</p>
-      <p class="hash">SHA-256: 319d3cfb823575fc09bfd87def0670673b5712d4bf9eb759b72dfef5d6fa0d24</p>
+  <div class="chapter"><div class="no">05</div><div><div class="kicker">DOWNLOAD</div><h2>下载</h2></div></div>
+  <p class="sub">两个软件，同站发布、统一更新。国内镜像与 GitHub 原站任选，校验值可一键复制核对。</p>
+  <div class="dl-grid">
+    <div class="download spot">
+      <div>
+        <h3>LumaVault 3.0.8</h3>
+        <p>Windows 安装程序 · 双击即可安装 · 完全离线运行<br>升级前请先备份旧版数据。</p>
+        <p class="hash">SHA-256: 319d3cfb823575fc09bfd87def0670673b5712d4bf9eb759b72dfef5d6fa0d24</p>
+      </div>
+      <div class="dl-actions">
+        <a class="btn primary magnetic" href="https://gh-proxy.com/https://github.com/wahhh0109-create/lumavault/releases/download/v3.0.8/LumaVault_Setup_3.0.8.exe">⬇ 国内镜像下载（推荐）</a>
+        <a class="btn magnetic" href="https://github.com/wahhh0109-create/lumavault/releases/download/v3.0.8/LumaVault_Setup_3.0.8.exe">GitHub 原站下载</a>
+        <button type="button" class="btn copy-sha" data-sha="319d3cfb823575fc09bfd87def0670673b5712d4bf9eb759b72dfef5d6fa0d24">复制 SHA-256</button>
+      </div>
     </div>
-    <div style="display:flex;gap:12px;flex-wrap:wrap">
-    <a class="btn primary" href="https://gh-proxy.com/https://github.com/wahhh0109-create/lumavault/releases/download/v3.0.8/LumaVault_Setup_3.0.8.exe">⬇ 国内镜像下载（推荐）</a>
-    <a class="btn" href="https://github.com/wahhh0109-create/lumavault/releases/download/v3.0.8/LumaVault_Setup_3.0.8.exe">GitHub 原站下载</a>
+    <div class="download spot">
+      <div>
+        <h3>X-批打印 2026.12.27</h3>
+        <p>Windows 安装程序 · 支持 AutoCAD 2012–2027 · 完全离线运行<br>安装时自动识别 AutoCAD 年份。</p>
+        <p class="hash">SHA-256: 5d88cafb6bfeea0a3c2b0731d0fe93eddb2a1b189900cc8767627ac287ab2bab</p>
+      </div>
+      <div class="dl-actions">
+        <a class="btn primary magnetic" href="https://gh-proxy.com/https://github.com/wahhh0109-create/lumavault/releases/download/xprint-2026.12.27/XBatchPlot_Setup_2026.12.27.exe">⬇ 国内镜像下载（推荐）</a>
+        <a class="btn magnetic" href="https://github.com/wahhh0109-create/lumavault/releases/download/xprint-2026.12.27/XBatchPlot_Setup_2026.12.27.exe">GitHub 原站下载</a>
+        <button type="button" class="btn copy-sha" data-sha="5d88cafb6bfeea0a3c2b0731d0fe93eddb2a1b189900cc8767627ac287ab2bab">复制 SHA-256</button>
+      </div>
     </div>
   </div>
-
-  <div class="download">
-    <div><h3>X-批打印 2026.12.27</h3>
-    <p>Windows 安装程序 · 支持 AutoCAD 2012–2027 · 完全离线运行</p>
-    <p class="hash">SHA-256: 5d88cafb6bfeea0a3c2b0731d0fe93eddb2a1b189900cc8767627ac287ab2bab</p></div>
-    <div style="display:flex;gap:12px;flex-wrap:wrap">
-    <a class="btn primary" href="https://gh-proxy.com/https://github.com/wahhh0109-create/lumavault/releases/download/xprint-2026.12.27/XBatchPlot_Setup_2026.12.27.exe">⬇ 国内镜像下载（推荐）</a>
-    <a class="btn" href="https://github.com/wahhh0109-create/lumavault/releases/download/xprint-2026.12.27/XBatchPlot_Setup_2026.12.27.exe">GitHub 原站下载</a>
-    </div>
-  </div>
-</div>
 </section>
 
-
-<section id="changelog"><h2>更新日志</h2><p class="sub">每一次更新，都为少翻一个文件夹。</p><style>
-.tl{max-width:980px;margin:36px auto 0;position:relative;padding-left:210px}
-.tl:before{content:"";position:absolute;left:118px;top:8px;bottom:8px;width:1px;background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.06))}
-.tl-item{position:relative;padding:0 0 44px}
-.tl-item:before{content:"";position:absolute;left:-38px;top:10px;width:11px;height:11px;border-radius:50%;background:#7cc4ff;box-shadow:0 0 0 5px rgba(124,196,255,.16)}
-.tl-meta{position:absolute;left:-150px;top:2px;width:110px;text-align:right}
-.tl-date{color:#9fb0cc;font-size:14px}
-.tl-ver{font-size:22px;font-weight:700;margin-top:2px}
-.pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;margin:0 6px 10px 0}
-.p-new{background:rgba(52,199,89,.18);color:#5ee08a}.p-fix{background:rgba(255,159,10,.18);color:#ffb340}.p-opt{background:rgba(10,132,255,.2);color:#6ab6ff}
-.tl-item h3{font-size:26px;margin:0 0 10px}
-.tl-item ul{margin:0;padding-left:20px;color:#c6d2e8;line-height:1.9}
-@media(max-width:760px){.tl{padding-left:28px}.tl:before{left:5px}.tl-meta{position:static;text-align:left;width:auto;margin-bottom:8px}.tl-item:before{left:-28px}}
-</style><div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start"><div><h3 style="font-size:24px;margin:0 0 18px">LumaVault</h3><div class="tl" style="padding-left:150px"><div class="tl-item"><div class="tl-meta"><div class="tl-date">2026-12-27</div><div class="tl-ver">LumaVault 3.0.8</div></div><span class="pill p-fix">修复</span><h3>搜索不再重影，切换更快</h3><ul><li>修复搜索框文字重影，任何主题都看得清</li><li>修复 Dock 蓝色按钮点后无法复位</li><li>工作空间与资源类型切换提速，老界面统一新风格</li><li>Max / SketchUp 内嵌工具条重做，图标焕新，打开自动出现</li><li>搜索历史横排两排，一眼看全</li><li>极简深意启动页，深浅主题都看得清</li></ul></div><div class="tl-item"><div class="tl-meta"><div class="tl-date">2026-12-27</div><div class="tl-ver">LumaVault 3.0</div></div><span class="pill p-new">新增</span><h3>正式版首发</h3><ul><li>Max / SketchUp / AutoCAD / D5 四工作空间</li><li>多地址文件夹、拼音搜索、以图搜图、智能整理</li><li>PBR 材质制作、液态玻璃界面、中英双语</li><li>完全离线，不动你原有分类</li></ul></div></div></div><div><h3 style="font-size:24px;margin:0 0 18px">X-批打印</h3><div class="tl" style="padding-left:150px"><div class="tl-item"><div class="tl-meta"><div class="tl-date">2026-12-27</div><div class="tl-ver">X-批打印 2026.12.27</div></div><span class="pill p-new">新增</span><span class="pill p-opt">优化</span><h3>打印前，先预检一遍</h3><ul><li>打印前预检报告：图号重复、纸张未定、输出重名、缺字体，打印前一次查清</li><li>PDF+DWF / PDF+PNG 双格式同时输出</li><li>双语图签标签自动过滤，纸张统计更细（占比、折合 A0、横竖版）</li><li>深色液态玻璃主题，可切换浅色，文字对比度全面提升、更好读</li><li>修复点击一张图纸识别出多个图框，一张图纸一个图框</li><li>修复主题样式缺失导致的启动崩溃</li></ul></div></div></div></div></section>
-
-<section id="feedback">
-  <h2>反馈与建议</h2>
-  <p class="sub">不用注册账号。填好点发送，会打开你的邮箱发给我们；反馈直接进入修复流程，修好后发布新版本并在此更新日志说明。</p>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:900px">
-    <select id="fb-product" style="padding:14px;border-radius:14px;background:#141b2e;color:#fff;border:1px solid rgba(255,255,255,.18)"><option>LumaVault</option><option>X-批打印</option></select>
-    <input id="fb-version" placeholder="软件版本（如 3.0.8 / AutoCAD 2024）" style="padding:14px;border-radius:14px;background:#141b2e;color:#fff;border:1px solid rgba(255,255,255,.18)">
-    <textarea id="fb-body" rows="5" placeholder="问题描述 / 建议（怎么复现、期望效果）" style="grid-column:1/-1;padding:14px;border-radius:14px;background:#141b2e;color:#fff;border:1px solid rgba(255,255,255,.18)"></textarea>
-    <input id="fb-contact" placeholder="你的邮箱/微信（可选，方便回复）" style="padding:14px;border-radius:14px;background:#141b2e;color:#fff;border:1px solid rgba(255,255,255,.18)">
-    <button class="btn primary" onclick="sendFeedback()">发送反馈</button>
+<section id="changelog">
+  <div class="chapter"><div class="no">06</div><div><div class="kicker">CHANGELOG</div><h2>更新日志</h2></div></div>
+  <p class="sub">每一次更新，都为少翻一个文件夹。</p>
+  <div class="tl-grid">
+    <div><h3>LumaVault</h3><div class="tl">
+      <div class="tl-item"><div class="tl-meta"><div class="tl-date">2026-12-27</div><div class="tl-ver">LumaVault 3.0.8</div></div><span class="pill p-fix">修复</span><h3>搜索不再重影，切换更快</h3><ul><li>修复搜索框文字重影，任何主题都看得清</li><li>修复 Dock 蓝色按钮点后无法复位</li><li>工作空间与资源类型切换提速，老界面统一新风格</li><li>Max / SketchUp 内嵌工具条重做，图标焕新，打开自动出现</li><li>搜索历史横排两排，一眼看全</li><li>极简深意启动页，深浅主题都看得清</li></ul></div>
+      <div class="tl-item"><div class="tl-meta"><div class="tl-date">2026-12-27</div><div class="tl-ver">LumaVault 3.0</div></div><span class="pill p-new">新增</span><h3>正式版首发</h3><ul><li>Max / SketchUp / AutoCAD / D5 四工作空间</li><li>多地址文件夹、拼音搜索、以图搜图、智能整理</li><li>PBR 材质制作、液态玻璃界面、中英双语</li><li>完全离线，不动你原有分类</li></ul></div>
+    </div></div>
+    <div><h3>X-批打印</h3><div class="tl">
+      <div class="tl-item"><div class="tl-meta"><div class="tl-date">2026-12-27</div><div class="tl-ver">X-批打印 2026.12.27</div></div><span class="pill p-new">新增</span><span class="pill p-opt">优化</span><h3>打印前，先预检一遍</h3><ul><li>打印前预检报告：图号重复、纸张未定、输出重名、缺字体，打印前一次查清</li><li>PDF+DWF / PDF+PNG 双格式同时输出</li><li>双语图签标签自动过滤，纸张统计更细（占比、折合 A0、横竖版）</li><li>深色液态玻璃主题，可切换浅色，文字对比度全面提升、更好读</li><li>修复点击一张图纸识别出多个图框，一张图纸一个图框</li><li>修复主题样式缺失导致的启动崩溃</li></ul></div>
+    </div></div>
   </div>
-  <p class="sub" style="margin-top:14px">也可以直接发邮件到 hhh-muse-4957@muse.ai。</p>
-  <script>function sendFeedback(){var p=document.getElementById('fb-product').value,v=document.getElementById('fb-version').value,b=document.getElementById('fb-body').value,c=document.getElementById('fb-contact').value;location.href='mailto:hhh-muse-4957@muse.ai?subject='+encodeURIComponent('['+p+'] 反馈')+'&body='+encodeURIComponent('软件：'+p+'
-版本：'+v+'
-问题/建议：'+b+'
-联系方式：'+c)}</script>
 </section>
 
 <section id="faq">
-  <h2>常见问题</h2>
-  <div class="grid grid-2" style="margin-top:28px;align-items:start">
+  <div class="chapter"><div class="no">07</div><div><div class="kicker">FAQ</div><h2>常见问题</h2></div></div>
+  <div class="faq-grid">
     <div>
-      <h3 style="font-size:22px;margin:0 0 6px">LumaVault</h3>
-      <details><summary>会改动我现有的文件夹分类吗？</summary><p>不会。存量资源以引用原路径为主，不搬动、不重命名、不重组你的分类；文件管理操作都由你明确触发，可撤销、进回收站。</p></details>
-      <details><summary>需要联网吗？</summary><p>不需要。完全离线运行，资源、索引、收藏都在你自己的电脑里。</p></details>
-      <details><summary>支持哪些软件和版本？</summary><p>3ds Max 2021–2027 完整桥接（合并模型、赋材质、贴图修复）；SketchUp 素材库与组件联动；AutoCAD 图纸与图块管理；D5 渲染器素材共享。材质支持 Corona 与 V-Ray，含 PBR 制作。</p></details>
-      <details><summary>资源在多个硬盘上怎么办？</summary><p>支持多地址文件夹：多个硬盘、多个目录一起加入统一管理，换硬盘可一键修复路径。</p></details>
-      <details><summary>搜索怎么用？</summary><p>支持中文、拼音全拼与首字母、自然语言筛选，如「红色沙发 4星以上」。</p></details>
-      <details><summary>升级会丢收藏和标签吗？</summary><p>不会。覆盖安装自动迁移数据；升级前建议先备份旧版数据。</p></details>
+      <h3>LumaVault</h3>
+      <details class="faq"><summary>会改动我现有的文件夹分类吗？</summary><div class="faq-body"><p>不会。存量资源以引用原路径为主，不搬动、不重命名、不重组你的分类；文件管理操作都由你明确触发，可撤销、进回收站。</p></div></details>
+      <details class="faq"><summary>需要联网吗？</summary><div class="faq-body"><p>不需要。完全离线运行，资源、索引、收藏都在你自己的电脑里。</p></div></details>
+      <details class="faq"><summary>支持哪些软件和版本？</summary><div class="faq-body"><p>3ds Max 2021–2027 完整桥接（合并模型、赋材质、贴图修复）；SketchUp 素材库与组件联动；AutoCAD 图纸与图块管理；D5 渲染器素材共享。材质支持 Corona 与 V-Ray，含 PBR 制作。</p></div></details>
+      <details class="faq"><summary>资源在多个硬盘上怎么办？</summary><div class="faq-body"><p>支持多地址文件夹：多个硬盘、多个目录一起加入统一管理，换硬盘可一键修复路径。</p></div></details>
+      <details class="faq"><summary>搜索怎么用？</summary><div class="faq-body"><p>支持中文、拼音全拼与首字母、自然语言筛选，如「红色沙发 4星以上」。</p></div></details>
+      <details class="faq"><summary>升级会丢收藏和标签吗？</summary><div class="faq-body"><p>不会。覆盖安装自动迁移数据；升级前建议先备份旧版数据。</p></div></details>
     </div>
     <div>
-      <h3 style="font-size:22px;margin:0 0 6px">X-批打印</h3>
-      <details><summary>支持哪些 AutoCAD 版本？</summary><p>AutoCAD 2012–2027 全档支持，安装时自动识别年份；DLL 自动进受信任目录。</p></details>
-      <details><summary>需要联网吗？</summary><p>不需要。完全离线，图纸不上传，只在你自己的电脑里处理。</p></details>
-      <details><summary>能输出哪些格式？</summary><p>PDF / DWF / PNG / JPG / PLT / EPS，支持 DWG 拆图，合并 PDF 带书签。</p></details>
-      <details><summary>图框不标准、加长图怎么办？</summary><p>任意比例与加长图自动适配；图框库、动态块、三点图签、矩形扫描多种识别方式。</p></details>
-      <details><summary>打印到一半中断了怎么办？</summary><p>支持断点续打，从中断处继续，整套图纸不漏一张。</p></details>
-      <details><summary>能加水印和盖章吗？</summary><p>能。批量水印、图章、清单编辑标红，纸张统计可导出 Excel。</p></details>
+      <h3>X-批打印</h3>
+      <details class="faq"><summary>支持哪些 AutoCAD 版本？</summary><div class="faq-body"><p>AutoCAD 2012–2027 全档支持，安装时自动识别年份；DLL 自动进受信任目录。</p></div></details>
+      <details class="faq"><summary>需要联网吗？</summary><div class="faq-body"><p>不需要。完全离线，图纸不上传，只在你自己的电脑里处理。</p></div></details>
+      <details class="faq"><summary>能输出哪些格式？</summary><div class="faq-body"><p>PDF / DWF / PNG / JPG / PLT / EPS，支持 DWG 拆图，合并 PDF 带书签。</p></div></details>
+      <details class="faq"><summary>图框不标准、加长图怎么办？</summary><div class="faq-body"><p>任意比例与加长图自动适配；图框库、动态块、三点图签、矩形扫描多种识别方式。</p></div></details>
+      <details class="faq"><summary>打印到一半中断了怎么办？</summary><div class="faq-body"><p>支持断点续打，从中断处继续，整套图纸不漏一张。</p></div></details>
+      <details class="faq"><summary>能加水印和盖章吗？</summary><div class="faq-body"><p>能。批量水印、图章、清单编辑标红，纸张统计可导出 Excel。</p></div></details>
     </div>
   </div>
 </section>
 
+<section id="feedback">
+  <div class="chapter"><div class="no">08</div><div><div class="kicker">FEEDBACK</div><h2>反馈与建议</h2></div></div>
+  <p class="sub">不用注册账号。填好点发送，会打开你的邮箱发给我们；反馈直接进入修复流程，修好后发布新版本并在此更新日志说明。</p>
+  <div class="fb-grid">
+    <select id="fb-product"><option>LumaVault</option><option>X-批打印</option></select>
+    <input id="fb-version" placeholder="软件版本（如 3.0.8 / AutoCAD 2024）">
+    <textarea id="fb-body" rows="5" placeholder="问题描述 / 建议（怎么复现、期望效果）"></textarea>
+    <input id="fb-contact" placeholder="你的邮箱/微信（可选，方便回复）">
+    <button type="button" class="btn primary magnetic" id="fbSend">发送反馈</button>
+  </div>
+  <p class="sub" style="margin-top:16px">也可以直接发邮件到 hhh-muse-4957@muse.ai。</p>
+</section>
+
 <footer>
-  <span>© 2026 光屿 LUMIA · LumaVault / X-批打印</span>
-  <span>为室内设计师而作 · 本地优先 · 完全离线</span>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="#"><span class="mark">✦</span>光屿 LUMIA</a>
+      <p>光落之处，皆是生活。两个为室内设计师而作的离线工具：把重复劳动交给软件，把灵感留给人。</p>
+    </div>
+    <div><h4>产品</h4><ul>
+      <li><a href="#lumavault">LumaVault 资源管理器</a></li>
+      <li><a href="#pbr">PBR 材质制作</a></li>
+      <li><a href="#xprint">X-批打印 批量出图</a></li>
+      <li><a href="#download">下载最新版</a></li>
+    </ul></div>
+    <div><h4>资源</h4><ul>
+      <li><a href="#features">亮点功能</a></li>
+      <li><a href="#gallery">界面一览</a></li>
+      <li><a href="#changelog">更新日志</a></li>
+      <li><a href="#faq">常见问题</a></li>
+    </ul></div>
+    <div><h4>联系</h4><ul>
+      <li><a href="#feedback">反馈与建议</a></li>
+      <li><a href="mailto:hhh-muse-4957@muse.ai">hhh-muse-4957@muse.ai</a></li>
+      <li>完全离线 · 本地优先</li>
+      <li>Windows · AutoCAD 2012–2027</li>
+    </ul></div>
+  </div>
+  <div class="foot-base">
+    <span>© 2026 光屿 LUMIA · LumaVault / X-批打印</span>
+    <span>为室内设计师而作 · 本地优先 · 完全离线</span>
+  </div>
+  <div class="stats-note">匿名使用统计：官网访问与软件每日仅上报版本与装机数（随机ID，不收集个人信息），可在软件设置中关闭。</div>
 </footer>
 </div>
+
+<div id="toast" role="status"></div>
+<button type="button" id="backTop" aria-label="回到顶部">↑</button>
+
 <script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('section,.split,.card,details').forEach(el=>{el.classList.add('reveal');io.observe(el)});
-addEventListener('scroll',()=>{const h=document.querySelector('.hero');if(h)h.style.backgroundPositionY=(scrollY*.35)+'px'},{passive:true});
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var reduced=false;try{reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+
+/* 打开强制首页 */
+try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}
+try{history.replaceState(null,'',location.pathname)}catch(e){}
+try{window.scrollTo(0,0)}catch(e){}
+window.addEventListener('load',function(){try{window.scrollTo(0,0)}catch(e){}});
+$$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){
+  var href=a.getAttribute('href');e.preventDefault();
+  if(href==='#'||href==='#top'){try{window.scrollTo({top:0,behavior:reduced?'auto':'smooth'})}catch(err){window.scrollTo(0,0)}}
+  else{var t=null;try{t=document.querySelector(href)}catch(err){}if(t&&t.scrollIntoView)t.scrollIntoView({behavior:reduced?'auto':'smooth'})}
+  try{history.replaceState(null,'',location.pathname)}catch(err){}
+})});
+
+/* 开屏加载 */
+var loader=$('loader');
+function hideLoader(){if(loader)loader.classList.add('done')}
+setTimeout(hideLoader,650);
+window.addEventListener('load',function(){setTimeout(hideLoader,250)});
+
+/* Toast */
+var toastEl=$('toast'),toastTimer=null;
+window.lumiaToast=function(msg){if(!toastEl)return;toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove('show')},2600)};
+
+/* 阅读进度 + Hero 视差 + 回到顶部显隐 */
+var progress=$('progressBar'),heroBg=$('heroBg'),heroGiant=$('heroGiant'),backTop=$('backTop');
+window.updateProgress=function(){
+  var doc=document.documentElement;if(!doc)return 0;
+  var max=(doc.scrollHeight||0)-(window.innerHeight||0);
+  var y=window.scrollY||doc.scrollTop||0;
+  var pct=max>0?Math.min(100,Math.max(0,y/max*100)):0;
+  if(progress)progress.style.width=pct+'%';
+  if(backTop)backTop.classList.toggle('show',y>600);
+  if(!reduced){
+    if(heroBg)heroBg.style.transform='translateY('+(Math.min(y,900)*0.28)+'px)';
+    if(heroGiant)heroGiant.style.transform='translateX(-50%) translateY('+(Math.min(y,900)*0.16)+'px)';
+  }
+  return pct;
+};
+window.addEventListener('scroll',window.updateProgress,{passive:true});
+window.updateProgress();
+if(backTop)backTop.addEventListener('click',function(){try{window.scrollTo({top:0,behavior:reduced?'auto':'smooth'})}catch(e){window.scrollTo(0,0)}});
+
+/* 鼠标光晕 */
+var glow=$('cursorGlow');
+window.addEventListener('mousemove',function(e){if(glow)glow.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)'},{passive:true});
+
+/* 跑马灯无缝复制 */
+var track=$('marqueeTrack');if(track)track.innerHTML+=track.innerHTML;
+
+/* 卡片 spotlight */
+$$('.spot').forEach(function(card){card.addEventListener('mousemove',function(e){
+  var r=card.getBoundingClientRect();
+  card.style.setProperty('--mx',((e.clientX-r.left)/(r.width||1)*100)+'%');
+  card.style.setProperty('--my',((e.clientY-r.top)/(r.height||1)*100)+'%');
+})});
+
+/* 磁吸按钮 */
+if(!reduced)$$('.magnetic').forEach(function(el){
+  el.addEventListener('mousemove',function(e){var r=el.getBoundingClientRect();
+    el.style.transform='translate('+((e.clientX-r.left-r.width/2)*0.18)+'px,'+((e.clientY-r.top-r.height/2)*0.28)+'px)'});
+  el.addEventListener('mouseleave',function(){el.style.transform=''});
+});
+
+/* 图片倾斜 */
+if(!reduced)$$('.tilt').forEach(function(img){
+  img.addEventListener('mousemove',function(e){var r=img.getBoundingClientRect();
+    var x=Math.max(-0.5,Math.min(0.5,(e.clientX-r.left)/(r.width||1)-0.5)),y=Math.max(-0.5,Math.min(0.5,(e.clientY-r.top)/(r.height||1)-0.5));
+    img.style.transform='perspective(1100px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg) scale(1.015)'});
+  img.addEventListener('mouseleave',function(){img.style.transform=''});
+});
+
+/* 滚动叙事显现 + 数字计数 */
+function countUp(el){
+  var target=parseInt(el.getAttribute('data-count'),10)||0;
+  if(reduced||!window.requestAnimationFrame){el.textContent=String(target);return}
+  var start=null;
+  function step(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/950);var e=1-Math.pow(1-p,3);
+    el.textContent=String(Math.round(target*e));if(p<1)window.requestAnimationFrame(step)}
+  window.requestAnimationFrame(step);
+}
+var counted=false;
+function runCounters(){if(counted)return;counted=true;$$('.count-num').forEach(countUp)}
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){
+    if(en.isIntersecting){en.target.classList.add('in');
+      if(en.target.id==='stats')runCounters();
+      io.unobserve(en.target)}})},{threshold:0.1});
+  $$('section,.split,.card,.demo,.stat,details.faq,.tl-item,.gallery figure').forEach(function(el){el.classList.add('reveal');io.observe(el)});
+  var stats=$('stats');if(stats)io.observe(stats);
+}else{runCounters()}
+setTimeout(runCounters,2600);
+
+/* 1 拼音搜索演示 */
+var ASSETS=[
+ {name:'三人沙发',py:'sanrenshafa',ini:'srsf',cat:'模型'},
+ {name:'单人沙发',py:'danrenshafa',ini:'drsf',cat:'模型'},
+ {name:'沙发椅',py:'shafayi',ini:'sfy',cat:'模型'},
+ {name:'布艺沙发',py:'buyishafa',ini:'bysf',cat:'模型'},
+ {name:'茶几',py:'chaji',ini:'cj',cat:'模型'},
+ {name:'餐桌',py:'canzhuo',ini:'cz',cat:'模型'},
+ {name:'床头柜',py:'chuangtougui',ini:'ctg',cat:'模型'},
+ {name:'大理石',py:'dalishi',ini:'dls',cat:'材质'},
+ {name:'胡桃木',py:'hutaomu',ini:'htm',cat:'材质'},
+ {name:'吊灯',py:'diaodeng',ini:'dd',cat:'模型'},
+ {name:'地毯',py:'ditan',ini:'dt',cat:'素材'},
+ {name:'窗帘',py:'chuanglian',ini:'cl',cat:'素材'},
+ {name:'衣柜',py:'yigui',ini:'yg',cat:'模型'},
+ {name:'背景墙',py:'beijingqiang',ini:'bjq',cat:'素材'}
+];
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function hl(text,q){if(!q)return esc(text);var i=text.toLowerCase().indexOf(q);if(i<0)return esc(text);
+  return esc(text.slice(0,i))+'<mark>'+esc(text.slice(i,i+q.length))+'</mark>'+esc(text.slice(i+q.length))}
+var pyInput=$('pyInput'),pyResults=$('pyResults'),pyStatus=$('pyStatus');
+function renderSearch(){
+  if(!pyResults)return;
+  var q=pyInput?pyInput.value.trim().toLowerCase():'';
+  var list=ASSETS.filter(function(a){return !q||a.name.indexOf(q)>=0||a.py.indexOf(q)>=0||a.ini.indexOf(q)>=0});
+  if(pyStatus)pyStatus.textContent=q?('「'+q+'」命中 '+list.length+' 项 · 拼音首字母 / 全拼 / 中文均可'):('共 '+list.length+' 项示例资产 · 输入 sf 试试');
+  if(!list.length){pyResults.innerHTML='<div class="py-empty">没有找到「'+esc(q)+'」相关资产，换个拼音试试，如 sf / dls / cj</div>';return}
+  pyResults.innerHTML=list.map(function(a){
+    return '<div class="py-item"><span class="cat">'+esc(a.cat)+'</span><b>'+hl(a.name,q)+'</b><small>'+hl(a.py,q)+' · '+hl(a.ini,q)+'</small></div>';
+  }).join('');
+}
+if(pyInput)pyInput.addEventListener('input',renderSearch);
+var pyClear=$('pyClear');
+if(pyClear)pyClear.addEventListener('click',function(){if(pyInput){pyInput.value='';renderSearch();pyInput.focus()}});
+renderSearch();
+
+/* 2 工作空间切换演示 */
+var WS={
+ max:{img:'main.jpg',meta:'MAX 空间 · 模型与材质',title:'双击合并，落地对齐',desc:'模型双击合并进场景，自动落地对齐、修复贴图路径；侧栏 135 条命令随手可用。',list:['拼音模糊搜索，「sf」直达沙发','一键赋材质，Corona 与 V-Ray','以图搜图、按主色搜索']},
+ su:{img:'multiroot.jpg',meta:'SKETCHUP 空间 · 组件与材质',title:'模型直达场景',desc:'SketchUp 模型与材质直达场景，预览自动生成，批量导入不卡顿，多地址文件夹统一挂载。',list:['组件一键放入场景','材质库与 Max 空间共享索引','预览图自动生成']},
+ cad:{img:'settings.jpg',meta:'AUTOCAD 空间 · 图块与图纸',title:'图块一键插入',desc:'图块、素材、图纸资源统一管理，一键插入当前图纸；与 X-批打印同站发布、统一更新。',list:['图块 / 素材统一检索','一键插入当前图纸','图纸资源分类不变']},
+ d5:{img:'pbr.jpg',meta:'D5 空间 · 素材共享',title:'素材只读扫描共享',desc:'D5 素材只读扫描共享，HDRI / IES 与其他空间共用索引；PBR 材质制作一屏完成。',list:['HDRI / IES 共用索引','只读扫描，不动原文件','PBR 六通道一键导出']}
+};
+var wsImg=$('wsImg'),wsMeta=$('wsMeta'),wsTitle=$('wsTitle'),wsDesc=$('wsDesc'),wsList=$('wsList');
+function switchWs(key){
+  var d=WS[key];if(!d)return;
+  $$('.ws-tab').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-ws')===key)});
+  if(wsImg){wsImg.style.opacity='0.25';wsImg.src=d.img;setTimeout(function(){wsImg.style.opacity='1'},60)}
+  if(wsMeta)wsMeta.textContent=d.meta;
+  if(wsTitle)wsTitle.textContent=d.title;
+  if(wsDesc)wsDesc.textContent=d.desc;
+  if(wsList)wsList.innerHTML=d.list.map(function(x){return '<li>'+esc(x)+'</li>'}).join('');
+}
+$$('.ws-tab').forEach(function(b){b.addEventListener('click',function(){switchWs(b.getAttribute('data-ws'))})});
+
+/* 3 批打印模拟 */
+var PAPER={A0:0.841*1.189,A1:0.594*0.841,A2:0.42*0.594,A3:0.297*0.42,A4:0.21*0.297};
+var pCount=$('printCount'),pNum=$('printCountNum'),pPaper=$('printPaper'),pFormat=$('printFormat'),
+    pWater=$('printWatermark'),pMark=$('printBookmark');
+function calcPrint(){
+  var n=pNum?parseInt(pNum.value,10):24;if(isNaN(n)||n<1)n=1;if(n>999)n=999;
+  var paper=pPaper?pPaper.value:'A2',fmt=pFormat?pFormat.value:'PDF';
+  var dual=fmt.indexOf('+')>=0,pages=n*(dual?2:1);
+  var area=n*(PAPER[paper]||PAPER.A2),fold=area/(PAPER.A0);
+  var set=function(id,v){var el=$(id);if(el)el.textContent=v};
+  set('printPages',String(pages));set('printArea',area.toFixed(1));set('printFold',fold.toFixed(1));
+  var summary=$('printSummary');
+  if(summary)summary.textContent='整套 '+n+' 张 '+paper+' 图纸 → '+fmt+' 输出共 '+pages+' 页，纸张面积约 '+area.toFixed(1)+' m²（折合 A0 '+fold.toFixed(1)+' 张）。';
+  var checks=[
+    {ok:true,text:'图框自动识别：'+n+' 张图纸，一个图框一张图'},
+    {ok:true,text:'纸张已定：'+paper+(dual?'，双格式同时输出':'')},
+    {ok:!!(pWater&&pWater.checked),text:(pWater&&pWater.checked)?'批量水印盖章已开启':'未开启水印盖章（可选）'},
+    {ok:fmt.indexOf('PDF')>=0&&!!(pMark&&pMark.checked),
+     text:fmt.indexOf('PDF')<0?'当前格式无 PDF 书签（合并书签仅 PDF）':((pMark&&pMark.checked)?'合并 PDF 书签已开启':'未开启合并书签（可选）')},
+    {ok:n<=100,text:n>100?'图纸较多：建议开启断点续打，中断不用重来':'预检通过：图号 / 重名 / 缺字体打印前一次查清'}
+  ];
+  var ul=$('printCheck');
+  if(ul)ul.innerHTML=checks.map(function(c){return '<li'+(c.ok?'':' class="warn"')+'>'+esc(c.text)+'</li>'}).join('');
+  return{pages:pages,area:area,fold:fold};
+}
+if(pCount)pCount.addEventListener('input',function(){if(pNum)pNum.value=pCount.value;calcPrint()});
+if(pNum)pNum.addEventListener('input',function(){var v=parseInt(pNum.value,10);if(pCount&&!isNaN(v))pCount.value=String(Math.min(200,Math.max(1,v)));calcPrint()});
+[pPaper,pFormat,pWater,pMark].forEach(function(el){if(el)el.addEventListener('change',calcPrint)});
+calcPrint();
+
+/* 4 PBR 通道演示 */
+var ball=$('pbrBall'),readout=$('pbrReadout');
+var sliders={rough:$('pbrRough'),metal:$('pbrMetal'),normal:$('pbrNormal'),light:$('pbrLight')};
+var PRESETS={wood:{rough:62,metal:0,normal:45,light:35},metal:{rough:24,metal:95,normal:18,light:55},stone:{rough:88,metal:2,normal:70,light:28}};
+function renderPbr(){
+  var r=sliders.rough?+sliders.rough.value/100:0.35,
+      m=sliders.metal?+sliders.metal.value/100:0.1,
+      n=sliders.normal?+sliders.normal.value/100:0.5,
+      l=sliders.light?+sliders.light.value/100:0.35;
+  var set=function(id,v){var el=$(id);if(el)el.textContent=v};
+  set('vRough',r.toFixed(2));set('vMetal',m.toFixed(2));set('vNormal',n.toFixed(2));set('vLight',Math.round(l*360)+'°');
+  if(ball){
+    var hx=18+l*64,hy=14+Math.abs(l-0.5)*36;
+    var sharp=Math.max(6,52-r*44),glowA=(1-r*0.75).toFixed(2);
+    var hue=Math.round(28+m*190),sat=Math.round(38+m*30),li=Math.round(46+m*10);
+    var bump=(n*0.5).toFixed(2);
+    ball.style.background=
+      'radial-gradient(circle at '+hx+'% '+hy+'%, rgba(255,255,255,'+glowA+') 0%, rgba(255,255,255,0) '+sharp+'%),'+
+      'repeating-linear-gradient(115deg, rgba(0,0,0,'+bump+') 0 3px, rgba(255,255,255,'+(bump*0.6).toFixed(2)+') 3px 6px),'+
+      'radial-gradient(circle at 38% 32%, hsl('+hue+','+sat+'%,'+(li+18)+'%), hsl('+hue+','+sat+'%,'+li+'%) 52%, hsl('+hue+','+Math.max(10,sat-14)+'%,'+Math.max(12,li-26)+'%) 100%)';
+    ball.setAttribute('data-rough',r.toFixed(2));ball.setAttribute('data-metal',m.toFixed(2));
+  }
+  if(readout)readout.textContent='Roughness '+r.toFixed(2)+' · Metalness '+m.toFixed(2)+' · Normal '+n.toFixed(2)+' · Light '+Math.round(l*360)+'°';
+}
+Object.keys(sliders).forEach(function(k){if(sliders[k])sliders[k].addEventListener('input',renderPbr)});
+$$('.pbr-preset').forEach(function(b){b.addEventListener('click',function(){
+  var p=PRESETS[b.getAttribute('data-preset')];if(!p)return;
+  Object.keys(p).forEach(function(k){if(sliders[k])sliders[k].value=String(p[k])});
+  renderPbr();window.lumiaToast('已应用预设：'+b.textContent.replace('预设 · ',''));
+})});
+renderPbr();
+
+/* 5 FAQ 平滑展开 */
+$$('details.faq').forEach(function(det){
+  var summary=det.querySelector('summary'),body=det.querySelector('.faq-body');
+  if(!summary||!body)return;
+  summary.addEventListener('click',function(e){
+    e.preventDefault();
+    if(det.open){
+      body.style.height=body.scrollHeight+'px';
+      requestAnimationFrame(function(){body.style.height='0px'});
+      setTimeout(function(){det.open=false;body.style.height=''},430);
+    }else{
+      det.open=true;body.style.height='0px';
+      requestAnimationFrame(function(){body.style.height=body.scrollHeight+'px'});
+      setTimeout(function(){body.style.height=''},460);
+    }
+  });
+});
+
+/* 6 复制 SHA + Toast */
+$$('.copy-sha').forEach(function(btn){btn.addEventListener('click',function(){
+  var sha=btn.getAttribute('data-sha')||'';
+  function done(){window.lumiaToast('SHA-256 已复制，可与下载文件核对')}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(sha).then(done,function(){fallback()});
+  }else fallback();
+  function fallback(){
+    try{var ta=document.createElement('textarea');ta.value=sha;document.body.appendChild(ta);
+      ta.select();document.execCommand('copy');document.body.removeChild(ta);done();
+    }catch(e){window.lumiaToast('复制失败，请手动选中校验值复制')}
+  }
+})});
+
+/* 反馈表单 */
+window.sendFeedback=function(){
+  var val=function(id){var el=$(id);return el?el.value:''};
+  var p=val('fb-product'),v=val('fb-version'),b=val('fb-body'),c=val('fb-contact');
+  var url='mailto:hhh-muse-4957@muse.ai?subject='+encodeURIComponent('['+p+'] 反馈')+
+    '&body='+encodeURIComponent('软件：'+p+'\n版本：'+v+'\n问题/建议：'+b+'\n联系方式：'+c);
+  window.__lastMailto=url;
+  window.lumiaToast('正在打开你的邮箱发送反馈…');
+  try{window.location.href=url}catch(e){}
+  return url;
+};
+var fbSend=$('fbSend');if(fbSend)fbSend.addEventListener('click',window.sendFeedback);
+
+/* 匿名统计 beacon（仅访问计数，不收集个人信息） */
+try{
+  var LUMIA_STATS='https://lumia-stats.wahhh0109.workers.dev';
+  if(window.fetch)fetch(LUMIA_STATS+'/visit').catch(function(){});
+}catch(e){}
+})();
 </script>
-<script>if('scrollRestoration' in history)history.scrollRestoration='manual';history.replaceState(null,'',location.pathname);scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0));document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});history.replaceState(null,'',location.pathname)}}));</script>
-<div style="text-align:center;color:#8a93a6;font-size:13px;padding:24px">匿名使用统计：软件每日仅上报版本与装机数（随机ID，不收集个人信息），可在设置中关闭。</div>
-<script>/* 部署统计 Worker 后填入地址 */var LUMIA_STATS="https://lumia-stats.wahhh0109.workers.dev";if(LUMIA_STATS)fetch(LUMIA_STATS+"/visit").catch(function(){});</script>
 </body>
 </html>

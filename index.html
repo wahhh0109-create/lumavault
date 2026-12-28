@@ -789,7 +789,7 @@ section{padding:var(--section-gap) 0 8px}
 
 <section id="download">
   <div class="chapter"><div class="no">05</div><div><div class="kicker">DOWNLOAD</div><h2>下载</h2></div></div>
-  <p class="sub">两个软件，同站发布、统一更新。国内镜像与 GitHub 原站任选，校验值可一键复制核对。</p>
+  <p class="sub">两个软件，同站发布、统一更新。两条加速线路与 GitHub 原站任选，一条慢就换另一条试试，校验值可一键复制核对。</p>
   <div class="dl-grid">
     <div class="download spot">
       <div>
@@ -798,7 +798,8 @@ section{padding:var(--section-gap) 0 8px}
         <p class="hash">SHA-256: 319d3cfb823575fc09bfd87def0670673b5712d4bf9eb759b72dfef5d6fa0d24</p>
       </div>
       <div class="dl-actions">
-        <a class="btn primary magnetic" href="https://gh-proxy.com/https://github.com/wahhh0109-create/lumavault/releases/download/v3.0.8/LumaVault_Setup_3.0.8.exe">⬇ 国内镜像下载（推荐）</a>
+        <a class="btn primary magnetic" href="https://gh-proxy.org/https://github.com/wahhh0109-create/lumavault/releases/download/v3.0.8/LumaVault_Setup_3.0.8.exe">⬇ 加速下载（推荐）</a>
+        <a class="btn magnetic" href="https://gh-proxy.com/https://github.com/wahhh0109-create/lumavault/releases/download/v3.0.8/LumaVault_Setup_3.0.8.exe">备用加速下载</a>
         <a class="btn magnetic" href="https://github.com/wahhh0109-create/lumavault/releases/download/v3.0.8/LumaVault_Setup_3.0.8.exe">GitHub 原站下载</a>
         <button type="button" class="btn copy-sha" data-sha="319d3cfb823575fc09bfd87def0670673b5712d4bf9eb759b72dfef5d6fa0d24">复制 SHA-256</button>
       </div>
@@ -810,7 +811,8 @@ section{padding:var(--section-gap) 0 8px}
         <p class="hash">SHA-256: 5d88cafb6bfeea0a3c2b0731d0fe93eddb2a1b189900cc8767627ac287ab2bab</p>
       </div>
       <div class="dl-actions">
-        <a class="btn primary magnetic" href="https://gh-proxy.com/https://github.com/wahhh0109-create/lumavault/releases/download/xprint-2026.12.27/XBatchPlot_Setup_2026.12.27.exe">⬇ 国内镜像下载（推荐）</a>
+        <a class="btn primary magnetic" href="https://gh-proxy.org/https://github.com/wahhh0109-create/lumavault/releases/download/xprint-2026.12.27/XBatchPlot_Setup_2026.12.27.exe">⬇ 加速下载（推荐）</a>
+        <a class="btn magnetic" href="https://gh-proxy.com/https://github.com/wahhh0109-create/lumavault/releases/download/xprint-2026.12.27/XBatchPlot_Setup_2026.12.27.exe">备用加速下载</a>
         <a class="btn magnetic" href="https://github.com/wahhh0109-create/lumavault/releases/download/xprint-2026.12.27/XBatchPlot_Setup_2026.12.27.exe">GitHub 原站下载</a>
         <button type="button" class="btn copy-sha" data-sha="5d88cafb6bfeea0a3c2b0731d0fe93eddb2a1b189900cc8767627ac287ab2bab">复制 SHA-256</button>
       </div>
@@ -1333,8 +1335,8 @@ window.openLightbox=openLightbox;window.closeLightbox=closeLightbox;window.openL
 var pal=$('palette'),palInput=$('palInput'),palList=$('palList'),palSel=0,palItems=[];
 var ACTIONS=SECTIONS.map(function(sec){return{label:'前往 · '+sec[1],hint:'#'+sec[0],run:function(){var t=$(sec[0]);if(t&&t.scrollIntoView)t.scrollIntoView({behavior:reduced?'auto':'smooth'})}}})
  .concat([
-  {label:'下载 LumaVault 3.0.8（国内镜像）',hint:'EXE',run:function(){window.location.href='https://gh-proxy.com/https://github.com/wahhh0109-create/lumavault/releases/download/v3.0.8/LumaVault_Setup_3.0.8.exe'}},
-  {label:'下载 X-批打印 2026.12.27（国内镜像）',hint:'EXE',run:function(){window.location.href='https://gh-proxy.com/https://github.com/wahhh0109-create/lumavault/releases/download/xprint-2026.12.27/XBatchPlot_Setup_2026.12.27.exe'}},
+  {label:'下载 LumaVault 3.0.8（加速下载）',hint:'EXE',run:function(){window.location.href='https://gh-proxy.org/https://github.com/wahhh0109-create/lumavault/releases/download/v3.0.8/LumaVault_Setup_3.0.8.exe'}},
+  {label:'下载 X-批打印 2026.12.27（加速下载）',hint:'EXE',run:function(){window.location.href='https://gh-proxy.org/https://github.com/wahhh0109-create/lumavault/releases/download/xprint-2026.12.27/XBatchPlot_Setup_2026.12.27.exe'}},
   {label:'切换昼夜主题',hint:'主题',run:function(){if(themeBtn)themeBtn.click()}},
   {label:'回到顶部',hint:'↑',run:function(){try{window.scrollTo({top:0,behavior:reduced?'auto':'smooth'})}catch(e){window.scrollTo(0,0)}}}
  ]);

@@ -391,6 +391,27 @@ html[data-theme="light"] #dustCanvas{opacity:.35}
 .theme-compare input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 @media(max-width:900px){.stage-inner,.player-grid{grid-template-columns:minmax(0,1fr)}.showcase-grid{grid-template-columns:minmax(0,1fr)}.vertical-label{display:none}.tour-thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.hotspot,.chip-float,.scroll-cue i,.segments button.on i{animation:none}#dustCanvas{display:none}}
+
+/* 严格对齐层：统一令牌 */
+:root{--radius:24px;--gap:24px;--section-gap:clamp(56px,6vw,96px)}
+section{padding:var(--section-gap) 0 8px}
+.sub{margin:0 0 8px}
+.chapter{margin-bottom:18px}
+.grid,.gallery{gap:var(--gap);margin-top:32px}
+.split{margin-top:clamp(36px,4vw,64px);gap:clamp(28px,3.6vw,64px)}
+.split img,.ws-stage img,.gallery img,.slab img,.player-screen img,.tour-screen img{aspect-ratio:16/10;object-fit:cover;border-radius:24px}
+.hero-shot img{aspect-ratio:16/10;object-fit:cover;border-radius:24px}
+.demo,.player,.tour{margin-top:clamp(32px,3.6vw,52px);padding:clamp(24px,2.8vw,40px);border-radius:28px}
+.card,.stat,.download{border-radius:24px}
+.card{padding:26px}.card h3{font-size:19px}
+.demo h3,.player h3,.tour h3{font-family:var(--serif);font-size:clamp(23px,2.2vw,34px)!important;margin:0 0 8px!important}
+#demoTitle{font-size:clamp(26px,2.6vw,40px)!important}
+.btn,.copy-sha{min-height:46px;padding:12px 22px;font-size:15px}
+.btn.small,.ws-tool{min-height:40px;padding:9px 17px}
+.py-box input,.field select,.field input,.fb-grid input,.fb-grid select,.fb-grid textarea{padding:14px 16px;border-radius:16px;font-size:16px}
+.gallery figure{margin:0}.gallery figcaption{margin-top:10px;font-size:14px;text-align:center}
+.showcase-grid{grid-template-columns:1fr}.vertical-label{display:none}
+.tl-grid,.faq-grid,.dl-grid{align-items:stretch}
 </style>
 </head>
 <body>
@@ -402,7 +423,7 @@ html[data-theme="light"] #dustCanvas{opacity:.35}
 <div class="wrap">
 <nav>
   <a class="logo" href="#"><span class="mark">✦</span>光屿 LUMIA</a>
-  <div class="links"><a href="#lumavault">LumaVault</a><a href="#xprint">X-批打印</a><a href="#features">亮点</a><a href="#download">下载</a><a href="#changelog">更新日志</a><a href="#faq">常见问题</a><a href="#feedback">反馈</a></div>
+  <div class="links"><a href="#lumavault">LumaVault</a><a href="#xprint">X-批打印</a><a href="#download">下载</a><a href="#changelog">更新日志</a><a href="#faq">常见问题</a><a href="#feedback">反馈</a></div>
   <button type="button" class="btn small" id="palOpen" aria-label="打开命令面板">⌘K</button>
   <button type="button" class="btn small" id="themeToggle" aria-label="切换昼夜主题">☀ 昼</button>
   <a class="btn primary small magnetic" href="#download">下载</a>
@@ -428,7 +449,7 @@ html[data-theme="light"] #dustCanvas{opacity:.35}
     <button type="button" class="hotspot" data-hot="2" style="left:50%;top:92%" aria-label="热点：底部 Dock">3</button>
     <figcaption>LUMAVAULT 3.0.8 · 实际界面 · 深色液态玻璃</figcaption>
   </figure>
-  <p id="hotTip">点截图上的 1 / 2 / 3，看看每个区域是做什么的——这是软件真实运行的样子。</p>
+  <p id="hotTip">上图为 LumaVault 实拍（点 1 / 2 / 3 看区域说明）；X-批打印在下方以按真实布局绘制的结构图等量呈现，两个产品同等重要。</p>
   <div><span class="scroll-cue">向下滚动<i></i></span></div>
 </header>
 
@@ -582,17 +603,38 @@ html[data-theme="light"] #dustCanvas{opacity:.35}
 
 <section id="xprint">
   <div class="chapter"><div class="no">03</div><div><div class="kicker">X-BATCH PLOT</div><h2>X-批打印 — AutoCAD 图纸批量出图</h2></div></div>
-  <p class="sub">整套施工图，一次设置、整套出图。图框自动识别、任意比例与加长图、合并书签、水印盖章、断点续打——把出图这件重复劳动，彻底交给软件。支持 AutoCAD 2012–2027，完全离线。本节配图为界面示意图，实机截图待补，不冒充实拍。</p>
-  <div class="split"><div><h3 class="big">整套图纸，一屏掌控</h3><p class="sub">图纸列表、预览、打印设置同屏完成。勾选要出的图，设定纸张与比例，剩下的交给 X-批打印。</p>
-    <ul class="tick"><li>图框自动识别，清单一目了然</li><li>预览即所见，出图不返工</li><li>设置一次，整套统一</li></ul></div>
-    <img class="tilt" src="xprint.jpg" alt="X-批打印界面示意图：图纸列表、平面图预览与打印设置">
+  <p class="sub">整套施工图，一次设置、整套出图。图框自动识别、任意比例与加长图、合并书签、水印盖章、断点续打——把出图这件重复劳动，彻底交给软件。支持 AutoCAD 2012–2027，完全离线。本节配图为按真实软件布局绘制，非实机截图，不冒充实拍。</p>
+  <div class="split"><div><h2>整套图纸，一屏掌控</h2><p class="sub">图纸列表、预览、打印设置同屏完成。勾选要出的图，设定纸张与比例，剩下的交给 X-批打印。</p>
+    <ul class="tick"><li>图框自动识别，清单一目了然</li><li>图框识别，图名图号自动读</li><li>设置一次，整套统一</li></ul></div>
+    <img class="tilt" src="x-ui-main.jpg" alt="X-批打印按真实布局绘制：图纸列表、平面图预览与打印设置">
   </div>
-  <div class="split"><div><h3 class="big">图纸清单，整套入列</h3><p class="sub">五大打印入口导入后，整套 DWG 在清单里逐张列明：图名、纸张规格、大小与就绪状态（如上图示意）。</p><ul class="tick"><li>图框库、动态块、三点图签、矩形扫描</li><li>逐张勾选，任意比例与加长图自动适配</li><li>状态一目了然，不漏一张</li></ul></div><img class="tilt" src="x1.jpg" alt="X-批打印图纸清单示意图"></div>
-  <div class="split flip"><img class="tilt" src="x2.jpg" alt="X-批打印图纸预览示意图：一层平面图"><div><h3 class="big">预览即所见，出图不返工</h3><p class="sub">出图前先预览，图幅、比例、方向一目了然，问题图纸提前发现。</p><ul class="tick"><li>多格式输出：PDF / DWF / PNG / JPG / PLT / EPS</li><li>DWG 拆图，合并 PDF 带书签</li><li>外参候选诊断，出图前排雷</li></ul></div></div>
-  <div class="split"><div><h3 class="big">打印设置，一屏定版</h3><p class="sub">输出方式、纸张大小、方向、比例与打印范围同屏设定（如上图示意），水印盖章、清单标红、纸张统计也在同一流程里。</p><ul class="tick"><li>PDF 合并带书签，双格式同时输出</li><li>断点续打，中断不用重来</li><li>纸张统计一键导出 Excel</li></ul></div><img class="tilt" src="x3.jpg" alt="X-批打印打印设置示意图"></div>
-  <div class="split flip"><img class="tilt" src="xprint.jpg" alt="X-批打印工作台示意图"><div><h3 class="big">全版本兼容，完全离线</h3><p class="sub">AutoCAD 2012–2027 自动识别年份，一键安装；不联网、不上传图纸。</p><ul class="tick"><li>DLL 自动进受信任目录</li><li>施工图只在你自己的电脑里</li><li>与 LumaVault 同站发布、统一更新</li></ul></div></div>
+  <div class="split"><div><h2>四步走完，整套出图</h2><p class="sub">五大打印入口导入后，整套 DWG 在清单里逐张列明：图名、纸张规格、大小与就绪状态（如上图示意）。</p><ul class="tick"><li>图框库、动态块、三点图签、矩形扫描</li><li>逐张勾选，任意比例与加长图自动适配</li><li>状态一目了然，不漏一张</li></ul></div><img class="tilt" src="x-flow.jpg" alt="X-批打印图纸清单结构图"></div>
+  <div class="split flip"><img class="tilt" src="x-sheets.jpg" alt="X-批打印图纸预览结构图：一层平面图"><div><h2>图框识别，图名图号自动读</h2><p class="sub">出图前先预览，图幅、比例、方向一目了然，问题图纸提前发现。</p><ul class="tick"><li>多格式输出：PDF / DWF / PNG / JPG / PLT / EPS</li><li>DWG 拆图，合并 PDF 带书签</li><li>外参候选诊断，出图前排雷</li></ul></div></div>
+  <div class="split"><div><h2>双格式同时出，纸张账目清</h2><p class="sub">输出方式、纸张大小、方向、比例与打印范围同屏设定（如上图示意），水印盖章、清单标红、纸张统计也在同一流程里。</p><ul class="tick"><li>PDF 合并带书签，双格式同时输出</li><li>断点续打，中断不用重来</li><li>纸张统计一键导出 Excel</li></ul></div><img class="tilt" src="x-output.jpg" alt="X-批打印打印设置结构图"></div>
 
-  <div class="demo" id="printDemo">
+  <div class="grid">
+    <div class="card"><div class="ico">▦</div><h3>五大打印入口</h3><p>图框库、动态块、三点图签、矩形扫描与整图打印，整套图纸一次入列。</p></div>
+    <div class="card"><div class="ico">✓</div><h3>打印前预检</h3><p>图号重复、纸张未定、输出重名、缺字体、磁盘空间，出图前一次查清。</p></div>
+    <div class="card"><div class="ico">⧉</div><h3>双格式同时输出</h3><p>PDF+DWF、PDF+PNG 一次出两份，合并 PDF 带书签，水印盖章同步完成。</p></div>
+    <div class="card"><div class="ico">▤</div><h3>纸张统计</h3><p>各图幅张数、占比、折合 A0、横竖版与总面积，一键导出 Excel / CSV。</p></div>
+  </div>
+  <div class="demo" id="frameDemo">
+    <h3>点一点：图框识别模拟</h3>
+    <p class="hint">选一张图纸，看 X-批打印如何读出图号、图名、图幅与比例——真实软件里这一步全自动。</p>
+    <div class="seg" role="tablist" aria-label="示例图纸">
+      <button type="button" class="frame-tab on" data-frame="0">A-101 一层平面</button>
+      <button type="button" class="frame-tab" data-frame="1">A-201 立面图</button>
+      <button type="button" class="frame-tab" data-frame="2">A-301 节点大样</button>
+      <button type="button" class="frame-tab" data-frame="3">加长图 · 剖面</button>
+    </div>
+    <div class="print-out" style="margin-top:22px">
+      <div class="po"><b id="frameNo">A-101</b><span>识别图号</span></div>
+      <div class="po"><b id="framePaper">A2</b><span>识别图幅</span></div>
+      <div class="po"><b id="frameScale">1:100</b><span>识别比例</span></div>
+    </div>
+    <p id="frameDesc" class="hint" style="margin-top:16px">一层平面布置图：外框、图签与图名区域全部命中，可直接入列打印。</p>
+  </div>
+<div class="demo" id="printDemo">
     <h3>算一算：批打印模拟</h3>
     <p class="hint">选图纸张数、纸张与格式，页数、纸张面积与打印前预检实时算给你看——真实软件里还会查图号重复、缺字体与输出重名。</p>
     <div class="print-grid">
@@ -626,16 +668,16 @@ html[data-theme="light"] #dustCanvas{opacity:.35}
 
 <section id="gallery">
   <div class="chapter"><div class="no">04</div><div><div class="kicker">GALLERY</div><h2>界面一览</h2></div></div>
-  <p class="sub">以下 LumaVault 均为软件实际界面截图；X-批打印一张为界面示意图，已在图注标明。鼠标划过轻轻倾斜，点击放大细看。</p>
+  <p class="sub">左右交替、等量呈现：LumaVault 为软件实际界面截图，X-批打印为按真实软件布局绘制的结构图，图注逐张标明。鼠标划过轻轻倾斜，点击放大细看。</p>
   <div class="gallery">
-    <figure><img class="tilt" src="shot-main.jpg" alt="LumaVault 3.0.8 主界面实拍"><figcaption>LumaVault · 主界面实拍</figcaption></figure>
+    <figure><img class="tilt" src="shot-main.jpg" alt="LumaVault 主界面实拍"><figcaption>LumaVault · 主界面实拍</figcaption></figure>
+    <figure><img class="tilt" src="x-ui-main.jpg" alt="X-批打印主界面结构图，按真实布局绘制"><figcaption>X-批打印 · 主界面结构图</figcaption></figure>
     <figure><img class="tilt" src="shot-search.jpg" alt="LumaVault 拼音搜索 sf 实拍"><figcaption>LumaVault · 搜 sf 实拍</figcaption></figure>
-    <figure><img class="tilt" src="shot-light.jpg" alt="LumaVault 浅色主题实拍"><figcaption>LumaVault · 浅色主题实拍</figcaption></figure>
+    <figure><img class="tilt" src="x-flow.jpg" alt="X-批打印四步流程图"><figcaption>X-批打印 · 四步出图流程</figcaption></figure>
     <figure><img class="tilt" src="shot-pbr.jpg" alt="PBR Studio 实际界面"><figcaption>LumaVault · PBR Studio 实拍</figcaption></figure>
-    <figure><img class="tilt" src="shot-dashboard.jpg" alt="LumaVault 统计仪表盘实际界面"><figcaption>LumaVault · 统计仪表盘</figcaption></figure>
-    <figure><img class="tilt" src="shot-spotlight.jpg" alt="LumaVault 全局搜索实际界面"><figcaption>LumaVault · 全局搜索</figcaption></figure>
-    <figure><img class="tilt" src="shot-multiroot.jpg" alt="LumaVault 多地址文件夹实际界面"><figcaption>LumaVault · 多地址文件夹</figcaption></figure>
-    <figure><img class="tilt" src="xprint.jpg" alt="X-批打印界面示意图"><figcaption>X-批打印 · 界面示意图（实机截图待补）</figcaption></figure>
+    <figure><img class="tilt" src="x-sheets.jpg" alt="X-批打印图框识别结构图"><figcaption>X-批打印 · 图框识别</figcaption></figure>
+    <figure><img class="tilt" src="shot-dashboard.jpg" alt="LumaVault 统计仪表盘实际界面"><figcaption>LumaVault · 统计仪表盘实拍</figcaption></figure>
+    <figure><img class="tilt" src="x-output.jpg" alt="X-批打印输出与纸张统计结构图"><figcaption>X-批打印 · 输出与纸张统计</figcaption></figure>
   </div>
 </section>
 
@@ -645,7 +687,7 @@ html[data-theme="light"] #dustCanvas{opacity:.35}
   <div class="showcase-grid">
     <div class="vertical-label">光落之处 · 皆是生活 · LUMIA</div>
     <div>
-      <p class="manifesto">好的工具不该只活在效果图里。下面 LumaVault 每一张都是软件真实运行的界面：搜索框里敲下 sf，沙发立刻出现。X-批打印配图为界面示意图，已逐处标明，实机截图待补。把鼠标放上舞台，两个产品会在光影里轻轻转身。</p>
+      <p class="manifesto">好的工具不该只活在效果图里。下面 LumaVault 每一张都是软件真实运行的界面：搜索框里敲下 sf，沙发立刻出现。X-批打印配图为按真实布局绘制，已逐处标明，非实机截图。把鼠标放上舞台，两个产品会在光影里轻轻转身。</p>
       <div class="stage" id="stage3d" data-focus="both">
         <div class="stage-inner" id="stageInner">
           <button type="button" class="slab" data-slab="luma" aria-pressed="false">
@@ -655,8 +697,8 @@ html[data-theme="light"] #dustCanvas{opacity:.35}
           </button>
           <button type="button" class="slab" data-slab="x" aria-pressed="false">
             <span class="chip-float c1">打印前预检</span><span class="chip-float c2">PDF + DWF 双格式</span>
-            <img src="xprint.jpg" alt="X-批打印界面示意图">
-            <span class="slab-cap"><b>X-批打印</b><span>界面示意图 · 整套施工图，一次设置整套出图。点我聚焦。</span></span>
+            <img src="x-ui-main.jpg" alt="X-批打印按真实布局绘制">
+            <span class="slab-cap"><b>X-批打印</b><span>按真实布局绘制 · 整套施工图，一次设置整套出图。点我聚焦。</span></span>
           </button>
         </div>
       </div>
@@ -668,7 +710,7 @@ html[data-theme="light"] #dustCanvas{opacity:.35}
 
       <div class="player" id="demoPlayer">
         <h3 style="font-family:var(--serif);font-size:clamp(24px,2.4vw,36px);margin:0 0 8px">产品演示 · 自动播放</h3>
-        <p class="hint" style="color:var(--muted);line-height:1.72;margin:0">像看一支小片：四步走完一个完整工作流。LumaVault 为实拍，X-批打印为示意图。可暂停、可点步、可切换产品。</p>
+        <p class="hint" style="color:var(--muted);line-height:1.72;margin:0">像看一支小片：四步走完一个完整工作流。LumaVault 为实拍，X-批打印为结构图。可暂停、可点步、可切换产品。</p>
         <div class="seg" style="margin-top:20px" role="tablist">
           <button type="button" class="demo-tab on" data-demo="luma">LumaVault 流程</button>
           <button type="button" class="demo-tab" data-demo="x">X-批打印流程</button>
@@ -697,8 +739,8 @@ html[data-theme="light"] #dustCanvas{opacity:.35}
       </div>
 
       <div class="tour" id="shotTour">
-        <h3 style="font-family:var(--serif);font-size:clamp(24px,2.4vw,36px);margin:0 0 8px">实拍导览 · 八个界面</h3>
-        <p class="sub">点下方缩略图，或用左右按钮，一张张看真实界面。</p>
+        <h3 style="font-family:var(--serif);font-size:clamp(24px,2.4vw,36px);margin:0 0 8px">双产品导览 · 八个界面</h3>
+        <p class="sub">点下方缩略图，或用左右按钮，LumaVault 实拍与 X-批打印结构图交替呈现。</p>
         <div class="tour-screen">
           <img id="tourImg" src="shot-main.jpg" alt="LumaVault 主界面实拍">
           <div class="tour-cap"><b id="tourTitle">主界面 · 深色液态玻璃</b><span id="tourDesc">左分类、中网格、右详情、底部 Dock，三栏一屏掌控。</span></div>
@@ -1409,10 +1451,10 @@ var DEMOS={
   {img:'main.jpg',chip:'双击合并',title:'双击合并，落地对齐',desc:'模型双击合并进 3ds Max，自动落地对齐、成组，贴图路径自动修复。'},
   {img:'shot-dashboard.jpg',chip:'统计整理',title:'家底一目了然',desc:'统计仪表盘看清类型分布、分类排行与重复占用，查重回收空间。'}]},
  x:{name:'X-批打印',steps:[
-  {img:'xprint.jpg',chip:'示意 · 图框识别',title:'整套图纸，一屏掌控',desc:'（示意图）图框自动识别、清单一目了然，勾选要出的图，一次设置。'},
-  {img:'x1.jpg',chip:'示意 · 图纸清单',title:'整套图纸，逐张入列',desc:'（示意图）五大入口导入，清单逐张列明图名、规格与状态。'},
-  {img:'x2.jpg',chip:'示意 · 预览预检',title:'预览即所见，出图不返工',desc:'（示意图）打印前预检：图号重复、纸张未定、输出重名、缺字体，一次查清。'},
-  {img:'x3.jpg',chip:'示意 · 打印设置',title:'纸张比例，一屏定版',desc:'（示意图）输出方式、纸张、方向、比例同屏设定，双格式整套出图。'}]}
+  {img:'x-ui-main.jpg',chip:'图框识别',title:'整套图纸，一屏掌控',desc:'（按真实布局绘制）图框自动识别、清单一目了然，勾选要出的图，一次设置。'},
+  {img:'x-flow.jpg',chip:'图纸清单',title:'四步走完，整套出图',desc:'（按真实布局绘制）五大入口导入，清单逐张列明图名、规格与状态。'},
+  {img:'x-sheets.jpg',chip:'预览预检',title:'图框识别，图名图号自动读',desc:'（按真实布局绘制）打印前预检：图号重复、纸张未定、输出重名、缺字体，一次查清。'},
+  {img:'x-output.jpg',chip:'打印设置',title:'双格式出图，纸张统计',desc:'（按真实布局绘制）输出方式、纸张、方向、比例同屏设定，双格式整套出图。'}]}
 };
 var demoKey='luma',demoIdx=0,demoPlaying=!reduced,demoTimer=null;
 function renderDemo(){
@@ -1450,14 +1492,14 @@ window.lumiaDemo={go:demoGo,next:function(){return demoGo(demoIdx+1)},setPlaying
 
 /* 实拍导览 */
 var TOUR=[
- {img:'shot-main.jpg',title:'主界面 · 深色液态玻璃',desc:'左分类、中网格、右详情、底部 Dock，三栏一屏掌控。'},
- {img:'shot-search.jpg',title:'拼音搜索 · 敲 sf',desc:'搜索框实拍：sf 命中沙发，筛选与计数同步更新。'},
- {img:'shot-light.jpg',title:'浅色主题',desc:'同一界面浅色模式，白天看图不刺眼。'},
- {img:'shot-pbr.jpg',title:'PBR Studio',desc:'六通道槽位、材质球预览、参数面板，一屏完成。'},
- {img:'shot-dashboard.jpg',title:'统计仪表盘',desc:'类型分布、分类排行、增长曲线、重复占用。'},
- {img:'shot-spotlight.jpg',title:'全局搜索浮层',desc:'输入 shafa，模型材质贴图一起命中，Enter 合并。'},
- {img:'shot-multiroot.jpg',title:'多地址文件夹',desc:'多个硬盘统一挂载，移除只移出索引，不删文件。'},
- {img:'shot-start.jpg',title:'启动页 · 一句话',desc:'好的空间，是光与生活慢慢磨合出来的。'}];
+ {img:'shot-main.jpg',title:'LumaVault · 主界面实拍',desc:'左分类、中网格、右详情、底部 Dock，三栏一屏掌控。'},
+ {img:'x-ui-main.jpg',title:'X-批打印 · 主界面结构图',desc:'按真实布局绘制：打印设置、图纸清单与打印按钮同屏。'},
+ {img:'shot-search.jpg',title:'LumaVault · 拼音搜索实拍',desc:'搜索框敲 sf，沙发立刻命中，筛选与计数同步。'},
+ {img:'x-flow.jpg',title:'X-批打印 · 四步出图',desc:'图纸入列、识别图框、打印前预检、整套出图。'},
+ {img:'shot-pbr.jpg',title:'LumaVault · PBR Studio 实拍',desc:'六通道槽位、材质球预览、参数面板，一屏完成。'},
+ {img:'x-sheets.jpg',title:'X-批打印 · 图框识别',desc:'打印外边界、图名图号区域自动识别并标注。'},
+ {img:'shot-dashboard.jpg',title:'LumaVault · 统计仪表盘实拍',desc:'类型分布、分类排行、增长曲线、重复占用。'},
+ {img:'x-output.jpg',title:'X-批打印 · 输出与统计',desc:'PDF+DWF 双格式同时出，纸张张数与占比清清楚楚。'}];
 var tourIdx=0,tourTimer=null,tourPlaying=false;
 function renderTour(){
   var t=TOUR[tourIdx],img=$('tourImg');
@@ -1518,6 +1560,10 @@ try{
   var LUMIA_STATS='https://lumia-stats.wahhh0109.workers.dev';
   if(window.fetch)fetch(LUMIA_STATS+'/visit').catch(function(){});
 }catch(e){}
+/* 图框识别模拟 */
+var FRAMES=[['A-101','A2','1:100','一层平面布置图：外框、图签与图名区域全部命中，可直接入列打印。'],['A-201','A1','1:50','立面图：动态块图框识别成功，横版方向自动判定。'],['A-301','A3','1:20','节点大样：小图幅多图框逐个拆分，互不干扰。'],['A-401','A1+','1:75','加长剖面图：非标加长图幅自动适配，不裁切、不变形。']];
+$$('.frame-tab').forEach(function(b){b.addEventListener('click',function(){var f=FRAMES[+b.getAttribute('data-frame')];$$('.frame-tab').forEach(function(x){x.classList.toggle('on',x===b)});var set=function(id,v){var e=$(id);if(e)e.textContent=v};set('frameNo',f[0]);set('framePaper',f[1]);set('frameScale',f[2]);set('frameDesc',f[3]);});});
+window.lumiaFrame={count:FRAMES.length};
 })();
 </script>
 </body>

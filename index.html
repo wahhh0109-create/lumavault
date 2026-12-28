@@ -330,14 +330,6 @@ h1,h2,h3{text-wrap:balance}.sub,.card p,.demo .hint{text-wrap:pretty}
 body{font-feature-settings:"tnum" 1,"kern" 1}
 #dustCanvas{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.55}
 html[data-theme="light"] #dustCanvas{opacity:.35}
-.hero-shot{position:relative;max-width:1180px;margin:clamp(38px,4.5vw,64px) auto 0;perspective:1400px}
-.hero-shot img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:26px;border:1px solid rgba(255,255,255,.35);box-shadow:0 50px 130px rgba(0,0,0,.65),0 0 0 8px rgba(255,255,255,.05);display:block}
-.hero-shot figcaption{margin-top:16px;color:#dbe6ff;font-family:var(--serif);letter-spacing:.14em;font-size:15px}
-.real-badge{position:absolute;top:18px;left:18px;z-index:3;padding:8px 16px;border-radius:999px;background:rgba(8,12,26,.72);border:1px solid rgba(232,192,122,.65);color:#f3d9a4;font-weight:750;letter-spacing:.12em;backdrop-filter:blur(12px)}
-.hotspot{position:absolute;z-index:4;width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:rgba(79,140,255,.85);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 0 0 0 rgba(110,168,255,.55);animation:hotpulse 2.2s infinite;transform:translate(-50%,-50%)}
-.hotspot.on{background:var(--gold);color:#241a08}
-@keyframes hotpulse{0%{box-shadow:0 0 0 0 rgba(110,168,255,.5)}70%{box-shadow:0 0 0 16px rgba(110,168,255,0)}100%{box-shadow:0 0 0 0 rgba(110,168,255,0)}}
-#hotTip{max-width:760px;margin:14px auto 0;padding:14px 20px;border-radius:18px;background:rgba(8,12,26,.66);border:1px solid rgba(160,190,255,.35);color:#e6eeff;line-height:1.7;backdrop-filter:blur(14px)}
 .scroll-cue{display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin-top:34px;color:#cfe0ff;letter-spacing:.34em;font-size:12px}
 .scroll-cue i{width:1px;height:44px;background:linear-gradient(180deg,var(--gold),transparent);display:block;animation:cue 1.8s var(--ease) infinite;transform-origin:top}
 @keyframes cue{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -390,7 +382,7 @@ html[data-theme="light"] #dustCanvas{opacity:.35}
 .theme-compare .tc-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(10,16,34,.75);border:1px solid rgba(255,255,255,.6);color:#fff;font-weight:800;pointer-events:none;backdrop-filter:blur(12px)}
 .theme-compare input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 @media(max-width:900px){.stage-inner,.player-grid{grid-template-columns:minmax(0,1fr)}.showcase-grid{grid-template-columns:minmax(0,1fr)}.vertical-label{display:none}.tour-thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){.hotspot,.chip-float,.scroll-cue i,.segments button.on i{animation:none}#dustCanvas{display:none}}
+@media(prefers-reduced-motion:reduce){.chip-float,.scroll-cue i,.segments button.on i{animation:none}#dustCanvas{display:none}}
 
 /* 严格对齐层：统一令牌 */
 :root{--radius:24px;--gap:24px;--section-gap:clamp(56px,6vw,96px)}
@@ -400,7 +392,6 @@ section{padding:var(--section-gap) 0 8px}
 .grid,.gallery{gap:var(--gap);margin-top:32px}
 .split{margin-top:clamp(36px,4vw,64px);gap:clamp(28px,3.6vw,64px)}
 .split img,.ws-stage img,.gallery img,.slab img,.player-screen img,.tour-screen img{aspect-ratio:16/10;object-fit:cover;border-radius:24px}
-.hero-shot img{aspect-ratio:16/10;object-fit:cover;border-radius:24px}
 .demo,.player,.tour{margin-top:clamp(32px,3.6vw,52px);padding:clamp(24px,2.8vw,40px);border-radius:28px}
 .card,.stat,.download{border-radius:24px}
 .card{padding:26px}.card h3{font-size:19px}
@@ -412,6 +403,30 @@ section{padding:var(--section-gap) 0 8px}
 .gallery figure{margin:0}.gallery figcaption{margin-top:10px;font-size:14px;text-align:center}
 .showcase-grid{grid-template-columns:1fr}.vertical-label{display:none}
 .tl-grid,.faq-grid,.dl-grid{align-items:stretch}
+
+/* Hero 收紧：去大图后以排印与光影立住首屏 */
+.hero{padding:clamp(64px,6vw,104px) clamp(20px,4.5vw,88px) clamp(34px,3.2vw,52px)}
+.hero-bg{background:linear-gradient(180deg,rgba(5,8,18,.24),rgba(5,8,18,.72) 72%,rgba(5,8,18,.94)),url(hero.jpg) center 42%/cover}
+.hero-giant{bottom:-.22em;font-size:clamp(110px,19vw,360px);-webkit-text-stroke-color:rgba(255,255,255,.15)}
+.hero .badge{letter-spacing:.16em;text-indent:.16em;font-size:13px;padding:8px 18px}
+.hero h1{margin:24px 0 18px;line-height:1.02}
+.hero p.lead{max-width:880px;font-size:clamp(17px,1.28vw,20px);line-height:1.92;letter-spacing:.012em;text-wrap:pretty;color:#d3def4}
+.hero .sign{margin-top:18px;font-family:var(--serif);font-size:15px;letter-spacing:.22em;text-indent:.22em;color:#e8dcc0}
+.hero-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(780px,100%);margin:clamp(34px,3.6vw,52px) auto 0;gap:16px}
+.hero-card{min-width:0;padding:18px 22px;border-color:rgba(255,255,255,.2);background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(8,12,26,.58));box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 18px 44px rgba(0,0,0,.28)}
+.hero-card b{font-family:var(--serif);font-size:20px;letter-spacing:.04em}
+.hero-card small{font-size:13.5px;letter-spacing:.06em;line-height:1.55;color:#b9c7e2}
+.hero-card .go{font-size:13px;letter-spacing:.14em}
+.scroll-cue{margin-top:28px;letter-spacing:.42em;text-indent:.42em}
+.scroll-cue i{height:34px}
+/* 首屏下方文字：数字与跑马灯排印 */
+.stats{margin-top:clamp(18px,2vw,28px)}
+.stat{padding:clamp(20px,1.8vw,28px) clamp(16px,1.6vw,24px)}
+.stat .num{font-family:var(--serif);font-weight:700;letter-spacing:.01em;line-height:1}
+.stat .lab{margin-top:10px;font-size:14px;line-height:1.7;letter-spacing:.08em}
+.marquee{margin-top:clamp(22px,2.4vw,34px);padding:18px 0}
+.marquee-track span{font-family:var(--serif);font-size:clamp(16px,1.35vw,20px);font-weight:600;letter-spacing:.14em;padding:0 30px}
+@media(max-width:680px){.hero-cards{grid-template-columns:minmax(0,1fr)}.hero{padding-top:54px}.hero p.lead{line-height:1.85}}
 </style>
 </head>
 <body>
@@ -441,15 +456,6 @@ section{padding:var(--section-gap) 0 8px}
     <a class="hero-card" href="#lumavault"><span class="ico">🗄️</span><span><b>LumaVault</b><small>本地资源管理器 · 四工作空间</small></span><span class="go">进入 ↓</span></a>
     <a class="hero-card" href="#xprint"><span class="ico">🖨️</span><span><b>X-批打印</b><small>AutoCAD 图纸批量出图</small></span><span class="go">进入 ↓</span></a>
   </div>
-  <figure class="hero-shot" id="heroShot">
-    <span class="real-badge">实机截图 · 非效果图</span>
-    <img class="tilt" src="shot-main.jpg" alt="LumaVault 3.0.8 实际界面截图">
-    <button type="button" class="hotspot on" data-hot="0" style="left:50%;top:13%" aria-label="热点：拼音搜索框">1</button>
-    <button type="button" class="hotspot" data-hot="1" style="left:8%;top:42%" aria-label="热点：分类栏">2</button>
-    <button type="button" class="hotspot" data-hot="2" style="left:50%;top:92%" aria-label="热点：底部 Dock">3</button>
-    <figcaption>LUMAVAULT 3.0.8 · 实际界面 · 深色液态玻璃</figcaption>
-  </figure>
-  <p id="hotTip">上图为 LumaVault 实拍（点 1 / 2 / 3 看区域说明）；X-批打印在下方以按真实布局绘制的结构图等量呈现，两个产品同等重要。</p>
   <div><span class="scroll-cue">向下滚动<i></i></span></div>
 </header>
 
@@ -1368,13 +1374,6 @@ $$('.reveal').forEach(function(el,i){el.style.transitionDelay=((i%4)*70)+'ms'});
 
 
 /* ===== 第三轮：粒子 / 3D舞台 / 演示播放器 / 实拍导览 / 沉浸滚动 ===== */
-/* 热点标注 */
-var HOT=['① 拼音搜索框：敲 sf，沙发立刻出现；全拼、中文、自然语言都行。','② 分类栏：你的文件夹结构原样保留，只建索引，绝不乱改分类。','③ 底部 Dock：扫描、导入、启动器、设置、主题，一指直达。'];
-$$('.hotspot').forEach(function(b){b.addEventListener('click',function(){
-  $$('.hotspot').forEach(function(x){x.classList.toggle('on',x===b)});
-  var tip=$('hotTip');if(tip)tip.textContent=HOT[+b.getAttribute('data-hot')]||'';
-})});
-
 /* 光影粒子 */
 var dust=$('dustCanvas'),dctx=null,particles=[],dustOn=!reduced,dustMouse={x:-999,y:-999};
 try{if(dust&&dust.getContext)dctx=dust.getContext('2d')}catch(e){dctx=null}
@@ -1532,15 +1531,11 @@ function renderThemeCompare(){var v=tcRange?+tcRange.value:50;
 if(tcRange)tcRange.addEventListener('input',renderThemeCompare);
 renderThemeCompare();window.renderThemeCompare=renderThemeCompare;
 
-/* 沉浸式滚动：章节大字横移 + 图片视差 + Hero 实拍俯仰 */
+/* 沉浸式滚动：章节大字横移 + 图片视差 */
 $$('.split img, .gallery img').forEach(function(img){img.classList.add('parallax')});
 var immersiveTick=false;
 window.updateImmersive=function(){
   var y=window.scrollY||0,vh=window.innerHeight||800;
-  var shot=$('heroShot');
-  if(shot&&!reduced){var p=Math.min(1,y/700);
-    shot.style.transform='perspective(1400px) rotateX('+(10-p*10)+'deg) translateY('+(y*0.06)+'px) scale('+(1-p*0.03)+')';
-    shot.style.opacity=String(1-p*0.25)}
   $$('.chapter .no').forEach(function(no){try{var r=no.getBoundingClientRect();
     var off=Math.max(-60,Math.min(60,(vh-r.top)*0.05));no.style.transform='translateX('+off+'px)'}catch(e){}});
   $$('img.parallax').forEach(function(img){try{var r=img.getBoundingClientRect();

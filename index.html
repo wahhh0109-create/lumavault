@@ -287,6 +287,74 @@ html[data-theme="light"] .btn{background:rgba(255,255,255,.75)}
 html[data-theme="light"] .btn.primary{background:linear-gradient(135deg,#4f8cff,#8b6cff)}
 html[data-theme="light"] details.faq{background:rgba(255,255,255,.8)}
 html[data-theme="light"] .fb-grid select,html[data-theme="light"] .fb-grid input,html[data-theme="light"] .fb-grid textarea{background:#fff;color:#1c2233;border-color:rgba(38,44,66,.2)}
+
+/* ===== 第三轮 · 最牛 ===== */
+::selection{background:rgba(232,192,122,.55);color:#14100a}
+h1,h2,h3{text-wrap:balance}.sub,.card p,.demo .hint{text-wrap:pretty}
+body{font-feature-settings:"tnum" 1,"kern" 1}
+#dustCanvas{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.55}
+html[data-theme="light"] #dustCanvas{opacity:.35}
+.hero-shot{position:relative;max-width:1180px;margin:clamp(38px,4.5vw,64px) auto 0;perspective:1400px}
+.hero-shot img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:26px;border:1px solid rgba(255,255,255,.35);box-shadow:0 50px 130px rgba(0,0,0,.65),0 0 0 8px rgba(255,255,255,.05);display:block}
+.hero-shot figcaption{margin-top:16px;color:#dbe6ff;font-family:var(--serif);letter-spacing:.14em;font-size:15px}
+.real-badge{position:absolute;top:18px;left:18px;z-index:3;padding:8px 16px;border-radius:999px;background:rgba(8,12,26,.72);border:1px solid rgba(232,192,122,.65);color:#f3d9a4;font-weight:750;letter-spacing:.12em;backdrop-filter:blur(12px)}
+.hotspot{position:absolute;z-index:4;width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:rgba(79,140,255,.85);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 0 0 0 rgba(110,168,255,.55);animation:hotpulse 2.2s infinite;transform:translate(-50%,-50%)}
+.hotspot.on{background:var(--gold);color:#241a08}
+@keyframes hotpulse{0%{box-shadow:0 0 0 0 rgba(110,168,255,.5)}70%{box-shadow:0 0 0 16px rgba(110,168,255,0)}100%{box-shadow:0 0 0 0 rgba(110,168,255,0)}}
+#hotTip{max-width:760px;margin:14px auto 0;padding:14px 20px;border-radius:18px;background:rgba(8,12,26,.66);border:1px solid rgba(160,190,255,.35);color:#e6eeff;line-height:1.7;backdrop-filter:blur(14px)}
+.scroll-cue{display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin-top:34px;color:#cfe0ff;letter-spacing:.34em;font-size:12px}
+.scroll-cue i{width:1px;height:44px;background:linear-gradient(180deg,var(--gold),transparent);display:block;animation:cue 1.8s var(--ease) infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+.card{transform-style:preserve-3d}.card .ico{transform:translateZ(34px)}.card h3,.card p{transform:translateZ(18px)}
+.chapter .no{will-change:transform}
+.split img.parallax,.gallery img.parallax{object-position:50% calc(50% + var(--par,0px))}
+.manifesto{font-family:var(--serif);font-size:clamp(19px,1.7vw,26px);line-height:1.95;max-width:980px;color:var(--text)}
+.manifesto:first-letter{font-size:2.6em;float:left;line-height:.92;padding:6px 14px 0 0;color:var(--gold);font-weight:700}
+.vertical-label{writing-mode:vertical-rl;letter-spacing:.5em;color:var(--gold);font-family:var(--serif);font-size:14px}
+.showcase-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:start;margin-top:30px}
+.stage{perspective:1500px;margin-top:36px}
+.stage-inner{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.6vw,38px);transform-style:preserve-3d;will-change:transform;transition:transform .35s var(--ease)}
+.slab{position:relative;border-radius:28px;overflow:hidden;border:1px solid rgba(170,200,255,.4);background:#0a1122;cursor:pointer;transform-style:preserve-3d;transition:opacity .5s,filter .5s,box-shadow .5s;text-align:left;padding:0}
+.slab img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.slab .slab-cap{padding:20px 24px;color:#eef3ff}.slab .slab-cap b{font-family:var(--serif);font-size:24px;display:block}.slab .slab-cap span{color:#a9b4cc;line-height:1.65}
+.chip-float{position:absolute;z-index:3;padding:8px 15px;border-radius:999px;background:rgba(8,12,26,.78);border:1px solid rgba(232,192,122,.55);color:#f3d9a4;font-weight:700;font-size:14px;backdrop-filter:blur(10px);transform:translateZ(70px);animation:floaty 4.5s ease-in-out infinite alternate}
+.chip-float.c1{top:16px;right:16px}.chip-float.c2{bottom:104px;left:16px;animation-delay:-2s}
+@keyframes floaty{from{margin-top:0}to{margin-top:-10px}}
+.stage[data-focus="luma"] .slab[data-slab="x"],.stage[data-focus="x"] .slab[data-slab="luma"]{opacity:.42;filter:saturate(.55) blur(1px)}
+.stage[data-focus="luma"] .slab[data-slab="luma"],.stage[data-focus="x"] .slab[data-slab="x"]{box-shadow:0 44px 110px rgba(80,130,255,.42)}
+.stage-controls,.tour-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:22px}
+.player{margin-top:clamp(34px,4vw,56px);padding:clamp(24px,3vw,44px);border:1px solid rgba(232,192,122,.4);border-radius:32px;background:linear-gradient(150deg,rgba(232,192,122,.1),rgba(79,140,255,.1) 55%,rgba(255,255,255,.03));backdrop-filter:blur(18px);color:#f5f7ff;--muted:#a9b4cc}
+.player-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,3.4vw,54px);align-items:center;margin-top:24px}
+.player-screen{position:relative;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.3);box-shadow:0 34px 90px rgba(0,0,0,.55)}
+.player-screen img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;transition:opacity .35s,transform .8s var(--ease)}
+.player-screen.playing img{transform:scale(1.035)}
+.player-screen .step-no{position:absolute;left:18px;bottom:14px;font-family:var(--serif);font-size:54px;font-weight:700;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.85);text-shadow:0 6px 30px rgba(0,0,0,.4)}
+.player-screen .step-chip{position:absolute;top:16px;right:16px;padding:8px 16px;border-radius:999px;background:rgba(8,12,26,.75);border:1px solid rgba(232,192,122,.6);color:#f3d9a4;font-weight:750}
+.segments{display:flex;gap:8px;margin:20px 0}
+.segments button{flex:1;height:8px;border:0;border-radius:99px;background:rgba(255,255,255,.18);cursor:pointer;padding:0;overflow:hidden;position:relative}
+.segments button i{position:absolute;inset:0;width:0;background:linear-gradient(90deg,var(--gold),var(--blue));display:block}
+.segments button.done i{width:100%}.segments button.on i{width:100%;animation:segfill 2.8s linear}
+@keyframes segfill{from{width:0}to{width:100%}}
+.step-btns{display:grid;gap:10px;margin-top:18px}
+.step-btns button{text-align:left;padding:14px 18px;border-radius:17px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#dbe6ff;cursor:pointer;transition:.3s}
+.step-btns button.on{border-color:rgba(232,192,122,.7);background:rgba(232,192,122,.13);color:#fff}
+.tour{margin-top:clamp(34px,4vw,56px)}
+.tour-screen{position:relative;border-radius:28px;overflow:hidden;border:1px solid rgba(170,200,255,.4);box-shadow:0 40px 110px rgba(0,0,0,.55);margin-top:24px}
+.tour-screen img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:opacity .35s}
+.tour-cap{position:absolute;left:0;right:0;bottom:0;padding:44px 28px 22px;background:linear-gradient(180deg,transparent,rgba(4,7,16,.88));color:#fff}
+.tour-cap b{font-family:var(--serif);font-size:clamp(22px,2.4vw,34px);display:block}.tour-cap span{color:#c9d6f2;line-height:1.7}
+.tour-thumbs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin-top:16px}
+.tour-thumbs button{padding:0;border:2px solid transparent;border-radius:16px;overflow:hidden;background:none;cursor:pointer;opacity:.62;transition:.3s}
+.tour-thumbs button img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.tour-thumbs button.on{border-color:var(--gold);opacity:1;transform:translateY(-4px)}
+.theme-compare{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;box-shadow:0 34px 90px rgba(0,0,0,.5);margin-top:24px}
+.theme-compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.theme-compare .tc-top{clip-path:inset(0 50% 0 0)}
+.theme-compare .tc-line{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;box-shadow:0 0 22px rgba(255,255,255,.95);pointer-events:none}
+.theme-compare .tc-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(10,16,34,.75);border:1px solid rgba(255,255,255,.6);color:#fff;font-weight:800;pointer-events:none;backdrop-filter:blur(12px)}
+.theme-compare input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+@media(max-width:900px){.stage-inner,.player-grid{grid-template-columns:minmax(0,1fr)}.showcase-grid{grid-template-columns:minmax(0,1fr)}.vertical-label{display:none}.tour-thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.hotspot,.chip-float,.scroll-cue i,.segments button.on i{animation:none}#dustCanvas{display:none}}
 </style>
 </head>
 <body>
@@ -294,6 +362,7 @@ html[data-theme="light"] .fb-grid select,html[data-theme="light"] .fb-grid input
 <div id="progressBar"></div>
 <div class="grain" aria-hidden="true"></div>
 <div id="cursorGlow" aria-hidden="true"></div>
+<canvas id="dustCanvas" aria-hidden="true"></canvas>
 <div class="wrap">
 <nav>
   <a class="logo" href="#"><span class="mark">✦</span>光屿 LUMIA</a>
@@ -315,6 +384,16 @@ html[data-theme="light"] .fb-grid select,html[data-theme="light"] .fb-grid input
     <a class="hero-card" href="#lumavault"><span class="ico">🗄️</span><span><b>LumaVault</b><small>本地资源管理器 · 四工作空间</small></span><span class="go">进入 ↓</span></a>
     <a class="hero-card" href="#xprint"><span class="ico">🖨️</span><span><b>X-批打印</b><small>AutoCAD 图纸批量出图</small></span><span class="go">进入 ↓</span></a>
   </div>
+  <figure class="hero-shot" id="heroShot">
+    <span class="real-badge">实机截图 · 非效果图</span>
+    <img class="tilt" src="shot-main.jpg" alt="LumaVault 3.0.8 实际界面截图">
+    <button type="button" class="hotspot on" data-hot="0" style="left:46%;top:18%" aria-label="热点：拼音搜索框">1</button>
+    <button type="button" class="hotspot" data-hot="1" style="left:8%;top:42%" aria-label="热点：分类栏">2</button>
+    <button type="button" class="hotspot" data-hot="2" style="left:58%;top:94%" aria-label="热点：底部 Dock">3</button>
+    <figcaption>LUMAVAULT 3.0.8 · 实际界面 · 深色液态玻璃</figcaption>
+  </figure>
+  <p id="hotTip">点截图上的 1 / 2 / 3，看看每个区域是做什么的——这是软件真实运行的样子。</p>
+  <div><span class="scroll-cue">向下滚动<i></i></span></div>
 </header>
 
 <div class="stats" id="stats">
@@ -380,7 +459,7 @@ html[data-theme="light"] .fb-grid select,html[data-theme="light"] .fb-grid input
     <img class="tilt" src="main.jpg" alt="LumaVault 主界面">
   </div>
   <div class="split flip">
-    <img class="tilt" src="multiroot.jpg" alt="多地址文件夹管理">
+    <img class="tilt" src="shot-multiroot.jpg" alt="LumaVault 多地址文件夹实际界面">
     <div><h2>多地址文件夹，统一管理</h2>
     <p class="sub">D 盘模型库、E 盘材质库、移动硬盘一起挂进来，统一扫描、统一搜索。只建索引，不动你的分类结构；硬盘没插时路径标红，不报错。</p>
     <ul class="tick"><li>智能整理：查重、失效检测、换盘重连</li><li>收藏、最近、项目收藏夹</li><li>自动备份、删除进回收站、多层撤销</li></ul></div>
@@ -389,7 +468,7 @@ html[data-theme="light"] .fb-grid select,html[data-theme="light"] .fb-grid input
     <div><h2>液态玻璃，顺手好看</h2>
     <p class="sub">深色、浅色、高对比四主题，跟随系统；弹簧动画、命令面板、全局热键。中英双语，界面与帮助全覆盖。</p>
     <ul class="tick"><li>冷启动不到一秒，一万资产搜索毫秒级</li><li>完全离线，数据只在本机</li></ul></div>
-    <img class="tilt" src="settings.jpg" alt="LumaVault 设置中心">
+    <img class="tilt" src="shot-light.jpg" alt="LumaVault 浅色主题实际界面">
   </div>
 </section>
 
@@ -405,7 +484,7 @@ html[data-theme="light"] .fb-grid select,html[data-theme="light"] .fb-grid input
         <li>预设一键应用，批量制作</li>
       </ul>
     </div>
-    <img class="tilt" src="pbr.jpg" alt="PBR Studio 材质制作界面">
+    <img class="tilt" src="shot-pbr.jpg" alt="PBR Studio 实际界面截图">
   </div>
 
   <div class="demo" id="pbrDemo">
@@ -430,7 +509,7 @@ html[data-theme="light"] .fb-grid select,html[data-theme="light"] .fb-grid input
 
 <section id="workflow">
   <div class="split flip">
-    <img class="tilt" src="multiroot.jpg" alt="多地址文件夹管理">
+    <img class="tilt" src="shot-dashboard.jpg" alt="LumaVault 统计仪表盘实际界面">
     <div>
       <h2>不止 Max，全工作流打通</h2>
       <p class="sub">一个资源库，多个软件共用。桥接插件让资源直接进入你的场景。</p>
@@ -491,12 +570,104 @@ html[data-theme="light"] .fb-grid select,html[data-theme="light"] .fb-grid input
 
 <section id="gallery">
   <div class="chapter"><div class="no">04</div><div><div class="kicker">GALLERY</div><h2>界面一览</h2></div></div>
-  <p class="sub">鼠标划过图片，轻轻倾斜——液态玻璃的质感，隔着屏幕也能摸到。</p>
+  <p class="sub">以下 LumaVault 均为软件实际界面截图，鼠标划过轻轻倾斜，点击放大细看——不放效果图冒充界面。</p>
   <div class="gallery">
-    <figure><img class="tilt" src="main.jpg" alt="LumaVault 主界面"><figcaption>LumaVault · 主界面</figcaption></figure>
-    <figure><img class="tilt" src="pbr.jpg" alt="PBR 材质制作"><figcaption>LumaVault · PBR 材质制作</figcaption></figure>
+    <figure><img class="tilt" src="shot-main.jpg" alt="LumaVault 3.0.8 主界面实拍"><figcaption>LumaVault · 主界面实拍</figcaption></figure>
+    <figure><img class="tilt" src="shot-search.jpg" alt="LumaVault 拼音搜索 sf 实拍"><figcaption>LumaVault · 搜 sf 实拍</figcaption></figure>
+    <figure><img class="tilt" src="shot-light.jpg" alt="LumaVault 浅色主题实拍"><figcaption>LumaVault · 浅色主题实拍</figcaption></figure>
+    <figure><img class="tilt" src="shot-pbr.jpg" alt="PBR Studio 实际界面"><figcaption>LumaVault · PBR Studio 实拍</figcaption></figure>
+    <figure><img class="tilt" src="shot-dashboard.jpg" alt="LumaVault 统计仪表盘实际界面"><figcaption>LumaVault · 统计仪表盘</figcaption></figure>
+    <figure><img class="tilt" src="shot-spotlight.jpg" alt="LumaVault 全局搜索实际界面"><figcaption>LumaVault · 全局搜索</figcaption></figure>
+    <figure><img class="tilt" src="shot-multiroot.jpg" alt="LumaVault 多地址文件夹实际界面"><figcaption>LumaVault · 多地址文件夹</figcaption></figure>
     <figure><img class="tilt" src="xprint.jpg" alt="X-批打印主界面"><figcaption>X-批打印 · 整套出图</figcaption></figure>
-    <figure><img class="tilt" src="x2.jpg" alt="X-批打印预览"><figcaption>X-批打印 · 预览即所见</figcaption></figure>
+  </div>
+</section>
+
+
+<section id="showcase">
+  <div class="chapter"><div class="no">✦</div><div><div class="kicker">SHOWCASE · REAL SCREENSHOTS</div><h2>沉浸演示，实拍为证</h2></div></div>
+  <div class="showcase-grid">
+    <div class="vertical-label">光落之处 · 皆是生活 · LUMIA</div>
+    <div>
+      <p class="manifesto">好的工具不该只活在效果图里。下面每一张，都是软件真实运行的界面：搜索框里敲下 sf，沙发立刻出现；整套图纸一次设置，预检、双格式、带书签整套出图。把鼠标放上舞台，两个产品会在光影里轻轻转身。</p>
+      <div class="stage" id="stage3d" data-focus="both">
+        <div class="stage-inner" id="stageInner">
+          <button type="button" class="slab" data-slab="luma" aria-pressed="false">
+            <span class="chip-float c1">拼音搜索 · sf</span><span class="chip-float c2">双击合并进场景</span>
+            <img src="shot-search.jpg" alt="LumaVault 拼音搜索实际界面">
+            <span class="slab-cap"><b>LumaVault</b><span>一万多资产，拼音首字母毫秒直达。点我聚焦。</span></span>
+          </button>
+          <button type="button" class="slab" data-slab="x" aria-pressed="false">
+            <span class="chip-float c1">打印前预检</span><span class="chip-float c2">PDF + DWF 双格式</span>
+            <img src="xprint.jpg" alt="X-批打印整套出图界面">
+            <span class="slab-cap"><b>X-批打印</b><span>整套施工图，一次设置整套出图。点我聚焦。</span></span>
+          </button>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <button type="button" class="btn small magnetic" id="stageBoth">双产品同台</button>
+        <button type="button" class="btn small magnetic" id="dustBurst">✦ 洒一捧光</button>
+        <button type="button" class="btn small magnetic" id="dustToggle" aria-pressed="true">光影粒子：开</button>
+      </div>
+
+      <div class="player" id="demoPlayer">
+        <h3 style="font-family:var(--serif);font-size:clamp(24px,2.4vw,36px);margin:0 0 8px">产品演示 · 自动播放</h3>
+        <p class="hint" style="color:var(--muted);line-height:1.72;margin:0">像看一支小片：四步走完一个完整工作流。可暂停、可点步、可切换产品。</p>
+        <div class="seg" style="margin-top:20px" role="tablist">
+          <button type="button" class="demo-tab on" data-demo="luma">LumaVault 流程</button>
+          <button type="button" class="demo-tab" data-demo="x">X-批打印流程</button>
+        </div>
+        <div class="player-grid">
+          <div>
+            <div class="player-screen playing" id="demoScreen">
+              <img id="demoShot" src="shot-search.jpg" alt="产品演示画面">
+              <span class="step-chip" id="demoChip">拼音搜索</span>
+              <span class="step-no" id="demoNo">01</span>
+            </div>
+            <div class="segments" id="demoSegs"></div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <button type="button" class="btn primary magnetic" id="demoPlay">⏸ 暂停演示</button>
+              <button type="button" class="btn magnetic" id="demoPrev">← 上一步</button>
+              <button type="button" class="btn magnetic" id="demoNext">下一步 →</button>
+            </div>
+          </div>
+          <div>
+            <div class="ws-meta" id="demoMeta">LUMAVAULT · STEP 1 / 4</div>
+            <h3 id="demoTitle" style="font-family:var(--serif);font-size:clamp(26px,2.6vw,40px);margin:0 0 12px">敲下 sf，沙发出现</h3>
+            <p class="sub" id="demoDesc">拼音首字母、全拼、中文、自然语言都能搜，一万多资产毫秒级命中。</p>
+            <div class="step-btns" id="demoSteps"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tour" id="shotTour">
+        <h3 style="font-family:var(--serif);font-size:clamp(24px,2.4vw,36px);margin:0 0 8px">实拍导览 · 八个界面</h3>
+        <p class="sub">点下方缩略图，或用左右按钮，一张张看真实界面。</p>
+        <div class="tour-screen">
+          <img id="tourImg" src="shot-main.jpg" alt="LumaVault 主界面实拍">
+          <div class="tour-cap"><b id="tourTitle">主界面 · 深色液态玻璃</b><span id="tourDesc">左分类、中网格、右详情、底部 Dock，三栏一屏掌控。</span></div>
+        </div>
+        <div class="tour-controls">
+          <button type="button" class="btn small magnetic" id="tourPrev">← 上一张</button>
+          <span id="tourCount" style="color:var(--muted)">1 / 8</span>
+          <button type="button" class="btn small magnetic" id="tourNext">下一张 →</button>
+          <button type="button" class="btn small magnetic" id="tourPlay" aria-pressed="false">▶ 自动导览</button>
+        </div>
+        <div class="tour-thumbs" id="tourThumbs"></div>
+      </div>
+
+      <div class="tour">
+        <h3 style="font-family:var(--serif);font-size:clamp(24px,2.4vw,36px);margin:0 0 8px">深色 / 浅色，一拖对照</h3>
+        <p class="sub">同一界面、两种主题，都是实拍。拖动中央，晨昏交替。</p>
+        <div class="theme-compare" id="themeCompare">
+          <img src="shot-light.jpg" alt="LumaVault 浅色主题实拍">
+          <img class="tc-top" id="tcTop" src="shot-main.jpg" alt="LumaVault 深色主题实拍">
+          <span class="cmp-tag l">深色</span><span class="cmp-tag r">浅色</span>
+          <div class="tc-line" id="tcLine"></div><div class="tc-handle" id="tcHandle">⇔</div>
+          <input type="range" id="tcRange" min="0" max="100" value="50" aria-label="拖动对照深色与浅色主题实拍">
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -922,7 +1093,7 @@ window.setLumiaTheme=setTheme;
 
 /* 导航收缩 + 滚动侦测 + 章节轨道 */
 var navEl=document.querySelector('body > .wrap > nav')||document.querySelector('nav');
-var SECTIONS=[['lumavault','LumaVault'],['features','亮点'],['pbr','PBR'],['xprint','X-批打印'],['gallery','界面'],['light-compare','光影'],['download','下载'],['changelog','更新日志'],['faq','常见问题'],['feedback','反馈']];
+var SECTIONS=[['lumavault','LumaVault'],['features','亮点'],['pbr','PBR'],['xprint','X-批打印'],['gallery','界面'],['showcase','沉浸演示'],['light-compare','光影'],['download','下载'],['changelog','更新日志'],['faq','常见问题'],['feedback','反馈']];
 var rail=$('rail');
 if(rail){SECTIONS.forEach(function(sec){
   var b=document.createElement('button');b.type='button';b.title=sec[1];b.setAttribute('aria-label','前往'+sec[1]);b.setAttribute('data-sec',sec[0]);
@@ -1023,6 +1194,195 @@ renderPalette();window.openPalette=openPalette;window.closePalette=closePalette;
 
 /* reveal 错峰 */
 $$('.reveal').forEach(function(el,i){el.style.transitionDelay=((i%4)*70)+'ms'});
+
+
+/* ===== 第三轮：粒子 / 3D舞台 / 演示播放器 / 实拍导览 / 沉浸滚动 ===== */
+/* 热点标注 */
+var HOT=['① 拼音搜索框：敲 sf，沙发立刻出现；全拼、中文、自然语言都行。','② 分类栏：你的文件夹结构原样保留，只建索引，绝不乱改分类。','③ 底部 Dock：扫描、导入、启动器、设置、主题，一指直达。'];
+$$('.hotspot').forEach(function(b){b.addEventListener('click',function(){
+  $$('.hotspot').forEach(function(x){x.classList.toggle('on',x===b)});
+  var tip=$('hotTip');if(tip)tip.textContent=HOT[+b.getAttribute('data-hot')]||'';
+})});
+
+/* 光影粒子 */
+var dust=$('dustCanvas'),dctx=null,particles=[],dustOn=!reduced,dustMouse={x:-999,y:-999};
+try{if(dust&&dust.getContext)dctx=dust.getContext('2d')}catch(e){dctx=null}
+function dustResize(){if(!dust)return;dust.width=window.innerWidth||1200;dust.height=window.innerHeight||800}
+dustResize();window.addEventListener('resize',dustResize);
+function makeParticle(burst){
+  var w=window.innerWidth||1200,h=window.innerHeight||800;
+  return{x:burst?dustMouse.x:Math.random()*w,y:burst?dustMouse.y:Math.random()*h,
+    vx:(Math.random()-0.5)*(burst?2.6:0.35),vy:(Math.random()-0.5)*(burst?2.6:0.35)-0.12,
+    r:Math.random()*2.1+0.6,a:Math.random()*0.65+0.2,
+    c:Math.random()<0.45?'232,192,122':(Math.random()<0.5?'140,180,255':'160,240,205'),life:burst?130:1e9};
+}
+for(var di=0;di<90;di++)particles.push(makeParticle(false));
+window.addEventListener('mousemove',function(e){dustMouse.x=e.clientX;dustMouse.y=e.clientY},{passive:true});
+function dustBurst(){
+  if(dustMouse.x<0){dustMouse.x=(window.innerWidth||1200)/2;dustMouse.y=(window.innerHeight||800)/3}
+  for(var i=0;i<26;i++)particles.push(makeParticle(true));
+  if(particles.length>220)particles.splice(0,particles.length-220);
+  return particles.length;
+}
+function dustFrame(){
+  if(dctx&&dustOn){
+    dctx.clearRect(0,0,dust.width,dust.height);
+    particles=particles.filter(function(pt){return pt.life>0});
+    particles.forEach(function(pt){
+      var dx=pt.x-dustMouse.x,dy=pt.y-dustMouse.y,d2=dx*dx+dy*dy;
+      if(d2<14400&&d2>1){pt.vx+=dx/Math.sqrt(d2)*0.02;pt.vy+=dy/Math.sqrt(d2)*0.02}
+      pt.x+=pt.vx;pt.y+=pt.vy;pt.vx*=0.985;pt.vy=pt.vy*0.985-0.002;pt.life--;
+      if(pt.x<-10)pt.x=dust.width+10;if(pt.x>dust.width+10)pt.x=-10;
+      if(pt.y<-10)pt.y=dust.height+10;if(pt.y>dust.height+10)pt.y=-10;
+      dctx.beginPath();dctx.arc(pt.x,pt.y,pt.r,0,6.2832);
+      dctx.fillStyle='rgba('+pt.c+','+pt.a+')';dctx.shadowColor='rgba('+pt.c+',.9)';dctx.shadowBlur=9;dctx.fill();
+    });
+  }
+  if(window.requestAnimationFrame)window.requestAnimationFrame(dustFrame);
+}
+if(dctx&&!reduced)dustFrame();
+var dustBurstBtn=$('dustBurst');if(dustBurstBtn)dustBurstBtn.addEventListener('click',function(){dustBurst();window.lumiaToast('✦ 光影粒子已洒下')});
+var dustToggle=$('dustToggle');
+function setDust(on){dustOn=!!on;if(dust)dust.style.display=dustOn?'':'none';
+  if(dustToggle){dustToggle.textContent='光影粒子：'+(dustOn?'开':'关');dustToggle.setAttribute('aria-pressed',String(dustOn))}return dustOn}
+if(dustToggle)dustToggle.addEventListener('click',function(){setDust(!dustOn)});
+setDust(dustOn);
+window.lumiaDust={burst:dustBurst,setEnabled:setDust,isEnabled:function(){return dustOn},count:function(){return particles.length}};
+
+/* 3D 舞台 + 卡片倾斜 */
+var stage=$('stage3d'),stageInner=$('stageInner');
+if(stage&&stageInner&&!reduced){
+  stage.addEventListener('mousemove',function(e){var r=stage.getBoundingClientRect();
+    var x=(e.clientX-r.left)/(r.width||1)-0.5,y=(e.clientY-r.top)/(r.height||1)-0.5;
+    stageInner.style.transform='rotateY('+(x*10)+'deg) rotateX('+(-y*8)+'deg)'});
+  stage.addEventListener('mouseleave',function(){stageInner.style.transform=''});
+}
+function setFocus(f){if(stage)stage.setAttribute('data-focus',f);
+  $$('.slab').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-slab')===f))});return f}
+$$('.slab').forEach(function(b){b.addEventListener('click',function(){
+  var f=b.getAttribute('data-slab');
+  setFocus(stage&&stage.getAttribute('data-focus')===f?'both':f);
+})});
+var stageBoth=$('stageBoth');if(stageBoth)stageBoth.addEventListener('click',function(){setFocus('both')});
+window.setStageFocus=setFocus;
+if(!reduced)$$('.card').forEach(function(card){
+  card.addEventListener('mousemove',function(e){var r=card.getBoundingClientRect();
+    var x=Math.max(-0.5,Math.min(0.5,(e.clientX-r.left)/(r.width||1)-0.5)),y=Math.max(-0.5,Math.min(0.5,(e.clientY-r.top)/(r.height||1)-0.5));
+    card.style.transform='perspective(900px) rotateY('+(x*9)+'deg) rotateX('+(-y*9)+'deg) translateY(-6px)'});
+  card.addEventListener('mouseleave',function(){card.style.transform=''});
+});
+
+/* 产品演示播放器 */
+var DEMOS={
+ luma:{name:'LUMAVAULT',steps:[
+  {img:'shot-search.jpg',chip:'拼音搜索',title:'敲下 sf，沙发出现',desc:'拼音首字母、全拼、中文、自然语言都能搜，一万多资产毫秒级命中。'},
+  {img:'shot-spotlight.jpg',chip:'全局唤起',title:'随处唤起，秒找秒开',desc:'全局搜索浮层随时唤起，↑↓ 选择、Enter 合并进场景，手不离键盘。'},
+  {img:'shot-main.jpg',chip:'双击合并',title:'双击合并，落地对齐',desc:'模型双击合并进 3ds Max，自动落地对齐、成组，贴图路径自动修复。'},
+  {img:'shot-dashboard.jpg',chip:'统计整理',title:'家底一目了然',desc:'统计仪表盘看清类型分布、分类排行与重复占用，查重回收空间。'}]},
+ x:{name:'X-批打印',steps:[
+  {img:'xprint.jpg',chip:'图框识别',title:'整套图纸，一屏掌控',desc:'图框自动识别、清单一目了然，勾选要出的图，一次设置。'},
+  {img:'x1.jpg',chip:'五大入口',title:'五大打印入口',desc:'图框库、动态块、三点图签、矩形扫描，任意比例与加长图自动适配。'},
+  {img:'x2.jpg',chip:'预览预检',title:'预览即所见，出图不返工',desc:'打印前预检：图号重复、纸张未定、输出重名、缺字体，一次查清。'},
+  {img:'x3.jpg',chip:'整套出图',title:'双格式整套出图',desc:'PDF+DWF / PDF+PNG 双格式，合并书签、水印盖章、断点续打。'}]}
+};
+var demoKey='luma',demoIdx=0,demoPlaying=!reduced,demoTimer=null;
+function renderDemo(){
+  var d=DEMOS[demoKey],st=d.steps[demoIdx];
+  var img=$('demoShot');if(img){img.style.opacity='0.3';img.src=st.img;img.alt=st.title;setTimeout(function(){img.style.opacity='1'},60)}
+  var set=function(id,v){var el=$(id);if(el)el.textContent=v};
+  set('demoChip',st.chip);set('demoNo','0'+(demoIdx+1));
+  set('demoMeta',d.name+' · STEP '+(demoIdx+1)+' / 4');set('demoTitle',st.title);set('demoDesc',st.desc);
+  var segs=$('demoSegs');
+  if(segs)segs.innerHTML=d.steps.map(function(_,i){return '<button type="button" data-step="'+i+'" class="'+(i<demoIdx?'done':i===demoIdx?'on':'')+'" aria-label="第 '+(i+1)+' 步"><i></i></button>'}).join('');
+  var steps=$('demoSteps');
+  if(steps)steps.innerHTML=d.steps.map(function(x,i){return '<button type="button" data-step="'+i+'" class="'+(i===demoIdx?'on':'')+'">'+(i+1)+'. '+esc(x.title)+'</button>'}).join('');
+  $$('#demoSegs button, #demoSteps button').forEach(function(b){b.addEventListener('click',function(){demoGo(+b.getAttribute('data-step'))})});
+  var scr=$('demoScreen');if(scr)scr.classList.toggle('playing',demoPlaying);
+  var play=$('demoPlay');if(play)play.textContent=demoPlaying?'⏸ 暂停演示':'▶ 播放演示';
+  return{key:demoKey,index:demoIdx,playing:demoPlaying};
+}
+function demoSchedule(){clearInterval(demoTimer);if(demoPlaying&&!reduced)demoTimer=setInterval(function(){demoIdx=(demoIdx+1)%4;renderDemo()},2800)}
+function demoGo(i){demoIdx=((i%4)+4)%4;renderDemo();demoSchedule();return demoIdx}
+function demoSetPlaying(on){demoPlaying=!!on;renderDemo();demoSchedule();return demoPlaying}
+$$('.demo-tab').forEach(function(b){b.addEventListener('click',function(){
+  demoKey=b.getAttribute('data-demo');demoIdx=0;
+  $$('.demo-tab').forEach(function(x){x.classList.toggle('on',x===b)});
+  renderDemo();demoSchedule();
+})});
+var demoPlay=$('demoPlay');if(demoPlay)demoPlay.addEventListener('click',function(){demoSetPlaying(!demoPlaying)});
+var demoNext=$('demoNext');if(demoNext)demoNext.addEventListener('click',function(){demoGo(demoIdx+1)});
+var demoPrev=$('demoPrev');if(demoPrev)demoPrev.addEventListener('click',function(){demoGo(demoIdx-1)});
+var player=$('demoPlayer');
+if(player){player.addEventListener('mouseenter',function(){clearInterval(demoTimer)});
+  player.addEventListener('mouseleave',demoSchedule)}
+renderDemo();demoSchedule();
+window.lumiaDemo={go:demoGo,next:function(){return demoGo(demoIdx+1)},setPlaying:demoSetPlaying,
+  state:function(){return{key:demoKey,index:demoIdx,playing:demoPlaying}}};
+
+/* 实拍导览 */
+var TOUR=[
+ {img:'shot-main.jpg',title:'主界面 · 深色液态玻璃',desc:'左分类、中网格、右详情、底部 Dock，三栏一屏掌控。'},
+ {img:'shot-search.jpg',title:'拼音搜索 · 敲 sf',desc:'搜索框实拍：sf 命中沙发，筛选与计数同步更新。'},
+ {img:'shot-light.jpg',title:'浅色主题',desc:'同一界面浅色模式，白天看图不刺眼。'},
+ {img:'shot-pbr.jpg',title:'PBR Studio',desc:'六通道槽位、材质球预览、参数面板，一屏完成。'},
+ {img:'shot-dashboard.jpg',title:'统计仪表盘',desc:'类型分布、分类排行、增长曲线、重复占用。'},
+ {img:'shot-spotlight.jpg',title:'全局搜索浮层',desc:'输入 shafa，模型材质贴图一起命中，Enter 合并。'},
+ {img:'shot-multiroot.jpg',title:'多地址文件夹',desc:'多个硬盘统一挂载，移除只移出索引，不删文件。'},
+ {img:'shot-start.jpg',title:'启动页 · 一句话',desc:'好的空间，是光与生活慢慢磨合出来的。'}];
+var tourIdx=0,tourTimer=null,tourPlaying=false;
+function renderTour(){
+  var t=TOUR[tourIdx],img=$('tourImg');
+  if(img){img.style.opacity='0.3';img.src=t.img;img.alt=t.title;setTimeout(function(){img.style.opacity='1'},60)}
+  var set=function(id,v){var el=$(id);if(el)el.textContent=v};
+  set('tourTitle',t.title);set('tourDesc',t.desc);set('tourCount',(tourIdx+1)+' / 8');
+  $$('#tourThumbs button').forEach(function(b,i){b.classList.toggle('on',i===tourIdx)});
+  return tourIdx;
+}
+function tourGo(i){tourIdx=((i%TOUR.length)+TOUR.length)%TOUR.length;return renderTour()}
+var thumbs=$('tourThumbs');
+if(thumbs){thumbs.innerHTML=TOUR.map(function(t,i){return '<button type="button" data-tour="'+i+'" aria-label="'+esc(t.title)+'"><img src="'+t.img+'" alt=""></button>'}).join('');
+  $$('#tourThumbs button').forEach(function(b){b.addEventListener('click',function(){tourGo(+b.getAttribute('data-tour'))})})}
+var tourNext=$('tourNext');if(tourNext)tourNext.addEventListener('click',function(){tourGo(tourIdx+1)});
+var tourPrev=$('tourPrev');if(tourPrev)tourPrev.addEventListener('click',function(){tourGo(tourIdx-1)});
+var tourPlay=$('tourPlay');
+function tourSetPlaying(on){tourPlaying=!!on;clearInterval(tourTimer);
+  if(tourPlaying)tourTimer=setInterval(function(){tourGo(tourIdx+1)},3000);
+  if(tourPlay){tourPlay.textContent=tourPlaying?'⏸ 暂停导览':'▶ 自动导览';tourPlay.setAttribute('aria-pressed',String(tourPlaying))}
+  return tourPlaying}
+if(tourPlay)tourPlay.addEventListener('click',function(){tourSetPlaying(!tourPlaying)});
+renderTour();
+window.lumiaTour={go:tourGo,setPlaying:tourSetPlaying,index:function(){return tourIdx}};
+
+/* 深浅主题对照拖杆 */
+var tcRange=$('tcRange'),tcTop=$('tcTop'),tcLine=$('tcLine'),tcHandle=$('tcHandle');
+function renderThemeCompare(){var v=tcRange?+tcRange.value:50;
+  if(tcTop)tcTop.style.clipPath='inset(0 '+(100-v)+'% 0 0)';
+  if(tcLine)tcLine.style.left=v+'%';if(tcHandle)tcHandle.style.left=v+'%';return v}
+if(tcRange)tcRange.addEventListener('input',renderThemeCompare);
+renderThemeCompare();window.renderThemeCompare=renderThemeCompare;
+
+/* 沉浸式滚动：章节大字横移 + 图片视差 + Hero 实拍俯仰 */
+$$('.split img, .gallery img').forEach(function(img){img.classList.add('parallax')});
+var immersiveTick=false;
+window.updateImmersive=function(){
+  var y=window.scrollY||0,vh=window.innerHeight||800;
+  var shot=$('heroShot');
+  if(shot&&!reduced){var p=Math.min(1,y/700);
+    shot.style.transform='perspective(1400px) rotateX('+(10-p*10)+'deg) translateY('+(y*0.06)+'px) scale('+(1-p*0.03)+')';
+    shot.style.opacity=String(1-p*0.25)}
+  $$('.chapter .no').forEach(function(no){try{var r=no.getBoundingClientRect();
+    var off=Math.max(-60,Math.min(60,(vh-r.top)*0.05));no.style.transform='translateX('+off+'px)'}catch(e){}});
+  $$('img.parallax').forEach(function(img){try{var r=img.getBoundingClientRect();
+    var par=Math.max(-26,Math.min(26,(vh/2-(r.top+r.height/2))*0.045));
+    img.style.setProperty('--par',par.toFixed(1)+'px')}catch(e){}});
+  return y;
+};
+window.addEventListener('scroll',function(){
+  if(immersiveTick)return;immersiveTick=true;
+  var run=function(){immersiveTick=false;window.updateImmersive()};
+  if(window.requestAnimationFrame)window.requestAnimationFrame(run);else run();
+},{passive:true});
+window.updateImmersive();
 
 /* 匿名统计 beacon（仅访问计数，不收集个人信息） */
 try{

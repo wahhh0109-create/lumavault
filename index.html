@@ -94,8 +94,44 @@ ul.tick li:before{content:"✓ ";color:var(--green);font-weight:800}
 .seg button{border:0;background:transparent;padding:10px 22px;border-radius:999px;cursor:pointer;font-weight:700;color:var(--muted);transition:.3s}
 .seg button.on{background:linear-gradient(135deg,#4f8cff,#8b6cff);color:#fff;box-shadow:0 8px 22px rgba(90,120,255,.4)}
 .ws-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,3.4vw,54px);align-items:center;margin-top:24px}
-.ws-stage{position:relative}.ws-stage img{transition:opacity .35s}
 .ws-meta{color:var(--blue);font-weight:700;letter-spacing:.14em;font-size:13px;margin-bottom:10px}
+/* 工作空间演示 · 高级舞台 */
+#wsDemo{position:relative;overflow:hidden;outline:none}
+#wsDemo:before{content:"";position:absolute;inset:-40% -10% auto;height:70%;background:radial-gradient(50% 60% at 30% 40%,var(--ws-accent,rgba(79,140,255,.35)),transparent 70%);filter:blur(30px);opacity:.55;pointer-events:none;transition:background .8s}
+#wsDemo[data-ws-active="max"]{--ws-accent:rgba(79,140,255,.42);--ws-solid:#4f8cff}
+#wsDemo[data-ws-active="su"]{--ws-accent:rgba(45,212,191,.40);--ws-solid:#2dd4bf}
+#wsDemo[data-ws-active="cad"]{--ws-accent:rgba(248,113,113,.40);--ws-solid:#f87171}
+#wsDemo[data-ws-active="d5"]{--ws-accent:rgba(167,139,250,.44);--ws-solid:#a78bfa}
+#wsDemo>*{position:relative;z-index:1}
+.ws-head{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.ws-tools{display:inline-flex;gap:8px;align-items:center}
+.ws-tool{border:1px solid var(--line);background:rgba(6,10,22,.55);color:#dbe6ff;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:700;transition:.3s;backdrop-filter:blur(10px)}
+.ws-tool:hover{border-color:var(--ws-solid,#4f8cff);transform:translateY(-1px)}
+.ws-stage{position:relative;perspective:1200px}
+.ws-stage img{transition:opacity .4s,transform .55s var(--ease);cursor:zoom-in}
+.ws-stage img.ws-switching{opacity:.15;transform:scale(.985)}
+.ws-badge{position:absolute;top:14px;left:14px;z-index:3;padding:8px 14px;border-radius:999px;background:rgba(6,10,22,.62);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(12px);color:#fff;font-weight:800;font-size:13px;letter-spacing:.08em;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.ws-badge i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ws-solid,#4f8cff);margin-right:8px;box-shadow:0 0 12px var(--ws-solid,#4f8cff)}
+.ws-count{position:absolute;top:14px;right:14px;z-index:3;padding:8px 12px;border-radius:999px;background:rgba(6,10,22,.62);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(12px);color:#dbe6ff;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.ws-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.24);background:rgba(6,10,22,.58);backdrop-filter:blur(12px);color:#fff;font-size:20px;cursor:pointer;transition:.3s;display:grid;place-items:center}
+.ws-arrow:hover{background:var(--ws-solid,#4f8cff);transform:translateY(-50%) scale(1.08)}
+.ws-prev{left:12px}.ws-next{right:12px}
+.ws-progress{position:absolute;left:18px;right:18px;bottom:14px;z-index:3;height:4px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.ws-progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--ws-solid,#4f8cff),#fff)}
+.ws-progress.run i{animation:wsProg 4.5s linear forwards}
+.ws-progress.paused i{animation-play-state:paused}
+@keyframes wsProg{from{width:0}to{width:100%}}
+.ws-thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.ws-thumb{position:relative;border:0;padding:0;background:none;cursor:pointer;border-radius:16px;text-align:left}
+.ws-thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;display:block;border:1px solid var(--line);opacity:.62;transition:.35s}
+.ws-thumb span{position:absolute;left:10px;bottom:8px;color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.06em;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.ws-thumb:hover img{opacity:.9;transform:translateY(-2px)}
+.ws-thumb.on img{opacity:1;outline:2px solid var(--ws-solid,#4f8cff);outline-offset:2px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.ws-copy.ws-anim{animation:wsIn .55s var(--ease)}
+@keyframes wsIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ws-tab:focus-visible,.ws-tool:focus-visible,.ws-arrow:focus-visible,.ws-thumb:focus-visible{outline:2px solid var(--ws-solid,#4f8cff);outline-offset:3px}
+@media(max-width:640px){.ws-thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}.ws-arrow{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.ws-progress.run i{animation:none;width:100%}.ws-copy.ws-anim{animation:none}.ws-stage img{transition:none}}
 /* 拼音搜索 */
 .py-box{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .py-box input{flex:1 1 280px;padding:16px 20px;border-radius:18px;background:rgba(6,10,22,.66);color:#fff;border:1px solid rgba(140,170,255,.4);font-size:17px;outline:none}
@@ -417,18 +453,39 @@ html[data-theme="light"] #dustCanvas{opacity:.35}
     <div class="card spot"><div class="ico">🎬</div><h3>D5 空间</h3><p>D5 素材只读扫描共享，HDRI / IES 与其他空间共用索引。</p></div>
   </div>
 
-  <div class="demo" id="wsDemo">
+  <div class="demo" id="wsDemo" data-ws-active="max" tabindex="0" aria-label="工作空间切换演示，可用左右方向键切换">
     <h3>亲手切一切：工作空间切换演示</h3>
-    <p class="hint">点下面的分段控件，界面样张与说明会随空间切换——这正是 LumaVault 顶部的用法：一次点击，思路不断线。</p>
-    <div class="seg" id="wsTabs" role="tablist">
-      <button type="button" class="ws-tab on" data-ws="max">3ds Max</button>
-      <button type="button" class="ws-tab" data-ws="su">SketchUp</button>
-      <button type="button" class="ws-tab" data-ws="cad">AutoCAD</button>
-      <button type="button" class="ws-tab" data-ws="d5">D5</button>
+    <p class="hint">四个空间，四张真实界面——自动轮播中，点分段控件或缩略图切换，键盘 ← → 也行，点图片放大看细节。这正是 LumaVault 顶部的用法：一次点击，思路不断线。</p>
+    <div class="ws-head">
+      <div class="seg" id="wsTabs" role="tablist" aria-label="工作空间">
+        <button type="button" class="ws-tab on" data-ws="max" role="tab" aria-selected="true">3ds Max</button>
+        <button type="button" class="ws-tab" data-ws="su" role="tab" aria-selected="false">SketchUp</button>
+        <button type="button" class="ws-tab" data-ws="cad" role="tab" aria-selected="false">AutoCAD</button>
+        <button type="button" class="ws-tab" data-ws="d5" role="tab" aria-selected="false">D5</button>
+      </div>
+      <div class="ws-tools">
+        <button type="button" class="ws-tool" id="wsPlay" aria-pressed="true">❚❚ 暂停轮播</button>
+        <button type="button" class="ws-tool" id="wsZoom">⤢ 放大</button>
+      </div>
     </div>
     <div class="ws-grid">
-      <div class="ws-stage"><img id="wsImg" class="tilt" src="main.jpg" alt="LumaVault 工作空间界面样张"></div>
       <div>
+        <div class="ws-stage">
+          <img id="wsImg" class="tilt" src="shot-ws-max.jpg" alt="LumaVault 3ds Max 工作空间实际界面" title="点击放大">
+          <div class="ws-badge" id="wsBadge"><i></i>3ds Max · 实机界面</div>
+          <div class="ws-count" id="wsCount">1 / 4</div>
+          <button type="button" class="ws-arrow ws-prev" id="wsPrev" aria-label="上一个工作空间">‹</button>
+          <button type="button" class="ws-arrow ws-next" id="wsNext" aria-label="下一个工作空间">›</button>
+          <div class="ws-progress" id="wsProgress"><i></i></div>
+        </div>
+        <div class="ws-thumbs" id="wsThumbs">
+          <button type="button" class="ws-thumb on" data-ws-thumb="max"><img src="shot-ws-max.jpg" alt=""><span>3ds Max</span></button>
+          <button type="button" class="ws-thumb" data-ws-thumb="su"><img src="shot-ws-su.jpg" alt=""><span>SketchUp</span></button>
+          <button type="button" class="ws-thumb" data-ws-thumb="cad"><img src="shot-ws-cad.jpg" alt=""><span>AutoCAD</span></button>
+          <button type="button" class="ws-thumb" data-ws-thumb="d5"><img src="shot-ws-d5.jpg" alt=""><span>D5</span></button>
+        </div>
+      </div>
+      <div class="ws-copy" id="wsCopy">
         <div class="ws-meta" id="wsMeta">MAX 空间 · 模型与材质</div>
         <h3 id="wsTitle">双击合并，落地对齐</h3>
         <p class="sub" id="wsDesc">模型双击合并进场景，自动落地对齐、修复贴图路径；侧栏 135 条命令随手可用。</p>
@@ -948,24 +1005,91 @@ var pyClear=$('pyClear');
 if(pyClear)pyClear.addEventListener('click',function(){if(pyInput){pyInput.value='';renderSearch();pyInput.focus()}});
 renderSearch();
 
-/* 2 工作空间切换演示 */
+/* 2 工作空间切换演示（真实界面图 · 自动轮播/键盘/放大） */
 var WS={
- max:{img:'main.jpg',meta:'MAX 空间 · 模型与材质',title:'双击合并，落地对齐',desc:'模型双击合并进场景，自动落地对齐、修复贴图路径；侧栏 135 条命令随手可用。',list:['拼音模糊搜索，「sf」直达沙发','一键赋材质，Corona 与 V-Ray','以图搜图、按主色搜索']},
- su:{img:'multiroot.jpg',meta:'SKETCHUP 空间 · 组件与材质',title:'模型直达场景',desc:'SketchUp 模型与材质直达场景，预览自动生成，批量导入不卡顿，多地址文件夹统一挂载。',list:['组件一键放入场景','材质库与 Max 空间共享索引','预览图自动生成']},
- cad:{img:'settings.jpg',meta:'AUTOCAD 空间 · 图块与图纸',title:'图块一键插入',desc:'图块、素材、图纸资源统一管理，一键插入当前图纸；与 X-批打印同站发布、统一更新。',list:['图块 / 素材统一检索','一键插入当前图纸','图纸资源分类不变']},
- d5:{img:'pbr.jpg',meta:'D5 空间 · 素材共享',title:'素材只读扫描共享',desc:'D5 素材只读扫描共享，HDRI / IES 与其他空间共用索引；PBR 材质制作一屏完成。',list:['HDRI / IES 共用索引','只读扫描，不动原文件','PBR 六通道一键导出']}
+ max:{img:'shot-ws-max.jpg',badge:'3ds Max · 实机界面',alt:'LumaVault 3ds Max 工作空间实际界面',meta:'MAX 空间 · 模型与材质',title:'双击合并，落地对齐',desc:'模型双击合并进场景，自动落地对齐、修复贴图路径；侧栏 135 条命令随手可用。',list:['拼音模糊搜索，「sf」直达沙发','一键赋材质，Corona 与 V-Ray','以图搜图、按主色搜索']},
+ su:{img:'shot-ws-su.jpg',badge:'SketchUp · 实机界面',alt:'LumaVault SketchUp 工作空间实际界面',meta:'SKETCHUP 空间 · 组件与材质',title:'模型直达场景',desc:'SketchUp 组件与材质直达场景，预览自动生成，批量导入不卡顿。',list:['组件一键放入场景','材质库与 Max 空间共享索引','预览图自动生成']},
+ cad:{img:'shot-ws-cad.jpg',badge:'AutoCAD · 实机界面',alt:'LumaVault AutoCAD 工作空间实际界面',meta:'AUTOCAD 空间 · 图块与图纸',title:'图块一键插入',desc:'图块、素材、图纸资源统一管理，一键插入当前图纸；与 X-批打印同站发布、统一更新。',list:['图块 / 素材统一检索','一键插入当前图纸','图纸资源分类不变']},
+ d5:{img:'shot-ws-d5.jpg',badge:'D5 · 实机界面',alt:'LumaVault D5 工作空间实际界面',meta:'D5 空间 · 素材共享',title:'素材只读扫描共享',desc:'D5 素材只读扫描共享，HDRI / IES 与其他空间共用索引；PBR 材质制作一屏完成。',list:['HDRI / IES 共用索引','只读扫描，不动原文件','PBR 六通道一键导出']}
 };
-var wsImg=$('wsImg'),wsMeta=$('wsMeta'),wsTitle=$('wsTitle'),wsDesc=$('wsDesc'),wsList=$('wsList');
+var WS_ORDER=['max','su','cad','d5'],wsCurrent='max',wsTimer=null,wsPlaying=!reduced,wsHover=false;
+var wsDemo=$('wsDemo'),wsImg=$('wsImg'),wsMeta=$('wsMeta'),wsTitle=$('wsTitle'),wsDesc=$('wsDesc'),wsList=$('wsList'),
+    wsBadge=$('wsBadge'),wsCount=$('wsCount'),wsCopy=$('wsCopy'),wsProgress=$('wsProgress'),wsPlayBtn=$('wsPlay');
+WS_ORDER.forEach(function(k){var im=new Image();im.src=WS[k].img});
+function wsRestartProgress(){
+  if(!wsProgress)return;
+  wsProgress.classList.remove('run','paused');void wsProgress.offsetWidth;
+  if(wsPlaying){wsProgress.classList.add('run');if(wsHover)wsProgress.classList.add('paused')}
+}
+function wsSchedule(){
+  if(wsTimer){clearInterval(wsTimer);wsTimer=null}
+  wsRestartProgress();
+  if(wsPlaying&&!wsHover)wsTimer=setInterval(function(){wsStep(1)},4500);
+}
 function switchWs(key){
   var d=WS[key];if(!d)return;
-  $$('.ws-tab').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-ws')===key)});
-  if(wsImg){wsImg.style.opacity='0.25';wsImg.src=d.img;setTimeout(function(){wsImg.style.opacity='1'},60)}
+  wsCurrent=key;
+  if(wsDemo)wsDemo.setAttribute('data-ws-active',key);
+  $$('.ws-tab').forEach(function(b){var on=b.getAttribute('data-ws')===key;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
+  $$('.ws-thumb').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-ws-thumb')===key)});
+  if(wsImg){wsImg.classList.add('ws-switching');wsImg.src=d.img;wsImg.alt=d.alt;
+    setTimeout(function(){wsImg.classList.remove('ws-switching')},90)}
+  if(wsBadge)wsBadge.innerHTML='<i></i>'+esc(d.badge);
+  if(wsCount)wsCount.textContent=(WS_ORDER.indexOf(key)+1)+' / '+WS_ORDER.length;
   if(wsMeta)wsMeta.textContent=d.meta;
   if(wsTitle)wsTitle.textContent=d.title;
   if(wsDesc)wsDesc.textContent=d.desc;
   if(wsList)wsList.innerHTML=d.list.map(function(x){return '<li>'+esc(x)+'</li>'}).join('');
+  if(wsCopy){wsCopy.classList.remove('ws-anim');void wsCopy.offsetWidth;wsCopy.classList.add('ws-anim')}
+  wsSchedule();
+}
+function wsStep(dir){
+  var i=WS_ORDER.indexOf(wsCurrent);
+  switchWs(WS_ORDER[((i+dir)%WS_ORDER.length+WS_ORDER.length)%WS_ORDER.length]);
+}
+function wsSetPlaying(on){
+  wsPlaying=!!on;
+  if(wsPlayBtn){wsPlayBtn.setAttribute('aria-pressed',wsPlaying?'true':'false');
+    wsPlayBtn.textContent=wsPlaying?'❚❚ 暂停轮播':'▶ 自动轮播'}
+  wsSchedule();
 }
 $$('.ws-tab').forEach(function(b){b.addEventListener('click',function(){switchWs(b.getAttribute('data-ws'))})});
+$$('.ws-thumb').forEach(function(b){b.addEventListener('click',function(){switchWs(b.getAttribute('data-ws-thumb'))})});
+var wsPrev=$('wsPrev'),wsNext=$('wsNext'),wsZoom=$('wsZoom');
+if(wsPrev)wsPrev.addEventListener('click',function(){wsStep(-1)});
+if(wsNext)wsNext.addEventListener('click',function(){wsStep(1)});
+if(wsPlayBtn)wsPlayBtn.addEventListener('click',function(){wsSetPlaying(!wsPlaying)});
+function wsOpenZoom(){
+  var d=WS[wsCurrent];
+  if(window.openLightboxSrc)window.openLightboxSrc(d.img,d.alt);
+}
+if(wsImg)wsImg.addEventListener('click',wsOpenZoom);
+if(wsZoom)wsZoom.addEventListener('click',wsOpenZoom);
+if(wsDemo){
+  wsDemo.addEventListener('keydown',function(e){
+    var t=e.target&&e.target.tagName;
+    if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
+    if(e.key==='ArrowRight'){e.preventDefault();wsStep(1)}
+    else if(e.key==='ArrowLeft'){e.preventDefault();wsStep(-1)}
+    else if(e.key==='Home'){e.preventDefault();switchWs(WS_ORDER[0])}
+    else if(e.key==='End'){e.preventDefault();switchWs(WS_ORDER[WS_ORDER.length-1])}
+  });
+  wsDemo.addEventListener('mouseenter',function(){wsHover=true;wsSchedule()});
+  wsDemo.addEventListener('mouseleave',function(){wsHover=false;wsSchedule()});
+  wsDemo.addEventListener('focusin',function(){wsHover=true;wsSchedule()});
+  wsDemo.addEventListener('focusout',function(){wsHover=false;wsSchedule()});
+  var wsTouchX=null;
+  wsDemo.addEventListener('touchstart',function(e){wsTouchX=e.changedTouches[0].clientX},{passive:true});
+  wsDemo.addEventListener('touchend',function(e){
+    if(wsTouchX===null)return;var dx=e.changedTouches[0].clientX-wsTouchX;wsTouchX=null;
+    if(Math.abs(dx)>48)wsStep(dx<0?1:-1);
+  },{passive:true});
+}
+document.addEventListener('visibilitychange',function(){wsSchedule()});
+window.lumiaWs={switch:switchWs,next:function(){wsStep(1)},prev:function(){wsStep(-1)},
+  play:function(){wsSetPlaying(true)},pause:function(){wsSetPlaying(false)},
+  state:function(){return{key:wsCurrent,playing:wsPlaying,img:WS[wsCurrent].img}}};
+switchWs('max');wsSetPlaying(wsPlaying);
 
 /* 3 批打印模拟 */
 var PAPER={A0:0.841*1.189,A1:0.594*0.841,A2:0.42*0.594,A3:0.297*0.42,A4:0.21*0.297};
@@ -1144,13 +1268,19 @@ function openLightbox(i){
   lb.classList.add('open');return lbIdx;
 }
 function closeLightbox(){if(lb)lb.classList.remove('open')}
+function openLightboxSrc(src,alt){
+  if(!lb)return;lbIdx=-1;
+  if(lbImg){lbImg.src=src;lbImg.alt=alt||''}
+  if(lbCap)lbCap.textContent=alt||'';
+  lb.classList.add('open');
+}
 lbImgs.forEach(function(img,i){img.addEventListener('click',function(){openLightbox(i)})});
 var lbPrev=$('lbPrev'),lbNext=$('lbNext'),lbClose=$('lbClose');
 if(lbPrev)lbPrev.addEventListener('click',function(){openLightbox(lbIdx-1)});
 if(lbNext)lbNext.addEventListener('click',function(){openLightbox(lbIdx+1)});
 if(lbClose)lbClose.addEventListener('click',closeLightbox);
 if(lb)lb.addEventListener('click',function(e){if(e.target===lb)closeLightbox()});
-window.openLightbox=openLightbox;window.closeLightbox=closeLightbox;
+window.openLightbox=openLightbox;window.closeLightbox=closeLightbox;window.openLightboxSrc=openLightboxSrc;
 
 /* 命令面板 */
 var pal=$('palette'),palInput=$('palInput'),palList=$('palList'),palSel=0,palItems=[];

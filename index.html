@@ -1555,7 +1555,7 @@ window.updateImmersive();
 /* 匿名统计 beacon（仅访问计数，不收集个人信息） */
 try{
   var LUMIA_STATS='https://lumia-stats.wahhh0109.workers.dev';
-  if(window.fetch)fetch(LUMIA_STATS+'/visit').catch(function(){});
+  if(window.fetch)fetch(LUMIA_STATS+'/visit?site=lumia').catch(function(){});
 }catch(e){}
 /* 图框识别模拟 */
 var FRAMES=[['A-101','A2','1:100','一层平面布置图：外框、图签与图名区域全部命中，可直接入列打印。'],['A-201','A1','1:50','立面图：动态块图框识别成功，横版方向自动判定。'],['A-301','A3','1:20','节点大样：小图幅多图框逐个拆分，互不干扰。'],['A-401','A1+','1:75','加长剖面图：非标加长图幅自动适配，不裁切、不变形。']];

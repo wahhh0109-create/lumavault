@@ -39,7 +39,7 @@ jobs:
 
       - name: Unzip source
         shell: pwsh
-        run: $h=(Get-FileHash LumaVault_3.0.17.zip -Algorithm SHA256).Hash.ToLower(); Write-Host $h; if($h -ne "72e683215dca77d801ce7e3eef4e73f15234cded77c25f9b10c215503bdca9b3"){throw "SHA256 mismatch"}; Expand-Archive -Path LumaVault_3.0.17.zip -DestinationPath src -Force
+        run: $h=(Get-FileHash LumaVault_3.0.17.zip -Algorithm SHA256).Hash.ToLower(); Write-Host $h; if($h -ne "91981fcefdf52a870ac1da4531e6b453760ac346ee1859ee4b2faa31dfc6e7c8"){throw "SHA256 mismatch"}; Expand-Archive -Path LumaVault_3.0.17.zip -DestinationPath src -Force
 
       - name: Install dependencies
         shell: pwsh

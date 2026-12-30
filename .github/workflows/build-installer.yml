@@ -3,7 +3,7 @@
 # 本文件是工作副本（源码包内 .github/workflows/）。
 # 生效方式：下次发布时把本文件放到发布仓库
 # .github/workflows/build-installer.yml，并把
-# LumaVault_3.0.16.zip 放到仓库根目录；push 触发（路径
+# LumaVault_3.0.17.zip 放到仓库根目录；push 触发（路径
 # 过滤见下），也可在 Actions 页手动 workflow_dispatch。
 #
 # 门禁顺序：解包 -> 装依赖 -> 在线 UI 冒烟
@@ -18,7 +18,7 @@ on:
   push:
     paths:
       - ".github/workflows/build-installer.yml"
-      - "LumaVault_3.0.16.zip"
+      - "LumaVault_3.0.17.zip"
 
 permissions:
   contents: write
@@ -39,20 +39,20 @@ jobs:
 
       - name: Unzip source
         shell: pwsh
-        run: $h=(Get-FileHash LumaVault_3.0.16.zip -Algorithm SHA256).Hash.ToLower(); Write-Host $h; if($h -ne "72e683215dca77d801ce7e3eef4e73f15234cded77c25f9b10c215503bdca9b3"){throw "SHA256 mismatch"}; Expand-Archive -Path LumaVault_3.0.16.zip -DestinationPath src -Force
+        run: $h=(Get-FileHash LumaVault_3.0.17.zip -Algorithm SHA256).Hash.ToLower(); Write-Host $h; if($h -ne "72e683215dca77d801ce7e3eef4e73f15234cded77c25f9b10c215503bdca9b3"){throw "SHA256 mismatch"}; Expand-Archive -Path LumaVault_3.0.17.zip -DestinationPath src -Force
 
       - name: Install dependencies
         shell: pwsh
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -r src/LumaVault_3.0.16/requirements.txt
+          python -m pip install -r src/LumaVault_3.0.17/requirements.txt
 
       # 在线自动化测试（构建前门禁）：真实窗口优先，
       # offscreen 兜底；失败退出码非 0，job 在此终止，
       # 不构建、不发布。
       - name: Online UI smoke test
         shell: pwsh
-        working-directory: src/LumaVault_3.0.16
+        working-directory: src/LumaVault_3.0.17
         run: python tools/ci_ui_smoke.py --artifacts artifacts/ci-ui-smoke
 
       - name: Upload UI smoke screenshots
@@ -60,33 +60,33 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ci-ui-smoke-screenshots
-          path: src/LumaVault_3.0.16/artifacts/ci-ui-smoke
+          path: src/LumaVault_3.0.17/artifacts/ci-ui-smoke
           if-no-files-found: warn
 
       - name: Build installer
         shell: pwsh
-        working-directory: src/LumaVault_3.0.16
+        working-directory: src/LumaVault_3.0.17
         run: python build_release.py --tk-python (Get-Command python).Source
 
       - name: Show output
         shell: pwsh
-        run: Get-ChildItem src/LumaVault_3.0.16/dist
+        run: Get-ChildItem src/LumaVault_3.0.17/dist
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: LumaVault_Setup_3.0.16
-          path: src/LumaVault_3.0.16/dist/LumaVault_Setup_3.0.16.exe
+          name: LumaVault_Setup_3.0.17
+          path: src/LumaVault_3.0.17/dist/LumaVault_Setup_3.0.17.exe
 
       - name: Publish release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $exe = "src/LumaVault_3.0.16/dist/LumaVault_Setup_3.0.16.exe"
-          gh release view v3.0.16 2>$null
+          $exe = "src/LumaVault_3.0.17/dist/LumaVault_Setup_3.0.17.exe"
+          gh release view v3.0.17 2>$null
           if ($LASTEXITCODE -ne 0) {
-            gh release create v3.0.16 $exe --title "LumaVault 3.0.16" --notes "Windows installer. Download LumaVault_Setup_3.0.16.exe and run it to install."
+            gh release create v3.0.17 $exe --title "LumaVault 3.0.17" --notes "Windows installer. Download LumaVault_Setup_3.0.17.exe and run it to install."
           } else {
-            gh release upload v3.0.16 $exe --clobber
+            gh release upload v3.0.17 $exe --clobber
           }

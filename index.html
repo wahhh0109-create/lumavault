@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>光屿 LUMIA — LumaVault 与 X-批打印</title>
 <meta name="description" content="LumaVault 是为室内设计师打造的完全离线本地资源管理器：模型、材质、贴图、HDRI 一处管理，拼音搜索，双击合并进 3ds Max，PBR 材质制作。X-批打印为 AutoCAD 图纸批量出图。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236ea8ff'/%3E%3Cstop offset='1' stop-color='%23b388ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='8' y='8' width='84' height='84' rx='24' fill='url(%23g)'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/x-icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{--bg:#05070f;--panel:rgba(255,255,255,.055);--line:rgba(255,255,255,.13);--text:#f5f7ff;--muted:#a9b4cc;--blue:#6ea8ff;--violet:#b388ff;--green:#53d7a4;--amber:#ffb340;--radius:28px;--gutter:clamp(14px,2.4vw,48px);--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -30,7 +32,9 @@ a{color:inherit;text-decoration:none}img{max-width:100%}button{font:inherit;colo
 /* 导航 */
 nav{position:sticky;top:14px;z-index:100;margin-top:14px;padding:12px clamp(14px,1.6vw,24px);display:flex;align-items:center;gap:clamp(14px,2vw,28px);background:rgba(9,13,26,.62);border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(24px) saturate(160%)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;white-space:nowrap}
-.mark{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--violet));box-shadow:0 8px 24px rgba(110,140,255,.45)}
+.mark{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;box-shadow:0 8px 24px rgba(60,160,220,.35)}
+.mark img{width:100%;height:100%;border-radius:11px;display:block}
+#loader .l-mark img{display:block;margin:0 auto;border-radius:18px}
 nav .links{display:flex;gap:clamp(16px,1.8vw,26px);color:var(--muted);font-size:15px;margin-left:auto;white-space:nowrap}nav .links a:hover{color:#fff}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;border:1px solid var(--line);background:rgba(255,255,255,.07);cursor:pointer;transition:background .25s,box-shadow .25s;max-width:100%;text-align:center;will-change:transform}
 .btn:hover{background:rgba(255,255,255,.14)}
@@ -471,14 +475,14 @@ html[data-theme="light"] .compare .cmp-tag,html[data-theme="light"] .theme-compa
 </style>
 </head>
 <body>
-<div id="loader" aria-hidden="true"><div class="l-in"><div class="l-mark">✦</div><div class="l-name">光屿 LUMIA</div><div class="l-bar"><i></i></div></div></div>
+<div id="loader" aria-hidden="true"><div class="l-in"><div class="l-mark"><img src="lumavault-icon.png" alt="" width="72" height="72"></div><div class="l-name">光屿 LUMIA</div><div class="l-bar"><i></i></div></div></div>
 <div id="progressBar"></div>
 <div class="grain" aria-hidden="true"></div>
 <div id="cursorGlow" aria-hidden="true"></div>
 <canvas id="dustCanvas" aria-hidden="true"></canvas>
 <div class="wrap">
 <nav>
-  <a class="logo" href="#"><span class="mark">✦</span>光屿 LUMIA</a>
+  <a class="logo" href="#"><span class="mark"><img src="lumavault-icon.png" alt="LumaVault" width="34" height="34"></span>光屿 LUMIA</a>
   <div class="links"><a href="#lumavault">LumaVault</a><a href="#xprint">X-批打印</a><a href="#download">下载</a><a href="#changelog">更新日志</a><a href="#faq">常见问题</a><a href="#feedback">反馈</a></div>
   <button type="button" class="btn small" id="palOpen" aria-label="打开命令面板">⌘K</button>
   <button type="button" class="btn small" id="themeToggle" aria-label="切换昼夜主题">☀ 昼</button>
@@ -834,28 +838,28 @@ html[data-theme="light"] .compare .cmp-tag,html[data-theme="light"] .theme-compa
   <div class="dl-grid">
     <div class="download spot">
       <div>
-        <h3>LumaVault 3.0.18</h3>
-        <p>Windows 安装程序 · 90.9 MB · 双击即可安装 · 完全离线运行<br>升级前请先备份旧版数据。</p>
-        <p class="hash">SHA-256: 4f8dca87641105c788757e49fc6b483e32c556760ce0527bb4a23131bbdedd77</p>
+        <h3>LumaVault 3.0.17</h3>
+        <p>Windows 安装程序 · 90.6 MB · 双击即可安装 · 完全离线运行<br>升级前请先备份旧版数据。</p>
+        <p class="hash">SHA-256: 59a8ec754df423bd150224284d45799c72ebc31798260f46128d08a3556c719a</p>
       </div>
       <div class="dl-actions">
-        <a class="btn primary magnetic" href="https://gh-proxy.org/https://github.com/wahhh0109-create/lumavault/releases/download/v3.0.18/LumaVault_Setup_3.0.18.exe">⬇ 加速下载（推荐）</a>
-        <a class="btn magnetic" href="https://gh-proxy.com/https://github.com/wahhh0109-create/lumavault/releases/download/v3.0.18/LumaVault_Setup_3.0.18.exe">备用加速下载</a>
-        <a class="btn magnetic" href="https://github.com/wahhh0109-create/lumavault/releases/download/v3.0.18/LumaVault_Setup_3.0.18.exe">GitHub 原站下载</a>
-        <button type="button" class="btn copy-sha" data-sha="4f8dca87641105c788757e49fc6b483e32c556760ce0527bb4a23131bbdedd77">复制 SHA-256</button>
+        <a class="btn primary magnetic" href="https://gh-proxy.org/https://github.com/wahhh0109-create/lumavault/releases/download/v3.0.17/LumaVault_Setup_3.0.17.exe">⬇ 加速下载（推荐）</a>
+        <a class="btn magnetic" href="https://gh-proxy.com/https://github.com/wahhh0109-create/lumavault/releases/download/v3.0.17/LumaVault_Setup_3.0.17.exe">备用加速下载</a>
+        <a class="btn magnetic" href="https://github.com/wahhh0109-create/lumavault/releases/download/v3.0.17/LumaVault_Setup_3.0.17.exe">GitHub 原站下载</a>
+        <button type="button" class="btn copy-sha" data-sha="59a8ec754df423bd150224284d45799c72ebc31798260f46128d08a3556c719a">复制 SHA-256</button>
       </div>
     </div>
     <div class="download spot">
       <div>
         <h3>X-批打印 2026.12.31</h3>
-        <p>Windows 安装程序 · 11.4 MB · 支持 AutoCAD 2012–2027 · 完全离线运行<br>安装时自动识别 AutoCAD 年份。</p>
-        <p class="hash">SHA-256: 8a33b3cce00149579979a9b0ed57f62e957f15ebe7205865ec529a0bc49441ac</p>
+        <p>Windows 安装程序 · 11.5 MB · 支持 AutoCAD 2012–2027 · 完全离线运行<br>安装时自动识别 AutoCAD 年份。</p>
+        <p class="hash">SHA-256: 7a8598f911061e69b55d81868e1bf578bf6fd5ac3a59d239f5dee60f8640f9fb</p>
       </div>
       <div class="dl-actions">
         <a class="btn primary magnetic" href="https://gh-proxy.org/https://github.com/wahhh0109-create/lumavault/releases/download/xprint-2026.12.31/XBatchPlot_Setup_2026.12.31.exe">⬇ 加速下载（推荐）</a>
         <a class="btn magnetic" href="https://gh-proxy.com/https://github.com/wahhh0109-create/lumavault/releases/download/xprint-2026.12.31/XBatchPlot_Setup_2026.12.31.exe">备用加速下载</a>
         <a class="btn magnetic" href="https://github.com/wahhh0109-create/lumavault/releases/download/xprint-2026.12.31/XBatchPlot_Setup_2026.12.31.exe">GitHub 原站下载</a>
-        <button type="button" class="btn copy-sha" data-sha="8a33b3cce00149579979a9b0ed57f62e957f15ebe7205865ec529a0bc49441ac">复制 SHA-256</button>
+        <button type="button" class="btn copy-sha" data-sha="7a8598f911061e69b55d81868e1bf578bf6fd5ac3a59d239f5dee60f8640f9fb">复制 SHA-256</button>
       </div>
     </div>
   </div>
@@ -919,7 +923,7 @@ html[data-theme="light"] .compare .cmp-tag,html[data-theme="light"] .theme-compa
 <footer>
   <div class="foot-grid">
     <div class="foot-brand">
-      <a class="logo" href="#"><span class="mark">✦</span>光屿 LUMIA</a>
+      <a class="logo" href="#"><span class="mark"><img src="lumavault-icon.png" alt="LumaVault" width="34" height="34"></span>光屿 LUMIA</a>
       <p>光落之处，皆是生活。两个为室内设计师而作的离线工具：把重复劳动交给软件，把灵感留给人。</p>
     </div>
     <div><h4>产品</h4><ul>
@@ -1380,7 +1384,7 @@ window.openLightbox=openLightbox;window.closeLightbox=closeLightbox;window.openL
 var pal=$('palette'),palInput=$('palInput'),palList=$('palList'),palSel=0,palItems=[];
 var ACTIONS=SECTIONS.map(function(sec){return{label:'前往 · '+sec[1],hint:'#'+sec[0],run:function(){var t=$(sec[0]);if(t&&t.scrollIntoView)t.scrollIntoView({behavior:reduced?'auto':'smooth'})}}})
  .concat([
-  {label:'下载 LumaVault 3.0.18（加速下载）',hint:'EXE',run:function(){window.location.href='https://gh-proxy.org/https://github.com/wahhh0109-create/lumavault/releases/download/v3.0.18/LumaVault_Setup_3.0.18.exe'}},
+  {label:'下载 LumaVault 3.0.17（加速下载）',hint:'EXE',run:function(){window.location.href='https://gh-proxy.org/https://github.com/wahhh0109-create/lumavault/releases/download/v3.0.17/LumaVault_Setup_3.0.17.exe'}},
   {label:'下载 X-批打印 2026.12.31（加速下载）',hint:'EXE',run:function(){window.location.href='https://gh-proxy.org/https://github.com/wahhh0109-create/lumavault/releases/download/xprint-2026.12.31/XBatchPlot_Setup_2026.12.31.exe'}},
   {label:'切换昼夜主题',hint:'主题',run:function(){if(themeBtn)themeBtn.click()}},
   {label:'回到顶部',hint:'↑',run:function(){try{window.scrollTo({top:0,behavior:reduced?'auto':'smooth'})}catch(e){window.scrollTo(0,0)}}}
